@@ -159,3 +159,20 @@ button.card { color: inherit; font: inherit; cursor: pointer; }
 .theme small { font-size: 12px; line-height: 1.25; }
 .swatchbox { display: flex; gap: 6px; padding: 8px; border-radius: 8px; border: 1px solid; height: 44px; }
 .swatchbox i { flex: 1; border-radius: 5px; }
+
+/* Gooey Delete Confirm (OriginKit): botões reais sobre o canvas */
+.gooey{position:relative;width:100%;height:104px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gooey canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.gooey .gy-btn{position:absolute;left:0;top:0;margin:0;padding:0;border:0;border-radius:999px;background:transparent;color:transparent;font-size:1px;cursor:pointer;overflow:hidden;white-space:nowrap}
+.gooey .gy-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;overflow:visible}
+
+/* Stretch Pill Toggle (OriginKit, src/fx/stretch.ts): repouso em CSS com as medidas do original (44 x 20); o movimento é do script */
+.switch{position:relative;display:inline-flex;flex:0 0 auto;width:44px;height:20px;cursor:pointer}
+.switch input{position:absolute;inset:-12px -4px;width:calc(100% + 8px);height:calc(100% + 24px);margin:0;opacity:0;cursor:pointer;z-index:1}
+.switch-ui{position:relative;width:100%;height:100%;border-radius:99px;background:color-mix(in srgb,var(--text) 22%,transparent)}
+.switch input:checked+.switch-ui{background:var(--accent)}
+.switch input:focus-visible+.switch-ui{outline:2px solid var(--accent);outline-offset:3px}
+.switch[data-sp] .switch-ui,.switch[data-sp] .sw-knob{transition:none}
+.sw-knob{position:absolute;left:1.67px;top:1.67px;width:25.08px;height:16.66px;border-radius:99px;box-sizing:border-box;background:#fff;border:1px solid #9ea3aa;box-shadow:-.26px .4px 1px rgba(0,0,0,.15);pointer-events:none}
+.switch input:checked+.switch-ui .sw-knob{left:17.25px;background:var(--on-accent);border-color:color-mix(in srgb,var(--accent) 55%,#000)}
+#swgl{position:fixed;z-index:9999;pointer-events:none;display:none}

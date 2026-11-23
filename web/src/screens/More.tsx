@@ -9,6 +9,7 @@ import { Feed } from './Feed'
 import { Analises } from './Analises'
 import { clampGoal, loadHome, setWeeklyGoal } from '../data'
 import { setSoundEnabled, soundEnabled } from '../alerts'
+import { Switch } from '../fx/Switch'
 import { loadPhase, PHASES, savePhase, type PhaseId } from '../training'
 import { applyImport, downloadBackup, parseBackup } from '../backup'
 
@@ -94,7 +95,7 @@ export function More() {
 
       <div className="card row">
         <div className="grow"><b>Aviso do descanso</b><div className="muted">Bip (e vibração, onde houver) quando o descanso acaba</div></div>
-        <button className={'chip' + (sound ? ' on' : '')} aria-pressed={sound} onClick={() => { setSound(!sound); setSoundEnabled(!sound) }}>{sound ? 'Ligado' : 'Desligado'}</button>
+        <Switch label="Aviso do descanso" checked={sound} onChange={(v) => { setSound(v); setSoundEnabled(v) }} />
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

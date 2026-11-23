@@ -67,6 +67,13 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Feed com reações e legenda — #533 (parte) | ✅ | O app já tinha tudo isso |
 | Compartilhar/importar grupo de treino por código — #608 | ✅ | O Android já tinha (`RoutineShareRepository`); a web ganhou em 22/11 (`share.ts`, Grupos → Código) |
 
+## Componentes OriginKit (23/11)
+| Funcionalidade (web) | Android | Notas |
+|---|---|---|
+| Gooey Delete Confirm em "Apagar treino" (Histórico) — porte fiel, `web/src/fx/gooey.ts` | ❌ | Compose: lixeira que vira Confirmar/Cancelar (mesma união suave de dois stadiums; usar RuntimeShader/AGSL ou Canvas com `Path.op`). Hoje o Android usa diálogo comum |
+| Stretch Pill Toggle no "Aviso do descanso" (Mais) — `web/src/fx/stretch.ts` | ❌ | Compose: trocar o `Switch` do Material pelo botão que estica (geometria 44×20, mola ω26/ζ.5) |
+| Compare Slider na prévia da "Foto com estatísticas" (sua foto × com números) — `web/src/fx/CompareSlider.tsx` | ❌ | Compose: `PhotoShare.kt` mostra só o resultado; adicionar divisória arrastável com `clipRect` |
+
 ## Como atualizar
 1. Criou algo na web? Acrescente a linha na tabela certa com ❌.
 2. Levou para o Android? Troque por ✅ e ponha o hash do commit.

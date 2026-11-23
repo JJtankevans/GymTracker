@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { GooeyConfirm } from '../fx/GooeyConfirm'
 import { deleteWorkout, loadHistory, loadWorkoutNote, NOTES_MAX, saveWorkoutNote, type HistItem } from '../data'
 import { dayKey, formatKg, prettyGroupName, realDurationMinutes, weekStart } from '../rules'
 
@@ -58,6 +59,7 @@ export function Historico() {
   const [picked, setPicked] = useState<string[]>([])
   const toggle = (g: string) => setPicked((p) => (p.includes(g) ? p.filter((x) => x !== g) : [...p, g]))
   const [open, setOpen] = useState<HistItem | null>(null)
+  const [confirmDel, setConfirmDel] = useState(false)
   const [undo, setUndo] = useState<{ item: HistItem } | null>(null)
   const timer = useRef<number | undefined>(undefined)
   const pendingDelete = useRef<HistItem | null>(null)
@@ -113,7 +115,9 @@ export function Historico() {
         ))}
         {byEx.size === 0 && <div className="card muted">Este treino não tem séries.</div>}
         <NoteCard id={open.id} />
-        <button className="btn block danger" onClick={() => remove(open)}>Apagar treino</button>
+        {confirmDel
+          ? <GooeyConfirm confirm="Apagar" onCancel={() => setConfirmDel(false)} onConfirm={() => { setConfirmDel(false); remove(open) }} />
+          : <button className="btn block danger" onClick={() => setConfirmDel(true)}>Apagar treino</button>}
       </>
     )
   }

@@ -44,13 +44,14 @@ Os do OriginKit são web; portamos a **ideia** com código próprio (cache em `R
 | OriginKit | Uso no GymTracker | Estado |
 |---|---|---|
 | `rolling-counter` / Cult UI `rolling-number` | números da Home (meta/sequência) com a mola do original | ✅ |
-| `gooey-delete-confirm` | apagar treino/grupo: lixeira que abre "Confirmar / Cancelar" | ⏳ |
+| `gooey-delete-confirm` | apagar treino/grupo: lixeira que abre "Confirmar / Cancelar" | 🌐 web (23/11, porte fiel); Android ⏳ |
 | `direction-aware-tabs` (Cult UI) | abas do Social com direção | ✅ |
 | `selenite-chips` | filtros multi-seleção (histórico por grupo) | ⏳ |
 | `like` | reação do feed (estalo, anel e 12 partículas) | ✅ |
 | `holo-flip-badge` | selos de Conquistas (toque vira para o verso holográfico) | ✅ |
 | `hyaline-level` / `wake-slider` | meta semanal (wake) e RPE da série (hyaline, #350) | ✅ |
-| `stretch-pill-toggle` | interruptores (modo circuito, privacidade) | ⏳ |
+| `stretch-pill-toggle` | interruptores (modo circuito, privacidade) | 🌐 web (23/11, porte fiel); Android ⏳ |
+| `compare-slider` | prévia da foto com estatísticas: sua foto × com números | 🌐 web (23/11, porte fiel); Android ⏳ |
 
 ## 7. Checklist de entrega
 - [ ] Olhei a **tela real no emulador** (não só o código), em pelo menos 2 temas de layouts diferentes?
