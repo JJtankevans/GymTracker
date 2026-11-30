@@ -176,3 +176,16 @@ button.card { color: inherit; font: inherit; cursor: pointer; }
 .sw-knob{position:absolute;left:1.67px;top:1.67px;width:25.08px;height:16.66px;border-radius:99px;box-sizing:border-box;background:#fff;border:1px solid #9ea3aa;box-shadow:-.26px .4px 1px rgba(0,0,0,.15);pointer-events:none}
 .switch input:checked+.switch-ui .sw-knob{left:17.25px;background:var(--on-accent);border-color:color-mix(in srgb,var(--accent) 55%,#000)}
 #swgl{position:fixed;z-index:9999;pointer-events:none;display:none}
+
+/* comemoração de recorde (confete por cima de tudo, sem roubar o toque) */
+.celebration { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.celebration > div, .celebration canvas { width: 100%; height: 100%; }
+.pr-banner { display: flex; align-items: center; gap: 10px; }
+.pr-banner svg { flex: none; }
+
+/* o nome do treino ganha a linha inteira quando os botões não cabem ao lado */
+.workout-head { flex-wrap: wrap; }
+.workout-head > .grow { flex: 1 1 220px; }
+.workout-head > .btn.primary { margin-left: auto; }
+/* o aviso de recorde acompanha a rolagem: quem registra lá embaixo também lê */
+.card.pr-banner { position: sticky; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 5; }

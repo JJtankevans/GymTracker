@@ -5,7 +5,7 @@ import { LiveTimer } from './LiveTimer'
 import { deleteTemplate } from '../training'
 import { countsForStats, FLAG_LABEL, isEstimatedRecord, liveOneRm, loadFlags, loadPhase, loadTemplates, phaseTargetReps, saveTemplate, setFlag, type SetFlag, type Template, type TemplateEntry } from '../training'
 import { defaultTempo, formatTut, parseTempo, saveDefaultTempo, saveTempoOfSet, tempoOfSet, tutSeconds } from '../tempo'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, Suspense, lazy } from 'react'
 import {
   activeWorkout, addSet, deleteSet, deleteWorkout, finishWorkout, groupExercises, lastPerformance, loadHistory, loadHome, startWorkout, workoutSets,
   type Exercise, type Group, type LastPerf, type SetRow, type Workout,
@@ -36,6 +36,8 @@ function useNow(ms = 1000) {
 
 interface Summary { group: string | null; minutes: number; exercises: number; sets: number; reps: number; volume: number }
 
+const Celebration = lazy(() => import('../fx/Celebration'))
+
 export function Treino({ pending, clearPending, onDone }: { pending: string | null; clearPending: () => void; onDone: () => void }) {
   const [state, setState] = useState<'loading' | 'pick' | 'active' | 'summary'>('loading')
   const [workout, setWorkout] = useState<Workout | null>(null)
@@ -64,6 +66,8 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   const [confirmEnd, setConfirmEnd] = useState(false)
   const bests = useRef<Record<string, number>>({}) // melhor carga por exercício (nome) no histórico, para avisar de recorde
   const [prBanner, setPrBanner] = useState<string | null>(null)
+  const [party, setParty] = useState(0) // muda a cada recorde: uma nova onda de confete
+  const prTimer = useRef(0)
   const now = useNow()
   useEffect(() => { setLinks(workout ? loadLinks(workout.id) : {}) }, [workout?.id])
   const rounds = useMemo(() => supersetGroups(exercises.map((e) => e.id), links), [exercises, links])
@@ -126,8 +130,10 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
     if (flag !== 'warmup' && isNewRecord(bests.current[ex.name], kg, reps)) {
       bests.current[ex.name] = kg
       setPrBanner(`Novo recorde em ${ex.name}: ${formatKg(kg)} kg!`)
+      setParty((n) => n + 1)
       try { navigator.vibrate?.([60, 40, 60, 40, 140]) } catch { /* sem vibração */ }
-      setTimeout(() => setPrBanner(null), 6000)
+      clearTimeout(prTimer.current) // um recorde novo não pode ser apagado pelo relógio do anterior
+      prTimer.current = window.setTimeout(() => setPrBanner(null), 6000)
     }
     const upNext = nextInRound(rounds, ex.id)
     if (upNext) {
@@ -238,7 +244,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
 
   return (
     <>
-      <div className="row">
+      <div className="row workout-head">
         <div className="grow">
           <div className="title" style={{ margin: 0 }}>{prettyGroupName(workout?.muscle_group_name ?? 'Treino livre')}</div>
           <div className="muted num">{clock(now - Date.parse(workout!.started_at))}</div>
@@ -265,7 +271,10 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
         </form>
       )}
       {tplMsg && <div className="card muted" role="status">{tplMsg}</div>}
-      {prBanner && <div className="card hero" role="status" style={{ cursor: "default" }}><b>🏆 {prBanner}</b></div>}
+      {prBanner && <div className="card hero pr-banner" role="status" style={{ cursor: "default" }}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9 20l1-3h4l1 3" /></svg>
+        <b>{prBanner}</b></div>}
+      {party > 0 && <Suspense fallback={null}><Celebration key={party} onDone={() => setParty(0)} /></Suspense>}
       {note && <div className="card muted">{note}</div>}
       {error && <div className="card error">{error}</div>}
       {exercises.length === 0 && <div className="card muted">Este treino não tem exercícios. Adicione exercícios ao grupo no app.</div>}

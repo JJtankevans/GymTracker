@@ -74,6 +74,12 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Stretch Pill Toggle no "Aviso do descanso" (Mais) — `web/src/fx/stretch.ts` | ❌ | Compose: trocar o `Switch` do Material pelo botão que estica (geometria 44×20, mola ω26/ζ.5) |
 | Compare Slider na prévia da "Foto com estatísticas" (sua foto × com números) — `web/src/fx/CompareSlider.tsx` | ❌ | Compose: `PhotoShare.kt` mostra só o resultado; adicionar divisória arrastável com `clipRect` |
 
+## Componentes OriginKit (30/11)
+| Funcionalidade (web) | Android | Notas |
+|---|---|---|
+| Gold Confetti Burst no recorde novo (Treino) — `web/src/fx/GoldConfetti.tsx` + `Celebration.tsx` | ❌ | Compose: Canvas com as folhas girando em 3D (mesmas constantes), uma onda só (~3,8 s), sem bloquear toque; sem animação com "remover animações" ligado |
+| Título do treino em linha própria e aviso de recorde preso ao topo na rolagem | ❌ | Conferir se o Android tem o mesmo aperto no cabeçalho |
+
 ## Como atualizar
 1. Criou algo na web? Acrescente a linha na tabela certa com ❌.
 2. Levou para o Android? Troque por ✅ e ponha o hash do commit.
