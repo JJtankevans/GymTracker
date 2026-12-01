@@ -164,6 +164,11 @@ private fun AnalysisCard(a: com.vitoroliveira.gymtracker.presentation.body.Analy
                     Text("%02d/%02d  ${h.exercise}: ${kg(h.kg)} kg × ${h.reps}".format(d.dayOfMonth, d.monthNumber), style = MaterialTheme.typography.bodyMedium)
                 }
             }
+            val gear = androidx.compose.runtime.remember(a.points) { com.vitoroliveira.gymtracker.presentation.body.equipmentSets(a.points) }
+            if (gear.isNotEmpty()) {
+                Text("Séries por equipamento", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(gear.joinToString("  ·  ") { "${it.first} ${it.second}" }, style = MaterialTheme.typography.bodyMedium)
+            }
             val top = a.records.groupBy { it.exercise }.entries.take(5)
             if (top.isNotEmpty()) {
                 Text("Recordes por faixa", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -363,6 +368,7 @@ private fun BodyWeightCard(body: BodyData, onLog: (Int, Double) -> Unit, onDelet
                 if (latest == null) "Registre seu peso para acompanhar a evolução." else "Registre mais um dia para ver o gráfico.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (latest != null) WeightGoal(body)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     input, { input = it.filter { c -> c.isDigit() || c == ',' || c == '.' } },

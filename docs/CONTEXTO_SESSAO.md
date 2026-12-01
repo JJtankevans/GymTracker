@@ -273,3 +273,9 @@ Quer autonomia ("yolo, sem perguntas"), mas **antes de commitar/encerrar a sess�
 - **Verificado:** `:shared:testDebugUnitTest` ok; assembleDebug ok; no emulador: selos do mês, semana × semana (0→1 treino, 0→875 kg), volume por exercício, Análises, nota gravada e exibida, descanso por exercício (Pulley 45 s mantido depois de o Supino ficar em 2 min), aquecimento sugerido, "dez" inteiro. Os 2 treinos de teste foram apagados e as preferências de teste removidas.
 - **Não verificado:** nota abrindo já com o teclado (ajuste feito depois do teste), variações no platô com platô real, layout Foco, celular de verdade, temas além do Studio.
 - **Visto e não mexido:** o Android guarda treino finalizado sem nenhuma série (a web descarta); o 1RM ao vivo mostra 2 casas (a web, 1).
+
+## 30/11/2026 (leva 2, Android)
+- Treino finalizado sem série agora é **descartado** (confere no banco antes de apagar; teste no :shared); 1RM ao vivo com 1 casa.
+- Análises: **séries por equipamento** (#590). Evolução: **meta de peso com projeção** (#586, `WeightGoal.kt`, meta só no aparelho).
+- Verificado: :shared ok, build ok; no emulador a projeção apareceu ("-0,4 kg por semana…") e o treino vazio sumiu do histórico. Meta de teste removida.
+- Não visto na tela: a linha de equipamento e o 1RM com 1 casa.

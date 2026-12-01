@@ -59,6 +59,8 @@ data class WorkoutUiState(
     val timerState: TimerState = TimerState(),
     val errorMessage: String? = null,
     val isWorkoutFinished: Boolean = false,
+    /** Treino finalizado sem nenhuma série: foi apagado em vez de virar um item vazio no histórico. */
+    val isDiscarded: Boolean = false,
     val activeWorkoutToRecover: Workout? = null,
     /** Última vez / recorde por exercício (id → baseline). */
     val baselines: Map<String, ExerciseBaseline> = emptyMap(),
@@ -377,6 +379,14 @@ class WorkoutViewModel(
             try {
                 // séries que ainda estão indo para o banco entram no resumo e no post do feed (o gatilho calcula na hora do fim)
                 pendingSaves.toList().joinAll()
+                // sem série nenhuma não há treino: apaga (como na web). Confere no banco antes, para nunca apagar algo com dados
+                if (_uiState.value.completedSets.isEmpty() && workoutRepository.getSetsForWorkout(workoutId).isEmpty()) {
+                    workoutRepository.deleteWorkout(workoutId)
+                    timerManager.cancel()
+                    tickerJob?.cancel()
+                    _uiState.value = _uiState.value.copy(isLoading = false, activeWorkout = null, isDiscarded = true)
+                    return@launch
+                }
                 workoutRepository.finishWorkout(workoutId)
                 timerManager.cancel()
                 tickerJob?.cancel()

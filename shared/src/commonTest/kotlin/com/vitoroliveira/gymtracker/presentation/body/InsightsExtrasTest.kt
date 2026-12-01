@@ -42,4 +42,21 @@ class InsightsExtrasTest {
         assertTrue(v.isNotEmpty() && "Supino Reto com Barra" !in v)
         assertEquals(emptyList(), variationsFor("Exercício que não existe"))
     }
+
+    @Test fun projecaoDePesoPerdendoMeioQuiloPorSemana() {
+        val today = 20_000
+        val pts = (0..3).map { w -> (today - 7 * (3 - w)) to (80.0 - 0.5 * w) }
+        val p = projectWeight(pts, 75.0, today)!!
+        assertTrue(kotlin.math.abs(p.perWeek + 0.5) < 0.001)
+        assertTrue(kotlin.math.abs(p.weeksLeft!! - 7.0) < 0.001)
+        assertEquals(today + 49, p.epochDay)
+        assertNull(projectWeight(pts, 90.0, today)!!.weeksLeft) // meta para o outro lado
+        assertNull(projectWeight(pts.take(2), 75.0, today))
+    }
+
+    @Test fun seriesPorEquipamento() {
+        val e = equipmentSets(listOf(set("2026-11-24T10:00:00Z", 10.0), set("2026-11-24T10:00:00Z", 10.0), set("2026-11-24T10:00:00Z", 5.0, ex = "Coisa inventada")))
+        assertEquals(2, e.first().second)
+        assertEquals("Outros" to 1, e.last())
+    }
 }

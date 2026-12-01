@@ -147,7 +147,7 @@ fun ActiveWorkoutScreen(
     val ongoingNotifier = remember { WorkoutOngoingNotifier(context) }
     LaunchedEffect(uiState.activeWorkout?.id, uiState.summary != null) {
         val w = uiState.activeWorkout
-        if (w != null && uiState.summary == null) ongoingNotifier.show(w.startedAt, muscleGroupName) else if (uiState.summary != null) ongoingNotifier.cancel()
+        if (w != null && uiState.summary == null) ongoingNotifier.show(w.startedAt, muscleGroupName) else if (uiState.summary != null || uiState.isDiscarded) ongoingNotifier.cancel()
     }
     var askedNotificationPermission by rememberSaveable { mutableStateOf(false) }
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -233,6 +233,8 @@ fun ActiveWorkoutScreenContent(
     topSlot: @Composable () -> Unit = {}
 ) {
     var showFinishDialog by remember { mutableStateOf(false) }
+    // treino vazio descartado: não há resumo para mostrar, volta direto
+    LaunchedEffect(uiState.isDiscarded) { if (uiState.isDiscarded) onSummaryDone() }
     // Supersérie (#575): ligação entre exercícios guardada no aparelho; em grupo o descanso só vem no fim da rodada.
     val appCtx = androidx.compose.ui.platform.LocalContext.current
     val workoutKey = uiState.activeWorkout?.id
@@ -404,7 +406,7 @@ fun ActiveWorkoutScreenContent(
             title = { Text("Finalizar treino") },
             text = {
                 Text(
-                    if (sets == 0) "Você ainda não registrou nenhuma série. Deseja finalizar mesmo assim?"
+                    if (sets == 0) "Você ainda não registrou nenhuma série. Se finalizar agora, o treino vazio é descartado."
                     else "Você registrou $sets ${if (sets == 1) "série" else "séries"}. Deseja finalizar o treino?"
                 )
             },
@@ -867,7 +869,7 @@ fun ExerciseWorkoutCard(
             if (rm != null) {
                 val lastRm = if (baseline?.lastWeightKg != null && baseline.lastReps != null) com.vitoroliveira.gymtracker.presentation.workout.liveOneRm(baseline.lastWeightKg!!, baseline.lastReps!!) else null
                 Text(
-                    "1RM estimado: ${formatKg(rm)} kg" + (if (lastRm != null && rm > lastRm + 0.05) " · acima da última vez" else ""),
+                    "1RM estimado: ${formatKg(kotlin.math.round(rm * 10) / 10.0)} kg" + (if (lastRm != null && rm > lastRm + 0.05) " · acima da última vez" else ""),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

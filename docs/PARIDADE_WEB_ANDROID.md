@@ -48,12 +48,12 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Comparativo semana atual × anterior (treinos, séries, volume) | ✅ (30/11) | `InsightsExtras.kt` + `WeekCards.kt` na Evolução |
 | Calorias do mês (estimativa, MET 5) — #556 | ❌ | Web: `estimateKcal` (já está em `Insights.kt`, falta a tela) |
 | Volume por exercício (8 semanas) — #580 | ✅ (30/11) | `ExerciseVolumeCard` na Evolução |
-| Séries por equipamento — #590 | ❌ | |
+| Séries por equipamento — #590 | ✅ (30/11) | Na caixa de Análises |
 | Intensidade (RPE médio) e fadiga — #591 | ❌ | Android tem `RpeStore`; ligar |
 | Energia × desempenho — #587 | ❌ | Depende do registro de energia |
 | TUT semanal por músculo — #600 | ❌ | Web: `weeklyTutByMuscle` (só séries com cadência) |
 | Fadiga semanal (RPE + sono + energia, nota 0–100) — #606 | ❌ | Web: `fatigueWeeks` |
-| Meta de peso com projeção de data — #586 | ❌ | |
+| Meta de peso com projeção de data — #586 | ✅ (30/11) | `WeightGoal.kt`, no cartão de peso; meta só no aparelho |
 
 ## Conquistas
 | Funcionalidade (web) | Android | Notas |

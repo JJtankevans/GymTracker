@@ -169,6 +169,17 @@ class WorkoutViewModelTest {
         assertTrue(vm.uiState.value.newRecordExerciseIds.isEmpty())
     }
 
+    @Test fun finalizarSemSerieDescartaOTreino() {
+        val vm = vm()
+        vm.startWorkout(null)
+        vm.finishWorkout()
+        val s = vm.uiState.value
+        assertTrue(s.isDiscarded)
+        assertFalse(workouts.finished, "treino vazio não pode ser fechado como concluído")
+        assertEquals(null, s.activeWorkout)
+        assertEquals(null, s.summary)
+    }
+
     @Test fun finalizarGeraResumo() {
         workouts.baselines = mapOf("e1" to ExerciseBaseline(recordWeightKg = 60.0))
         val vm = vm()

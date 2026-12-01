@@ -63,3 +63,27 @@ fun variationsFor(exercise: String, n: Int = 3): List<String> {
     val same = ExerciseCatalog.all.filter { it.muscle == cur.muscle && it.name != cur.name }
     return (same.filter { it.equipment != cur.equipment } + same.filter { it.equipment == cur.equipment }).take(n).map { it.name }
 }
+
+/** Séries por equipamento (#590), do mais usado para o menos; o que não está no catálogo conta como "Outros". */
+fun equipmentSets(points: List<AnalysisSet>): List<Pair<String, Int>> =
+    points.groupingBy { ExerciseCatalog.find(it.exercise)?.equipment?.label ?: "Outros" }.eachCount()
+        .entries.sortedByDescending { it.value }.map { it.key to it.value }
+
+/** Tendência do peso e quando a meta chega (#586). [weeksLeft] é null quando o peso está parado ou indo para o outro lado. */
+data class WeightProjection(val perWeek: Double, val weeksLeft: Double?, val epochDay: Int?)
+
+/** Reta de mínimos quadrados dos últimos [days] dias; [entries] = (dia desde 1970, kg). Precisa de 3 registros. */
+fun projectWeight(entries: List<Pair<Int, Double>>, goalKg: Double, today: Int, days: Int = 56): WeightProjection? {
+    val pts = entries.filter { it.first >= today - days }
+    if (pts.size < 3) return null
+    val mt = pts.sumOf { it.first.toDouble() } / pts.size
+    val mk = pts.sumOf { it.second } / pts.size
+    val den = pts.sumOf { (it.first - mt) * (it.first - mt) }
+    if (den == 0.0) return null
+    val slope = pts.sumOf { (it.first - mt) * (it.second - mk) } / den // kg por dia
+    val perWeek = slope * 7
+    val toGo = goalKg - (mk + slope * (today - mt))
+    if (kotlin.math.abs(perWeek) < 0.02 || kotlin.math.sign(toGo) != kotlin.math.sign(perWeek)) return WeightProjection(perWeek, null, null)
+    val daysLeft = toGo / slope
+    return WeightProjection(perWeek, daysLeft / 7, today + daysLeft.roundToInt())
+}
