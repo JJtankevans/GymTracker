@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { parseWorkoutCsv } from './importCsv'
 
 type Row = Record<string, unknown>
-const db = { exercises: [] as Row[], workouts: [] as Row[], workout_sets: [] as Row[], failSets: false }
+const db = { exercises: [] as Row[], workouts: [] as Row[], workout_sets: [] as Row[], failSets: false, failDelete: false }
 function table(name: 'exercises' | 'workouts' | 'workout_sets') {
   let run: () => { data: unknown; error: { message: string } | null } = () => ({ data: db[name], error: null })
   const api: Record<string, unknown> = {}
   api.insert = (rows: Row[]) => { run = () => { if (name === 'workout_sets' && db.failSets) return { data: null, error: { message: 'recusado' } }; db[name].push(...rows); return { data: null, error: null } }; return api }
-  api.delete = () => { run = () => ({ data: [], error: null }); return { ...api, in: (_: string, ids: string[]) => { run = () => { db.workouts = db.workouts.filter((w) => !ids.includes(w.id as string)); db.workout_sets = db.workout_sets.filter((s) => !ids.includes(s.workout_id as string)); return { data: [], error: null } }; return api } } }
+  api.delete = () => { run = () => ({ data: [], error: null }); return { ...api, in: (_: string, ids: string[]) => { run = () => { if (db.failDelete) return { data: null, error: { message: 'sem rede' } }; db.workouts = db.workouts.filter((w) => !ids.includes(w.id as string)); db.workout_sets = db.workout_sets.filter((s) => !ids.includes(s.workout_id as string)); return { data: [], error: null } }; return api } } }
   for (const m of ['select', 'gte', 'lte', 'order', 'range', 'limit']) api[m] = () => api
   api.then = (ok: (v: unknown) => unknown, no?: (e: unknown) => unknown) => Promise.resolve(run()).then(ok, no)
   return api
@@ -27,7 +27,7 @@ describe('gravar a planilha', () => {
   beforeEach(() => {
     const m = new Map<string, string>()
     vi.stubGlobal('localStorage', { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) })
-    db.exercises = [{ id: 'e1', name: 'Supino reto' }]; db.workouts = []; db.workout_sets = []; db.failSets = false
+    db.exercises = [{ id: 'e1', name: 'Supino reto' }]; db.workouts = []; db.workout_sets = []; db.failSets = false; db.failDelete = false
   })
 
   it('junta com o que existe, cria um só para o mesmo nome, numera as séries e não repete', async () => {
@@ -56,6 +56,17 @@ describe('gravar a planilha', () => {
     db.failSets = true
     const r = await importWorkouts(parseWorkoutCsv(csv), {})
     expect(r).toMatchObject({ workouts: 0, error: 'recusado' })
+    expect(db.workouts).toHaveLength(0)
+  })
+
+  it('se nem a limpeza passar, os treinos pela metade continuam podendo ser desfeitos', async () => {
+    const { importWorkouts, lastImport, undoImport } = await import('./importApply')
+    db.failSets = true; db.failDelete = true
+    const r = await importWorkouts(parseWorkoutCsv(csv), {})
+    expect(r.error).toMatch(/incompletos/)
+    expect(lastImport()).toHaveLength(2)
+    db.failDelete = false
+    await undoImport()
     expect(db.workouts).toHaveLength(0)
   })
 })

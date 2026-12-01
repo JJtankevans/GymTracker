@@ -43,7 +43,7 @@ export function Importar() {
       if (r.exercises) parts.push(plural(r.exercises, 'exercício novo', 'exercícios novos'))
       if (r.repeated) parts.push(`${plural(r.repeated, 'já estava', 'já estavam')} no histórico`)
       setMsg(parts.join(' · ') + '.')
-      if (r.error) setError(`A importação parou: ${r.error}. Escolha o arquivo de novo para continuar de onde parou.`)
+      if (r.error) setError(`A importação parou: ${r.error}. Depois, escolha o arquivo de novo para continuar de onde parou.`)
       setFile(null)
     } catch (e) { setMsg(''); setError((e as Error).message) }
     setUndoable(lastImport().length); setBusy(false)

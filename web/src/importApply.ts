@@ -89,17 +89,20 @@ export async function importWorkouts(file: CsvFile, match: Record<string, string
         return { warmup: s.warmup, row: { id: crypto.randomUUID(), workout_id: id, exercise_id, set_number: n, reps: s.reps, weight_kg: s.kg, completed_at: new Date(Date.parse(w.startedAt) + step * (k + 1)).toISOString() } }
       })
     })
+    const batchIds = batch.map((b) => b.id)
+    remember([...done, ...batchIds]) // antes de gravar: o que ficar pela metade ainda pode ser desfeito
     try {
       // já nasce finalizado: o feed só publica quando um treino é finalizado por atualização, então nada vai para lá
       await must(supabase.from('workouts').insert(batch.map(({ w, id }) => ({ id, profile_id, started_at: w.startedAt, finished_at: w.finishedAt, notes: w.title || null }))))
       await must(supabase.from('workout_sets').insert(rows.map((r) => r.row)))
     } catch (e) {
-      await supabase.from('workouts').delete().in('id', batch.map((b) => b.id)).select('id')
+      const cleanup = await supabase.from('workouts').delete().in('id', batchIds).select('id')
       out.error = (e as Error).message
+      if (cleanup.error) out.error += '. Podem ter ficado treinos incompletos: use "Desfazer a última importação" antes de tentar de novo'
+      else remember(done)
       break
     }
-    done.push(...batch.map((b) => b.id))
-    remember(done)
+    done.push(...batchIds)
     for (const r of rows) if (r.warmup) setFlag(r.row.id, 'warmup')
     out.workouts += batch.length
     out.sets += rows.length
