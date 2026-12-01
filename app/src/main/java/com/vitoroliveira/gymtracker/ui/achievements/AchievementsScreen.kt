@@ -108,6 +108,7 @@ private fun AchievementFamily.icon(): ImageVector = when (this) {
     AchievementFamily.VOLUME -> Icons.Default.Scale
     AchievementFamily.RECORDS -> Icons.Default.EmojiEvents
     AchievementFamily.SPECIAL -> Icons.Default.Star
+    AchievementFamily.MONTH -> Icons.Default.DateRange
 }
 
 @Composable

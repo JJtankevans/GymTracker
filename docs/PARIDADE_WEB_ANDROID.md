@@ -15,9 +15,9 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Cadência `3-1-2-0` opcional e TUT por série — #581 | ✅ (22/11) | `TempoStore`; aparece como "· TUT 1min12" na série. Migração 017 |
 | Sugestão de carga (+2,5/+5 kg ao bater reps) — #559 | ✅ `LoadSuggester` (mais completo) | Não criar de novo |
 | Aquecimento sugerido por exercício — #579 | ✅ (22/11) | Já existia no detalhe do exercício; agora também aparece no cartão do treino (antes da 1ª série); compilado, mas NÃO visto na tela (a carga de teste era leve demais para gerar aquecimento) |
-| Nota por exercício (banco, pegada) — #582 | ❌ | Web: só no aparelho (`gt-note-<id>`) |
-| Descanso próprio por exercício — #576 | ❌ | Android lembra um descanso único; falta por exercício |
-| Modo foco (um exercício por vez) — #584 | ❌ | |
+| Nota por exercício (banco, pegada) — #582 | ✅ (30/11) | `NoteStore` + `ExerciseNote.kt`, nos layouts lista e Foco; só no aparelho |
+| Descanso próprio por exercício — #576 | ✅ (30/11) | `RestStore`; sem escolha usa o último tempo geral |
+| Modo foco (um exercício por vez) — #584 | ✅ | O layout de treino "Foco" (temas que o usam) já mostra um exercício por vez |
 | Série cronometrada ao vivo (fases da cadência com bip) — #599 | ✅ (22/11) | `TrainingExtras.kt` (`liveSchedule`/`phaseAt`) + `LiveSetTimer.kt` (ToneGenerator); conferido no emulador |
 | 1RM estimado na série e aviso de recorde estimado — #605 | ✅ parcial (22/11) | Mostra o 1RM estimado; o aviso compara com a **última vez** ("acima da última vez"), não com o melhor 1RM histórico (o app não tem esse número por exercício no treino) |
 | Marcas de série: aquecimento (não conta em volume/recordes), drop-set, rest-pause, falha — #603/#604 | ⚠️ parcial (22/11) | `FlagStore`; marca, mostra na lista e **tira o aquecimento só do resumo do treino**. NÃO tira de Histórico/Evolução/"Hoje"/recordes: esses números vêm do servidor sem o id da série (a marca no banco está escrita na migração 018, ainda não aplicada) |
@@ -39,15 +39,15 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
 | Equilíbrio empurrar×puxar e quadríceps×posterior — #557 | ✅ | `Insights.kt` |
-| Platôs — #558 | ✅ | Falta "variações sugeridas" (web: `variationsFor`) ❌ |
+| Platôs — #558 | ✅ | `Insights.kt`; variações sugeridas desde 30/11 (`variationsFor`) |
 | Recordes por faixa 1/5/10RM — #555 | ✅ | |
 | Comparar dois treinos — #573 | ✅ | |
 | Pesquisa no histórico — #577 | ✅ | |
 | Exportar CSV — #565 | ✅ | Já existia (`CsvExport`) |
 | Mapa de calor — #574 | ✅ | Já existia (`TrainingHeatmap`) |
-| Comparativo semana atual × anterior (treinos, séries, volume) | ❌ | Web: `compareWeeks` |
+| Comparativo semana atual × anterior (treinos, séries, volume) | ✅ (30/11) | `InsightsExtras.kt` + `WeekCards.kt` na Evolução |
 | Calorias do mês (estimativa, MET 5) — #556 | ❌ | Web: `estimateKcal` (já está em `Insights.kt`, falta a tela) |
-| Volume por exercício (8 semanas) — #580 | ❌ | |
+| Volume por exercício (8 semanas) — #580 | ✅ (30/11) | `ExerciseVolumeCard` na Evolução |
 | Séries por equipamento — #590 | ❌ | |
 | Intensidade (RPE médio) e fadiga — #591 | ❌ | Android tem `RpeStore`; ligar |
 | Energia × desempenho — #587 | ❌ | Depende do registro de energia |
@@ -58,7 +58,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 ## Conquistas
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
-| Selos do mês (treinos, dias, volume) — #564 | ❌ | |
+| Selos do mês (treinos, dias, volume) — #564 | ✅ (30/11) | Família "Este mês" nas Conquistas |
 | Desafio pessoal de 30 dias — #592 | ❌ | |
 
 ## Social
@@ -77,7 +77,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 ## Componentes OriginKit (30/11)
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
-| Gold Confetti Burst no recorde novo (Treino) — `web/src/fx/GoldConfetti.tsx` + `Celebration.tsx` | ❌ | Compose: Canvas com as folhas girando em 3D (mesmas constantes), uma onda só (~3,8 s), sem bloquear toque; sem animação com "remover animações" ligado |
+| Gold Confetti Burst no recorde novo (Treino) — `web/src/fx/GoldConfetti.tsx` + `Celebration.tsx` | ✅ já tinha | O app já comemora recorde com confete e frase (`RecordCelebration.kt`). Se quiser o mesmo visual dourado, portar as constantes do cache |
 | Título do treino em linha própria e aviso de recorde preso ao topo na rolagem | ❌ | Conferir se o Android tem o mesmo aperto no cabeçalho |
 
 ## Como atualizar

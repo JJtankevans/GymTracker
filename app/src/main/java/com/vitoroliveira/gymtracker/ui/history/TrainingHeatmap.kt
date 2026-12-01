@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,9 +51,14 @@ fun TrainingHeatmap(calendar: TrainingCalendar, modifier: Modifier = Modifier) {
                     // meses
                     Row {
                         Spacer(Modifier.width(labelW + gap))
-                        calendar.monthLabels.forEach { label ->
+                        calendar.monthLabels.forEachIndexed { i, label ->
                             Box(Modifier.width(cell + gap)) {
-                                if (label != null) Text(label, fontSize = 9.sp, maxLines = 1, softWrap = false, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                // nas duas últimas colunas o nome cresce para a esquerda, senão a borda do cartão o corta ("dez" virava "de")
+                                val atEnd = i >= calendar.monthLabels.size - 2
+                                if (label != null) Text(
+                                    label, fontSize = 9.sp, maxLines = 1, softWrap = false, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = if (atEnd) Modifier.wrapContentWidth(Alignment.End, unbounded = true) else Modifier
+                                )
                             }
                         }
                     }

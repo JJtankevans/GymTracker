@@ -649,10 +649,8 @@ fun ExerciseWorkoutCard(
     var weightError by remember { mutableStateOf(false) }
     var repsTouched by remember { mutableStateOf(false) }
     var showTimerOptions by remember { mutableStateOf(false) }
-    // Descanso lembrado entre treinos: ao registrar a série ele começa sozinho (pesquisa de UX: não exigir toque extra).
-    val restPrefs = androidx.compose.ui.platform.LocalContext.current
-        .getSharedPreferences("gymtracker_prefs", android.content.Context.MODE_PRIVATE)
-    var rememberedRest by remember { mutableIntStateOf(restPrefs.getInt("rest_seconds", 0)) }
+    // Descanso lembrado por exercício: ao registrar a série ele começa sozinho (pesquisa de UX: não exigir toque extra).
+    var rememberedRest by remember(exercise.id) { mutableIntStateOf(RestStore.get(tempoCtx, exercise.id)) }
 
     val suggestion = com.vitoroliveira.gymtracker.ui.components.rememberLoadSuggestion(
         exercise.name, baseline?.lastWeightKg, baseline?.lastReps, com.vitoroliveira.gymtracker.presentation.workout.phaseTargetReps(PhaseStore.get(tempoCtx), exercise.defaultReps)
@@ -676,6 +674,7 @@ fun ExerciseWorkoutCard(
             setFlag = null
             if (!skipRest) {
                 showTimerOptions = true
+                rememberedRest = RestStore.get(tempoCtx, exercise.id) // outro exercício pode ter mudado o tempo geral
                 if (rememberedRest > 0) onStartTimer(rememberedRest)
             }
         }
@@ -744,6 +743,8 @@ fun ExerciseWorkoutCard(
                     }
                 }
             }
+
+            ExerciseNote(exercise.id)
 
             if (hasNewRecord) {
                 Spacer(Modifier.height(8.dp))
@@ -956,7 +957,7 @@ fun ExerciseWorkoutCard(
                             selected = seconds == rememberedRest,
                             onClick = {
                                 rememberedRest = seconds
-                                restPrefs.edit().putInt("rest_seconds", seconds).apply()
+                                RestStore.put(tempoCtx, exercise.id, seconds)
                                 onStartTimer(seconds)
                                 showTimerOptions = false
                             },

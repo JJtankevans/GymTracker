@@ -80,6 +80,10 @@ fun EvolutionContent(
             item(key = "weight") { BodyWeightCard(body, onLog = onLog, onDelete = onDelete, onEditData = { showData = true }) }
             item(key = "measures") { MeasurementsCard(body.measurements, onLogMeasure, onDeleteMeasure) }
             if (evo.recap?.isEmpty == false || evo.yearRecap?.isEmpty == false) item(key = "recap") { RecapCard(evo.recap, evo.yearRecap, onOpenYear) }
+            evo.analysis?.takeIf { it.points.isNotEmpty() }?.let { a ->
+                item(key = "week-compare") { WeekCompareCard(a.points) }
+                item(key = "exercise-volume") { ExerciseVolumeCard(a.points) }
+            }
             evo.analysis?.takeIf { !it.isEmpty }?.let { a -> item(key = "analysis") { AnalysisCard(a) } }
             if (evo.weeklySets.any { it.sets > 0 }) item(key = "weekly-sets") { WeeklySetsCard(evo.weeklySets) }
             item(key = "lifts-title") {
@@ -119,7 +123,7 @@ private fun AnalysisCard(a: com.vitoroliveira.gymtracker.presentation.body.Analy
                 Text("${i.label}: ${i.setsA} × ${i.setsB} séries em 28 dias. ${if (i.setsA > i.setsB) i.a else i.b} tem mais que o dobro; considere equilibrar.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
             }
             a.plateaus.take(5).forEach { p ->
-                Text("${p.exercise}: sem novo recorde há ${p.weeks} semanas (1RM ${kg(p.bestOneRm)} kg). Tente uma semana leve ou uma variação.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                Text("${p.exercise}: sem novo recorde há ${p.weeks} semanas (1RM ${kg(p.bestOneRm)} kg). Tente uma semana leve ou uma variação${com.vitoroliveira.gymtracker.presentation.body.variationsFor(p.exercise).takeIf { it.isNotEmpty() }?.let { ": " + it.joinToString(", ") } ?: ""}.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
             }
             val refs = androidx.compose.runtime.remember(a.points) { com.vitoroliveira.gymtracker.presentation.body.workoutRefs(a.points) }
             if (refs.size >= 2) {

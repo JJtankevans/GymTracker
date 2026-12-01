@@ -91,4 +91,14 @@ class AchievementsTest {
         assertEquals(2, all.getValue("SPECIAL_WEEKEND").progress)
         assertTrue(Achievements.compute(AchievementInput(emptyList(), 3)).none { it.family == AchievementFamily.SPECIAL })
     }
+
+    @Test fun selosDoMesContamSoOMesCorrente() {
+        val today = kotlinx.datetime.LocalDate(2026, 11, 25)
+        val dates = listOf(kotlinx.datetime.LocalDate(2026, 11, 2), kotlinx.datetime.LocalDate(2026, 11, 2), kotlinx.datetime.LocalDate(2026, 10, 30))
+        val b = Achievements.monthly(dates, weeklyGoal = 3, today = today, monthVolumeKg = 12_900.0)
+        assertEquals(listOf(2, 1, 12), b.map { it.progress })
+        assertEquals(12, b.first().target)
+        assertEquals("Novembro em dia", b.first().title)
+        assertEquals(2, Achievements.monthly(dates, 3, today, null).size)
+    }
 }

@@ -22,7 +22,7 @@ data class Achievement(
 
 enum class AchievementFamily(val label: String) {
     WORKOUTS("Treinos"), STREAK("Dias seguidos"), WEEKS("Semanas com a meta"), VOLUME("Volume total"), RECORDS("Recordes"),
-    SPECIAL("Especiais")
+    SPECIAL("Especiais"), MONTH("Este mês")
 }
 
 /** O que a tela sabe do usuário. Null = dado indisponível (a família some em vez de mostrar 0 errado). */
@@ -32,7 +32,11 @@ data class AchievementInput(
     val totalVolumeKg: Double? = null,
     val exercisesWithRecord: Int? = null,
     /** Início (hora local) e duração de cada treino, para as medalhas especiais. Vazio = família não aparece. */
-    val sessions: List<SessionInfo> = emptyList()
+    val sessions: List<SessionInfo> = emptyList(),
+    /** Hoje (fuso do aparelho). Null = sem selos do mês. */
+    val today: LocalDate? = null,
+    /** Volume levantado no mês corrente; null = o selo de volume do mês não aparece. */
+    val monthVolumeKg: Double? = null
 )
 
 data class SessionInfo(val start: LocalDateTime, val minutes: Long?)
@@ -76,11 +80,28 @@ object Achievements {
         )
     }
 
+    private val months = listOf("Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro")
+
+    /** Selos do mês corrente (#564): treinos, dias diferentes e toneladas. Zeram a cada mês. */
+    fun monthly(dates: List<LocalDate>, weeklyGoal: Int, today: LocalDate, monthVolumeKg: Double?): List<Achievement> {
+        val inMonth = dates.filter { it.year == today.year && it.month == today.month }
+        val name = months[today.month.ordinal]
+        val target = maxOf(4, weeklyGoal * 4)
+        fun badge(suffix: String, title: String, description: String, progress: Int, goal: Int) =
+            Achievement("MONTH_${today.year}_${today.month.ordinal + 1}_$suffix", AchievementFamily.MONTH, title, description, progress, goal)
+        return listOfNotNull(
+            badge("WORKOUTS", "$name em dia", "Faça $target treinos em ${name.lowercase()}", inMonth.size, target),
+            badge("DAYS", "$name constante", "Treine em 12 dias diferentes no mês", inMonth.distinct().size, 12),
+            monthVolumeKg?.let { badge("VOLUME", "$name pesado", "Levante 50 toneladas no mês", (it / 1000).toInt(), 50) }
+        )
+    }
+
     fun compute(input: AchievementInput): List<Achievement> {
         fun family(f: AchievementFamily, tiers: List<Pair<Int, String>>, progress: Int, describe: (Int) -> String) =
             tiers.map { (target, title) -> Achievement("${f.name}_$target", f, title, describe(target), progress, target) }
 
         return buildList {
+            input.today?.let { addAll(monthly(input.workoutDates, input.weeklyGoal, it, input.monthVolumeKg)) }
             addAll(family(AchievementFamily.WORKOUTS, workouts, input.workoutDates.size) {
                 if (it == 1) "Termine seu primeiro treino" else "Termine $it treinos"
             })

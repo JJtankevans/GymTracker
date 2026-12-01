@@ -65,7 +65,7 @@ fun FocusWorkoutBody(
     val cs = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
     val pager = rememberPagerState { exercises.size }
-    var rest by remember { mutableIntStateOf(90) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val timer = uiState.timerState
     val inputs = remember(exercises) { mutableStateMapOf<String, Pair<Int, Double>>() }
 
@@ -100,6 +100,7 @@ fun FocusWorkoutBody(
             val suggestion = rememberLoadSuggestion(e.name, base?.lastWeightKg, base?.lastReps, e.defaultReps)
             val (reps, kg) = inputs[id] ?: Pair(base?.lastReps ?: e.defaultReps, base?.lastWeightKg ?: suggestion?.weightKg ?: 0.0)
             val newRecord = e.id in uiState.newRecordExerciseIds
+            var rest by remember(e.id) { mutableIntStateOf(RestStore.get(context, e.id).takeIf { it > 0 } ?: 90) }
 
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
@@ -113,6 +114,7 @@ fun FocusWorkoutBody(
                     "Série ${sets.size + 1} de ${e.defaultSets}" + (base?.lastWeightKg?.let { "  ·  última: ${formatKg(it)} kg × ${base.lastReps ?: "-"}" } ?: ""),
                     style = MaterialTheme.typography.titleSmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center
                 )
+                ExerciseNote(e.id)
                 if (suggestion != null && suggestion.weightKg != kg) {
                     LoadSuggestionChip(suggestion, onApply = { inputs[id] = reps to it })
                 }
@@ -148,11 +150,11 @@ fun FocusWorkoutBody(
                     Text("REGISTRAR SÉRIE", fontSize = 20.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp)
                 }
 
-                // descanso: escolha uma vez, vale pro treino todo
+                // descanso: cada exercício guarda o seu (#576)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("Descanso", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
                     listOf(60, 90, 120, 180).forEach { s ->
-                        FilterChip(rest == s, { rest = s }, { Text(if (s < 120 || s == 180) "${s}s" else "${s / 60}min") })
+                        FilterChip(rest == s, { rest = s; RestStore.put(context, e.id, s) }, { Text(if (s < 120 || s == 180) "${s}s" else "${s / 60}min") })
                     }
                 }
 

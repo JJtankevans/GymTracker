@@ -48,3 +48,38 @@ object CardioStore {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, encodeCardio(entries)).apply()
     }
 }
+
+/** Nota por exercício (banco, pegada, ajuste da máquina), só no aparelho (#582). */
+object NoteStore {
+    private const val PREFS = "gymtracker_exercise_notes"
+    const val MAX = 200
+
+    fun get(context: Context, exerciseId: String?): String =
+        if (exerciseId == null) "" else context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(exerciseId, "").orEmpty()
+
+    fun put(context: Context, exerciseId: String?, text: String) {
+        if (exerciseId == null) return
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
+            if (text.isBlank()) remove(exerciseId) else putString(exerciseId, text.take(MAX))
+        }.apply()
+    }
+}
+
+/** Descanso próprio de cada exercício (#576): o último tempo escolhido depois de uma série dele; sem escolha, o geral. */
+object RestStore {
+    private const val PREFS = "gymtracker_prefs"
+    private const val GENERAL = "rest_seconds"
+
+    fun get(context: Context, exerciseId: String?): Int {
+        val p = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val general = p.getInt(GENERAL, 0)
+        return if (exerciseId == null) general else p.getInt("rest_ex_$exerciseId", general)
+    }
+
+    fun put(context: Context, exerciseId: String?, seconds: Int) {
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
+            putInt(GENERAL, seconds)
+            if (exerciseId != null) putInt("rest_ex_$exerciseId", seconds)
+        }.apply()
+    }
+}
