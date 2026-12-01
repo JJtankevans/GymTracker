@@ -105,7 +105,11 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
         const ends = staleEndsAt(w.started_at, s.map((x) => x.completed_at))
         if (ends) {
           if (s.length === 0) { await deleteWorkout(w.id); setNote('Um treino esquecido, sem séries, foi descartado.') }
-          else { await finishWorkout(w.id, ends); setNote('Um treino esquecido foi encerrado no horário da última série.') }
+          else {
+            try { await finishWorkout(w.id, ends); setNote('Um treino esquecido foi encerrado no horário da última série.') }
+            // série guardada que não sobe: abre o treino, senão não haveria como apagá-la nem sair desta tela
+            catch (e) { setNote((e as Error).message); await open(w); return }
+          }
         } else { await open(w); return }
       }
       const home = await loadHome()
