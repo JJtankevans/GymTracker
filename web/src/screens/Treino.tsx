@@ -202,7 +202,6 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   if (state === 'pick') return (
     <>
       <div className="title">Treino</div>
-      <PendingSets workoutId={workout!.id} />
       {note && <div className="card muted">{note}</div>}
       {error && <div className="card error">{error}</div>}
       <div className="label">Escolha o grupo</div>
@@ -255,6 +254,14 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
         {workout?.muscle_group_id && <button className="btn" onClick={() => { setTplName(prettyGroupName(workout.muscle_group_name ?? 'Treino')); setTplMsg('') }}>Salvar modelo</button>}
         <button className="btn primary" onClick={() => setConfirmEnd(true)}>Finalizar</button>
       </div>
+      {/* logo abaixo do botão que a abriu: no fim da lista ela ficava fora da tela e atrás do cronômetro de descanso */}
+      {confirmEnd && (
+        <div className="card" role="dialog" aria-label="Finalizar treino">
+          <b>{sets.length === 0 ? 'Você ainda não registrou nenhuma série.' : 'Finalizar o treino?'}</b>
+          <p className="muted" style={{ margin: '6px 0 12px' }}>{sets.length === 0 ? 'Ao finalizar agora o treino vazio será descartado.' : `${sets.length} ${sets.length === 1 ? 'série registrada' : 'séries registradas'}.`}</p>
+          <div className="row"><button className="btn grow" onClick={() => setConfirmEnd(false)}>Continuar treinando</button><button className="btn primary grow" onClick={finish}>{sets.length === 0 ? 'Descartar' : 'Finalizar'}</button></div>
+        </div>
+      )}
       {tplName !== null && (
         <form className="card row" onSubmit={(e) => {
           e.preventDefault()
@@ -278,6 +285,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9 20l1-3h4l1 3" /></svg>
         <b>{prBanner}</b></div>}
       {party > 0 && <Suspense fallback={null}><Celebration key={party} onDone={() => setParty(0)} /></Suspense>}
+      <PendingSets workoutId={workout!.id} />
       {note && <div className="card muted">{note}</div>}
       {error && <div className="card error">{error}</div>}
       {exercises.length === 0 && <div className="card muted">Este treino não tem exercícios. Adicione exercícios ao grupo no app.</div>}
@@ -298,13 +306,6 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
           onToggleLink={() => { if (!workout) return; const n = toggleLink(exercises.map((e) => e.id), links, ex.id); setLinks(n); saveLinks(workout.id, n); setRoundHint(null) }} />
       ))}
 
-      {confirmEnd && (
-        <div className="card" role="dialog" aria-label="Finalizar treino">
-          <b>{sets.length === 0 ? 'Você ainda não registrou nenhuma série.' : 'Finalizar o treino?'}</b>
-          <p className="muted" style={{ margin: '6px 0 12px' }}>{sets.length === 0 ? 'Ao finalizar agora o treino vazio será descartado.' : `${sets.length} ${sets.length === 1 ? 'série registrada' : 'séries registradas'}.`}</p>
-          <div className="row"><button className="btn grow" onClick={() => setConfirmEnd(false)}>Continuar treinando</button><button className="btn primary grow" onClick={finish}>{sets.length === 0 ? 'Descartar' : 'Finalizar'}</button></div>
-        </div>
-      )}
 
       {restEnd > 0 && now - restEnd < 20000 && (
         <div className="island" role="timer" aria-live="off">

@@ -288,3 +288,7 @@ Quer autonomia ("yolo, sem perguntas"), mas **antes de commitar/encerrar a sess�
 - `web/src/offline.ts` (fila pura) + `data.ts` + `screens/PendingSets.tsx`. Série sem rede fica no aparelho com id gerado no cliente; sobe ao voltar a rede (evento online, a cada 20 s, ao abrir o treino, botão). Finalizar fica bloqueado enquanto houver série guardada; nada é apagado sem o servidor confirmar.
 - Só séries: começar o treino ainda exige rede.
 - 188 testes (inclui a camada de dados com a rede caindo, com Supabase falso) e build ok. **Não testado:** Supabase real (insert com `id` do cliente e `upsert ignoreDuplicates`), iPhone em modo avião, o aviso na tela.
+
+## 01/12/2026 00:1x — correção na web
+- **Erro meu corrigido:** o commit 8f13b22 quebrava a tela Treino (o aviso de série guardada entrou na escolha do grupo). Não chegou a ser publicado (a web não está na Vercel). A confirmação de "Finalizar" passou para o topo (ficava fora da tela, atrás do cronômetro).
+- Novo `npm run smoke` (`web/scripts/smoke.mjs`): abre todas as telas no modo demonstração e falha se alguma quebrar. **Rodar antes de cada commit na web** (o vitest não monta telas).

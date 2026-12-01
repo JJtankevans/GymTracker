@@ -1,0 +1,40 @@
+// Abre TODAS as telas em modo demonstração e falha se alguma quebrar. Os testes do vitest não montam as telas: foi
+// assim que um erro na escolha do treino passou. Uso: npm run smoke  (usa o Chrome instalado)
+import { spawn } from 'node:child_process'
+import { chromium } from 'playwright'
+
+const PORT = 5179
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
+const BASE = `http://localhost:${PORT}/?mock`
+let fail = 0, browser
+const check = (name, cond, extra = '') => { console.log((cond ? 'ok     ' : 'FALHOU ') + name + (cond ? '' : ' ' + extra)); if (!cond) fail++ }
+try {
+  for (let i = 0; i < 80; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 250)) } }
+  browser = await chromium.launch({ channel: 'chrome' })
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  await page.goto(BASE); await page.locator('.tab').first().waitFor()
+  const screen = async (name) => { await page.waitForTimeout(500); const text = (await page.locator('#root').innerText()).trim(); check(name, errors.length === 0 && text.length > 20, errors.splice(0).join(' | ') || 'tela vazia') }
+  const tab = (name) => page.locator('.tab', { hasText: name }).click()
+  await screen('Início')
+  await tab('Treino'); await screen('Treino: escolha do grupo')
+  await page.locator('button.card').first().click(); await screen('Treino aberto')
+  await page.getByRole('button', { name: /Registrar série 1/ }).first().click(); await screen('série registrada')
+  await page.getByRole('button', { name: 'Finalizar' }).first().click(); await screen('confirmar fim')
+  await page.getByRole('button', { name: 'Finalizar' }).last().click(); await screen('resumo do treino')
+  for (const t of ['Histórico', 'Grupos', 'Mais']) { await tab(t); await screen(t) }
+  for (const sub of ['Evolução', 'Recordes', 'Conquistas', 'Ferramentas', 'Feed', 'Análises']) {
+    await tab('Início'); await tab('Mais')
+    const item = page.locator('button.card', { hasText: sub }).first()
+    if (await item.count() === 0) { check(`Mais → ${sub}`, false, 'item não achado'); continue }
+    await item.click(); await screen(`Mais → ${sub}`)
+  }
+} catch (e) {
+  check('o roteiro chegou ao fim', false, e.message.split('\n')[0])
+} finally {
+  await browser?.close(); server.kill()
+}
+console.log(fail ? `${fail} falha(s)` : 'todas as telas abriram')
+process.exit(fail ? 1 : 0)
