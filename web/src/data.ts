@@ -2,6 +2,7 @@ import { MOCK, supabase } from './supabase'
 import { countsForStats, loadFlags } from './training'
 import type { GroupLite, WorkoutLite } from './rules'
 import { mockStore } from './mock'
+import { createQueue, isNetworkError } from './offline'
 
 export interface Group extends GroupLite { color_hex: string }
 export interface Workout extends WorkoutLite {}
@@ -73,31 +74,61 @@ export async function startWorkout(groupId: string | null): Promise<Workout> {
   )
 }
 
+// ───────────── séries sem internet (#596) ─────────────
+export const PENDING_EVENT = 'gt-pending'
+export const setQueue = createQueue(
+  { getItem: (k) => localStorage.getItem(k), setItem: (k, v) => localStorage.setItem(k, v) },
+  () => { if (typeof window !== 'undefined') window.dispatchEvent(new Event(PENDING_EVENT)) },
+)
+// insert que ignora id repetido: reenviar uma série que já tinha chegado não duplica
+const sendSet = async (row: SetRow): Promise<string | null> => {
+  const { error } = await supabase.from('workout_sets').upsert(row, { onConflict: 'id', ignoreDuplicates: true })
+  return error ? error.message : null
+}
+export const flushSets = (): Promise<void> => (MOCK || !setQueue.all().length ? Promise.resolve() : setQueue.flush(sendSet))
+
 export async function workoutSets(workoutId: string): Promise<SetRow[]> {
   if (MOCK) return mockStore.sets(workoutId)
-  return must<SetRow[]>(supabase.from('workout_sets').select('*').eq('workout_id', workoutId).order('completed_at'))
+  await flushSets()
+  return setQueue.merge(workoutId, await must<SetRow[]>(supabase.from('workout_sets').select('*').eq('workout_id', workoutId).order('completed_at')))
 }
 
 export async function addSet(workoutId: string, exerciseId: string, setNumber: number, reps: number, weightKg: number): Promise<SetRow> {
   if (MOCK) return mockStore.addSet(workoutId, exerciseId, setNumber, reps, weightKg)
-  return must<SetRow>(
-    supabase.from('workout_sets').insert({ workout_id: workoutId, exercise_id: exerciseId, set_number: setNumber, reps, weight_kg: weightKg }).select('*').single(),
-  )
+  const row: SetRow = { id: crypto.randomUUID(), workout_id: workoutId, exercise_id: exerciseId, set_number: setNumber, reps, weight_kg: weightKg, rest_seconds: null, completed_at: new Date().toISOString() }
+  // sem sinal nem tenta (na academia o pedido ficaria pendurado); com a fila ocupada, entra no fim para manter a ordem
+  if ((typeof navigator !== 'undefined' && navigator.onLine === false) || setQueue.of(workoutId).length) { setQueue.add(row); void flushSets(); return row }
+  const { data, error } = await supabase.from('workout_sets').insert({ id: row.id, workout_id: workoutId, exercise_id: exerciseId, set_number: setNumber, reps, weight_kg: weightKg }).select('*').single()
+  if (!error) return data as SetRow
+  if (!isNetworkError(error.message)) throw new Error(error.message)
+  setQueue.add(row)
+  return row
 }
 
 export async function deleteSet(id: string): Promise<void> {
   if (MOCK) return mockStore.deleteSet(id)
-  await must(supabase.from('workout_sets').delete().eq('id', id).select('id'))
+  const queued = setQueue.remove(id)
+  const { error } = await supabase.from('workout_sets').delete().eq('id', id).select('id')
+  // uma série que só estava na fila some mesmo sem rede
+  if (error && !(queued && isNetworkError(error.message))) throw new Error(error.message)
 }
 
 export async function finishWorkout(id: string, atIso?: string): Promise<void> {
   if (MOCK) return mockStore.finish(id)
+  await flushSets()
+  const waiting = setQueue.of(id)
+  if (waiting.length) {
+    const refused = waiting.find((q) => q.error)
+    throw new Error(refused ? `O servidor recusou uma série guardada (${refused.error}). Apague-a ou tente de novo.`
+      : `Sem internet: ${waiting.length} ${waiting.length === 1 ? 'série está guardada' : 'séries estão guardadas'} neste aparelho. Finalize quando a rede voltar.`)
+  }
   await must(supabase.from('workouts').update({ finished_at: atIso ?? new Date().toISOString() }).eq('id', id).select('id'))
 }
 
 export async function deleteWorkout(id: string): Promise<void> {
   if (MOCK) return mockStore.deleteWorkout(id)
   await must(supabase.from('workouts').delete().eq('id', id).select('id'))
+  setQueue.dropWorkout(id)
 }
 
 // ───────────── histórico e grupos ─────────────

@@ -283,3 +283,8 @@ Quer autonomia ("yolo, sem perguntas"), mas **antes de commitar/encerrar a sess�
 ## 30/11/2026 (leva 3, Android)
 - **Desafio de 30 dias** nas Conquistas (#592): `PersonalChallenge.kt` (:shared, 2 testes) + `ChallengeCard.kt`; um por vez, no aparelho.
 - :shared e assembleDebug ok. **NÃO visto na tela:** o app no emulador voltou deslogado (provável: o emulador foi encerrado à força depois de renovar a sessão). **O Thiago precisa entrar de novo no emulador.** Para fechar o emulador sem perder dados: `adb emu kill`.
+
+## 30/11/2026 — web: séries sem internet (#596, parte)
+- `web/src/offline.ts` (fila pura) + `data.ts` + `screens/PendingSets.tsx`. Série sem rede fica no aparelho com id gerado no cliente; sobe ao voltar a rede (evento online, a cada 20 s, ao abrir o treino, botão). Finalizar fica bloqueado enquanto houver série guardada; nada é apagado sem o servidor confirmar.
+- Só séries: começar o treino ainda exige rede.
+- 188 testes (inclui a camada de dados com a rede caindo, com Supabase falso) e build ok. **Não testado:** Supabase real (insert com `id` do cliente e `upsert ignoreDuplicates`), iPhone em modo avião, o aviso na tela.

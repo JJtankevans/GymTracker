@@ -80,6 +80,11 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Gold Confetti Burst no recorde novo (Treino) — `web/src/fx/GoldConfetti.tsx` + `Celebration.tsx` | ✅ já tinha | O app já comemora recorde com confete e frase (`RecordCelebration.kt`). Se quiser o mesmo visual dourado, portar as constantes do cache |
 | Título do treino em linha própria e aviso de recorde preso ao topo na rolagem | ❌ | Conferir se o Android tem o mesmo aperto no cabeçalho |
 
+## Sem internet (30/11)
+| Funcionalidade (web) | Android | Notas |
+|---|---|---|
+| Fila de séries sem rede (#596): guarda no aparelho, id gerado no cliente, envia ao voltar a rede — `web/src/offline.ts` | ❌ | Android: card #345 |
+
 ## Como atualizar
 1. Criou algo na web? Acrescente a linha na tabela certa com ❌.
 2. Levou para o Android? Troque por ✅ e ponha o hash do commit.

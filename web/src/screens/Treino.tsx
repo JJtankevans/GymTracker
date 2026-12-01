@@ -36,6 +36,8 @@ function useNow(ms = 1000) {
 
 interface Summary { group: string | null; minutes: number; exercises: number; sets: number; reps: number; volume: number }
 
+import { PendingSets } from './PendingSets'
+
 const Celebration = lazy(() => import('../fx/Celebration'))
 
 export function Treino({ pending, clearPending, onDone }: { pending: string | null; clearPending: () => void; onDone: () => void }) {
@@ -200,6 +202,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   if (state === 'pick') return (
     <>
       <div className="title">Treino</div>
+      <PendingSets workoutId={workout!.id} />
       {note && <div className="card muted">{note}</div>}
       {error && <div className="card error">{error}</div>}
       <div className="label">Escolha o grupo</div>
