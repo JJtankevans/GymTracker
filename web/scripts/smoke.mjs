@@ -37,11 +37,15 @@ try {
   await page.getByRole('button', { name: 'Finalizar' }).first().click(); await screen('confirmar fim')
   await page.getByRole('button', { name: 'Finalizar' }).last().click(); await screen('resumo do treino')
   for (const t of ['Histórico', 'Grupos', 'Mais']) { await tab(t); await screen(t) }
-  for (const sub of ['Evolução', 'Recordes', 'Conquistas', 'Ferramentas', 'Feed', 'Análises']) {
+  for (const sub of ['Evolução', 'Recordes', 'Conquistas', 'Ferramentas', 'Feed', 'Análises', 'Importar']) {
     await tab('Início'); await tab('Mais')
     const item = page.locator('button.card', { hasText: sub }).first()
     if (await item.count() === 0) { check(`Mais → ${sub}`, false, 'item não achado'); continue }
     await item.click(); await screen(`Mais → ${sub}`)
+    if (sub === 'Importar') {
+      await page.locator('#csv').setInputFiles({ name: 't.csv', mimeType: 'text/csv', buffer: Buffer.from(['Date,Workout Name,Exercise Name,Set Order,Weight,Reps', '2024-01-05 18:00:00,A,Supino reto,1,60,8', '2024-01-05 18:00:00,A,Remada curvada,1,40,10'].join(String.fromCharCode(10))) })
+      await screen('Mais → Importar: planilha lida')
+    }
   }
   await context.close()
   }

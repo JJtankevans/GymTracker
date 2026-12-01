@@ -84,6 +84,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
 | Fila de séries sem rede (#596): guarda no aparelho, id gerado no cliente, envia ao voltar a rede — `web/src/offline.ts` | ❌ | Android: card #345 |
+| Importar CSV do Hevy/Strong (#589) — `web/src/importCsv.ts` e `importApply.ts` (Mais → Importar) | ❌ | Os treinos importados aparecem no Android por virem do banco; falta só a tela de importar |
 
 ## Como atualizar
 1. Criou algo na web? Acrescente a linha na tabela certa com ❌.
