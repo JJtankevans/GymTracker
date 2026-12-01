@@ -57,7 +57,9 @@ export function applyTheme(themeId: string, mode: Mode): void {
     '--accent': t.accent, '--on-accent': t.onAccent, '--danger': t.danger, '--radius': t.radius, '--font': t.font, '--font-h': t.fontH,
   }
   for (const [k, v] of Object.entries(map)) root.style.setProperty(k, v)
-  root.style.colorScheme = m
+  // pelo fundo, não pelo modo: nos temas de um modo só (Terminal, Oceano, Pergaminho) os campos nativos
+  // (lista de escolha, caixa de texto) ficavam claros sobre tema escuro, ou o contrário, ilegíveis
+  root.style.colorScheme = luminance(t.bg) < 0.2 ? 'dark' : 'light'
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.bg)
   try { localStorage.setItem('gt-theme', themeId); localStorage.setItem('gt-mode', mode) } catch { /* sem armazenamento */ }
 }

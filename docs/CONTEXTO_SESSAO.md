@@ -296,3 +296,4 @@ Quer autonomia ("yolo, sem perguntas"), mas **antes de commitar/encerrar a sess�
 ## 01/12/2026 01:4x — web: acessibilidade (#595, parte)
 - `npm run smoke` agora abre as 15 telas em claro e escuro e roda o axe (WCAG 2 A/AA): 60/60. Corrigido: rótulo da aba atual, textos apagados no cartão de destaque, medalhas bloqueadas no escuro, mapa de calor focável.
 - Só no tema padrão e com dados falsos: os outros temas não passaram pelo axe nas telas (há o teste de contraste dos tokens). Leitor de tela real não testado.
+- 01/12: `THEMES=todos npm run smoke` roda os 9 temas da web (540/540). Corrigido: listas de escolha e caixas de texto ilegíveis nos temas de um modo só (o `color-scheme` agora segue o fundo, não o modo). Não publicado na Vercel.
