@@ -22,6 +22,11 @@ describe('calculadora de anilhas', () => {
     expect(p.achieved).toBe(100)
     expect(p.missing).toBe(1)
   })
+  it('nunca monta mais que o pedido', () => {
+    const p = platesFor(69.8) // lado = 24,9: não cabe a de 25
+    expect(p.achieved).toBeLessThanOrEqual(69.8)
+    expect(p.missing).toBeCloseTo(69.8 - p.achieved, 2)
+  })
   it('barra de 15 e vários pares da mesma anilha', () => {
     const p = platesFor(215, 15)
     expect(p.perSide).toEqual([{ plate: 25, count: 4 }])
@@ -32,7 +37,7 @@ describe('calculadora de anilhas', () => {
 describe('aquecimento', () => {
   it('rampa até a carga de trabalho sem repetir degrau', () => {
     expect(warmupFor(100)).toEqual([
-      { kg: 20, reps: 10, label: 'Barra' }, { kg: 50, reps: 8, label: '50%' }, { kg: 70, reps: 5, label: '70%' }, { kg: 85, reps: 3, label: '85%' },
+      { kg: 20, reps: 10, label: 'Barra' }, { kg: 40, reps: 8, label: '40%' }, { kg: 60, reps: 5, label: '60%' }, { kg: 80, reps: 3, label: '80%' },
     ])
   })
   it('carga leve não pede aquecimento', () => {
@@ -40,7 +45,7 @@ describe('aquecimento', () => {
     expect(warmupFor(20)).toEqual([])
   })
   it('carga média pula degraus que colidem', () => {
-    const w = warmupFor(30) // 50% = 15 -> barra (20) já existe; 70% = 21 -> 20; 85% = 25,5 -> 25
+    const w = warmupFor(30) // 40% = 12 e 60% = 18 viram a barra (20), que já está; 80% = 24 -> 25
     expect(w.map((s) => s.kg)).toEqual([20, 25])
   })
   it('arredonda para o degrau', () => {

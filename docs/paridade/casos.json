@@ -1,0 +1,2406 @@
+{
+ "aquecimento": [
+  {
+   "call": "aquecimento(0.0, 20.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(10.0, 20.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(20.0, 20.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(22.0, 20.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(22.5, 20.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(23.0, 20.0)",
+   "expected": "20000x10"
+  },
+  {
+   "call": "aquecimento(25.0, 20.0)",
+   "expected": "20000x10"
+  },
+  {
+   "call": "aquecimento(30.0, 20.0)",
+   "expected": "20000x10;25000x3"
+  },
+  {
+   "call": "aquecimento(32.5, 20.0)",
+   "expected": "20000x10;25000x3"
+  },
+  {
+   "call": "aquecimento(40.0, 20.0)",
+   "expected": "20000x10;25000x5;32500x3"
+  },
+  {
+   "call": "aquecimento(47.5, 20.0)",
+   "expected": "20000x10;27500x5;37500x3"
+  },
+  {
+   "call": "aquecimento(60.0, 20.0)",
+   "expected": "20000x10;25000x8;35000x5;47500x3"
+  },
+  {
+   "call": "aquecimento(69.8, 20.0)",
+   "expected": "20000x10;27500x8;42500x5;55000x3"
+  },
+  {
+   "call": "aquecimento(70.0, 20.0)",
+   "expected": "20000x10;27500x8;42500x5;55000x3"
+  },
+  {
+   "call": "aquecimento(72.5, 20.0)",
+   "expected": "20000x10;30000x8;42500x5;57500x3"
+  },
+  {
+   "call": "aquecimento(87.5, 20.0)",
+   "expected": "20000x10;35000x8;52500x5;70000x3"
+  },
+  {
+   "call": "aquecimento(100.0, 20.0)",
+   "expected": "20000x10;40000x8;60000x5;80000x3"
+  },
+  {
+   "call": "aquecimento(101.0, 20.0)",
+   "expected": "20000x10;40000x8;60000x5;80000x3"
+  },
+  {
+   "call": "aquecimento(102.5, 20.0)",
+   "expected": "20000x10;40000x8;62500x5;82500x3"
+  },
+  {
+   "call": "aquecimento(140.0, 20.0)",
+   "expected": "20000x10;55000x8;85000x5;112500x3"
+  },
+  {
+   "call": "aquecimento(180.0, 20.0)",
+   "expected": "20000x10;72500x8;107500x5;145000x3"
+  },
+  {
+   "call": "aquecimento(220.75, 20.0)",
+   "expected": "20000x10;87500x8;132500x5;177500x3"
+  },
+  {
+   "call": "aquecimento(0.0, 15.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(10.0, 15.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(20.0, 15.0)",
+   "expected": "15000x10"
+  },
+  {
+   "call": "aquecimento(22.0, 15.0)",
+   "expected": "15000x10;17500x3"
+  },
+  {
+   "call": "aquecimento(22.5, 15.0)",
+   "expected": "15000x10;17500x3"
+  },
+  {
+   "call": "aquecimento(23.0, 15.0)",
+   "expected": "15000x10;17500x3"
+  },
+  {
+   "call": "aquecimento(25.0, 15.0)",
+   "expected": "15000x10;20000x3"
+  },
+  {
+   "call": "aquecimento(30.0, 15.0)",
+   "expected": "15000x10;17500x5;25000x3"
+  },
+  {
+   "call": "aquecimento(32.5, 15.0)",
+   "expected": "15000x10;20000x5;25000x3"
+  },
+  {
+   "call": "aquecimento(40.0, 15.0)",
+   "expected": "15000x10;25000x5;32500x3"
+  },
+  {
+   "call": "aquecimento(47.5, 15.0)",
+   "expected": "15000x10;20000x8;27500x5;37500x3"
+  },
+  {
+   "call": "aquecimento(60.0, 15.0)",
+   "expected": "15000x10;25000x8;35000x5;47500x3"
+  },
+  {
+   "call": "aquecimento(69.8, 15.0)",
+   "expected": "15000x10;27500x8;42500x5;55000x3"
+  },
+  {
+   "call": "aquecimento(70.0, 15.0)",
+   "expected": "15000x10;27500x8;42500x5;55000x3"
+  },
+  {
+   "call": "aquecimento(72.5, 15.0)",
+   "expected": "15000x10;30000x8;42500x5;57500x3"
+  },
+  {
+   "call": "aquecimento(87.5, 15.0)",
+   "expected": "15000x10;35000x8;52500x5;70000x3"
+  },
+  {
+   "call": "aquecimento(100.0, 15.0)",
+   "expected": "15000x10;40000x8;60000x5;80000x3"
+  },
+  {
+   "call": "aquecimento(101.0, 15.0)",
+   "expected": "15000x10;40000x8;60000x5;80000x3"
+  },
+  {
+   "call": "aquecimento(102.5, 15.0)",
+   "expected": "15000x10;40000x8;62500x5;82500x3"
+  },
+  {
+   "call": "aquecimento(140.0, 15.0)",
+   "expected": "15000x10;55000x8;85000x5;112500x3"
+  },
+  {
+   "call": "aquecimento(180.0, 15.0)",
+   "expected": "15000x10;72500x8;107500x5;145000x3"
+  },
+  {
+   "call": "aquecimento(220.75, 15.0)",
+   "expected": "15000x10;87500x8;132500x5;177500x3"
+  },
+  {
+   "call": "aquecimento(0.0, 10.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(10.0, 10.0)",
+   "expected": ""
+  },
+  {
+   "call": "aquecimento(20.0, 10.0)",
+   "expected": "10000x10;12500x5;15000x3"
+  },
+  {
+   "call": "aquecimento(22.0, 10.0)",
+   "expected": "10000x10;12500x5;17500x3"
+  },
+  {
+   "call": "aquecimento(22.5, 10.0)",
+   "expected": "10000x10;12500x5;17500x3"
+  },
+  {
+   "call": "aquecimento(23.0, 10.0)",
+   "expected": "10000x10;15000x5;17500x3"
+  },
+  {
+   "call": "aquecimento(25.0, 10.0)",
+   "expected": "10000x10;15000x5;20000x3"
+  },
+  {
+   "call": "aquecimento(30.0, 10.0)",
+   "expected": "10000x10;12500x8;17500x5;25000x3"
+  },
+  {
+   "call": "aquecimento(32.5, 10.0)",
+   "expected": "10000x10;12500x8;20000x5;25000x3"
+  },
+  {
+   "call": "aquecimento(40.0, 10.0)",
+   "expected": "10000x10;15000x8;25000x5;32500x3"
+  },
+  {
+   "call": "aquecimento(47.5, 10.0)",
+   "expected": "10000x10;20000x8;27500x5;37500x3"
+  },
+  {
+   "call": "aquecimento(60.0, 10.0)",
+   "expected": "10000x10;25000x8;35000x5;47500x3"
+  },
+  {
+   "call": "aquecimento(69.8, 10.0)",
+   "expected": "10000x10;27500x8;42500x5;55000x3"
+  },
+  {
+   "call": "aquecimento(70.0, 10.0)",
+   "expected": "10000x10;27500x8;42500x5;55000x3"
+  },
+  {
+   "call": "aquecimento(72.5, 10.0)",
+   "expected": "10000x10;30000x8;42500x5;57500x3"
+  },
+  {
+   "call": "aquecimento(87.5, 10.0)",
+   "expected": "10000x10;35000x8;52500x5;70000x3"
+  },
+  {
+   "call": "aquecimento(100.0, 10.0)",
+   "expected": "10000x10;40000x8;60000x5;80000x3"
+  },
+  {
+   "call": "aquecimento(101.0, 10.0)",
+   "expected": "10000x10;40000x8;60000x5;80000x3"
+  },
+  {
+   "call": "aquecimento(102.5, 10.0)",
+   "expected": "10000x10;40000x8;62500x5;82500x3"
+  },
+  {
+   "call": "aquecimento(140.0, 10.0)",
+   "expected": "10000x10;55000x8;85000x5;112500x3"
+  },
+  {
+   "call": "aquecimento(180.0, 10.0)",
+   "expected": "10000x10;72500x8;107500x5;145000x3"
+  },
+  {
+   "call": "aquecimento(220.75, 10.0)",
+   "expected": "10000x10;87500x8;132500x5;177500x3"
+  }
+ ],
+ "anilhas": [
+  {
+   "call": "anilhas(20.0, 20.0)",
+   "expected": "|20000|0"
+  },
+  {
+   "call": "anilhas(22.0, 20.0)",
+   "expected": "|20000|2000"
+  },
+  {
+   "call": "anilhas(22.5, 20.0)",
+   "expected": "1250|22500|0"
+  },
+  {
+   "call": "anilhas(23.0, 20.0)",
+   "expected": "1250|22500|500"
+  },
+  {
+   "call": "anilhas(25.0, 20.0)",
+   "expected": "2500|25000|0"
+  },
+  {
+   "call": "anilhas(30.0, 20.0)",
+   "expected": "5000|30000|0"
+  },
+  {
+   "call": "anilhas(32.5, 20.0)",
+   "expected": "5000,1250|32500|0"
+  },
+  {
+   "call": "anilhas(40.0, 20.0)",
+   "expected": "10000|40000|0"
+  },
+  {
+   "call": "anilhas(47.5, 20.0)",
+   "expected": "10000,2500,1250|47500|0"
+  },
+  {
+   "call": "anilhas(60.0, 20.0)",
+   "expected": "20000|60000|0"
+  },
+  {
+   "call": "anilhas(69.8, 20.0)",
+   "expected": "20000,2500,1250|67500|2300"
+  },
+  {
+   "call": "anilhas(70.0, 20.0)",
+   "expected": "25000|70000|0"
+  },
+  {
+   "call": "anilhas(72.5, 20.0)",
+   "expected": "25000,1250|72500|0"
+  },
+  {
+   "call": "anilhas(87.5, 20.0)",
+   "expected": "25000,5000,2500,1250|87500|0"
+  },
+  {
+   "call": "anilhas(100.0, 20.0)",
+   "expected": "25000,15000|100000|0"
+  },
+  {
+   "call": "anilhas(101.0, 20.0)",
+   "expected": "25000,15000|100000|1000"
+  },
+  {
+   "call": "anilhas(102.5, 20.0)",
+   "expected": "25000,15000,1250|102500|0"
+  },
+  {
+   "call": "anilhas(140.0, 20.0)",
+   "expected": "25000,25000,10000|140000|0"
+  },
+  {
+   "call": "anilhas(180.0, 20.0)",
+   "expected": "25000,25000,25000,5000|180000|0"
+  },
+  {
+   "call": "anilhas(220.75, 20.0)",
+   "expected": "25000,25000,25000,25000|220000|750"
+  },
+  {
+   "call": "anilhas(20.0, 15.0)",
+   "expected": "2500|20000|0"
+  },
+  {
+   "call": "anilhas(22.0, 15.0)",
+   "expected": "2500|20000|2000"
+  },
+  {
+   "call": "anilhas(22.5, 15.0)",
+   "expected": "2500,1250|22500|0"
+  },
+  {
+   "call": "anilhas(23.0, 15.0)",
+   "expected": "2500,1250|22500|500"
+  },
+  {
+   "call": "anilhas(25.0, 15.0)",
+   "expected": "5000|25000|0"
+  },
+  {
+   "call": "anilhas(30.0, 15.0)",
+   "expected": "5000,2500|30000|0"
+  },
+  {
+   "call": "anilhas(32.5, 15.0)",
+   "expected": "5000,2500,1250|32500|0"
+  },
+  {
+   "call": "anilhas(40.0, 15.0)",
+   "expected": "10000,2500|40000|0"
+  },
+  {
+   "call": "anilhas(47.5, 15.0)",
+   "expected": "15000,1250|47500|0"
+  },
+  {
+   "call": "anilhas(60.0, 15.0)",
+   "expected": "20000,2500|60000|0"
+  },
+  {
+   "call": "anilhas(69.8, 15.0)",
+   "expected": "25000,1250|67500|2300"
+  },
+  {
+   "call": "anilhas(70.0, 15.0)",
+   "expected": "25000,2500|70000|0"
+  },
+  {
+   "call": "anilhas(72.5, 15.0)",
+   "expected": "25000,2500,1250|72500|0"
+  },
+  {
+   "call": "anilhas(87.5, 15.0)",
+   "expected": "25000,10000,1250|87500|0"
+  },
+  {
+   "call": "anilhas(100.0, 15.0)",
+   "expected": "25000,15000,2500|100000|0"
+  },
+  {
+   "call": "anilhas(101.0, 15.0)",
+   "expected": "25000,15000,2500|100000|1000"
+  },
+  {
+   "call": "anilhas(102.5, 15.0)",
+   "expected": "25000,15000,2500,1250|102500|0"
+  },
+  {
+   "call": "anilhas(140.0, 15.0)",
+   "expected": "25000,25000,10000,2500|140000|0"
+  },
+  {
+   "call": "anilhas(180.0, 15.0)",
+   "expected": "25000,25000,25000,5000,2500|180000|0"
+  },
+  {
+   "call": "anilhas(220.75, 15.0)",
+   "expected": "25000,25000,25000,25000,2500|220000|750"
+  },
+  {
+   "call": "anilhas(10.0, 10.0)",
+   "expected": "|10000|0"
+  },
+  {
+   "call": "anilhas(20.0, 10.0)",
+   "expected": "5000|20000|0"
+  },
+  {
+   "call": "anilhas(22.0, 10.0)",
+   "expected": "5000|20000|2000"
+  },
+  {
+   "call": "anilhas(22.5, 10.0)",
+   "expected": "5000,1250|22500|0"
+  },
+  {
+   "call": "anilhas(23.0, 10.0)",
+   "expected": "5000,1250|22500|500"
+  },
+  {
+   "call": "anilhas(25.0, 10.0)",
+   "expected": "5000,2500|25000|0"
+  },
+  {
+   "call": "anilhas(30.0, 10.0)",
+   "expected": "10000|30000|0"
+  },
+  {
+   "call": "anilhas(32.5, 10.0)",
+   "expected": "10000,1250|32500|0"
+  },
+  {
+   "call": "anilhas(40.0, 10.0)",
+   "expected": "15000|40000|0"
+  },
+  {
+   "call": "anilhas(47.5, 10.0)",
+   "expected": "15000,2500,1250|47500|0"
+  },
+  {
+   "call": "anilhas(60.0, 10.0)",
+   "expected": "25000|60000|0"
+  },
+  {
+   "call": "anilhas(69.8, 10.0)",
+   "expected": "25000,2500,1250|67500|2300"
+  },
+  {
+   "call": "anilhas(70.0, 10.0)",
+   "expected": "25000,5000|70000|0"
+  },
+  {
+   "call": "anilhas(72.5, 10.0)",
+   "expected": "25000,5000,1250|72500|0"
+  },
+  {
+   "call": "anilhas(87.5, 10.0)",
+   "expected": "25000,10000,2500,1250|87500|0"
+  },
+  {
+   "call": "anilhas(100.0, 10.0)",
+   "expected": "25000,20000|100000|0"
+  },
+  {
+   "call": "anilhas(101.0, 10.0)",
+   "expected": "25000,20000|100000|1000"
+  },
+  {
+   "call": "anilhas(102.5, 10.0)",
+   "expected": "25000,20000,1250|102500|0"
+  },
+  {
+   "call": "anilhas(140.0, 10.0)",
+   "expected": "25000,25000,15000|140000|0"
+  },
+  {
+   "call": "anilhas(180.0, 10.0)",
+   "expected": "25000,25000,25000,10000|180000|0"
+  },
+  {
+   "call": "anilhas(220.75, 10.0)",
+   "expected": "25000,25000,25000,25000,5000|220000|750"
+  }
+ ],
+ "tabela": [
+  {
+   "call": "tabela(1.0)",
+   "expected": "1:0:100;2:0:94;3:0:91;4:0:88;5:0:86;6:0:83;8:0:79;10:0:75;12:0:71;15:0:67"
+  },
+  {
+   "call": "tabela(37.5)",
+   "expected": "1:37500:100;2:35000:94;3:35000:91;4:32500:88;5:32500:86;6:32500:83;8:30000:79;10:27500:75;12:27500:71;15:25000:67"
+  },
+  {
+   "call": "tabela(60.0)",
+   "expected": "1:60000:100;2:57500:94;3:55000:91;4:52500:88;5:52500:86;6:50000:83;8:47500:79;10:45000:75;12:42500:71;15:40000:67"
+  },
+  {
+   "call": "tabela(100.0)",
+   "expected": "1:100000:100;2:95000:94;3:90000:91;4:87500:88;5:85000:86;6:82500:83;8:80000:79;10:75000:75;12:72500:71;15:67500:67"
+  },
+  {
+   "call": "tabela(142.5)",
+   "expected": "1:142500:100;2:132500:94;3:130000:91;4:125000:88;5:122500:86;6:120000:83;8:112500:79;10:107500:75;12:102500:71;15:95000:67"
+  }
+ ],
+ "umRm": [
+  {
+   "call": "umRm(0.0, 1)",
+   "expected": "0|0"
+  },
+  {
+   "call": "umRm(0.0, 2)",
+   "expected": "0|0"
+  },
+  {
+   "call": "umRm(0.0, 5)",
+   "expected": "0|0"
+  },
+  {
+   "call": "umRm(0.0, 8)",
+   "expected": "0|0"
+  },
+  {
+   "call": "umRm(0.0, 12)",
+   "expected": "0|0"
+  },
+  {
+   "call": "umRm(0.0, 30)",
+   "expected": "0|0"
+  },
+  {
+   "call": "umRm(40.0, 1)",
+   "expected": "40000|40000"
+  },
+  {
+   "call": "umRm(40.0, 2)",
+   "expected": "42667|37500"
+  },
+  {
+   "call": "umRm(40.0, 5)",
+   "expected": "46667|34286"
+  },
+  {
+   "call": "umRm(40.0, 8)",
+   "expected": "50667|31579"
+  },
+  {
+   "call": "umRm(40.0, 12)",
+   "expected": "56000|28571"
+  },
+  {
+   "call": "umRm(40.0, 30)",
+   "expected": "80000|20000"
+  },
+  {
+   "call": "umRm(62.5, 1)",
+   "expected": "62500|62500"
+  },
+  {
+   "call": "umRm(62.5, 2)",
+   "expected": "66667|58594"
+  },
+  {
+   "call": "umRm(62.5, 5)",
+   "expected": "72917|53571"
+  },
+  {
+   "call": "umRm(62.5, 8)",
+   "expected": "79167|49342"
+  },
+  {
+   "call": "umRm(62.5, 12)",
+   "expected": "87500|44643"
+  },
+  {
+   "call": "umRm(62.5, 30)",
+   "expected": "125000|31250"
+  },
+  {
+   "call": "umRm(100.0, 1)",
+   "expected": "100000|100000"
+  },
+  {
+   "call": "umRm(100.0, 2)",
+   "expected": "106667|93750"
+  },
+  {
+   "call": "umRm(100.0, 5)",
+   "expected": "116667|85714"
+  },
+  {
+   "call": "umRm(100.0, 8)",
+   "expected": "126667|78947"
+  },
+  {
+   "call": "umRm(100.0, 12)",
+   "expected": "140000|71429"
+  },
+  {
+   "call": "umRm(100.0, 30)",
+   "expected": "200000|50000"
+  }
+ ],
+ "levantamento": [
+  {
+   "call": "levantamento(\"Supino Reto com Barra\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"Supino Inclinado com Barra\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Reto com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Inclinado com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Crucifixo com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Sentado\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"Crucifixo na Máquina (Peck Deck)\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Fly\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Peck Deck\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Crossover na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Flexão de Braço\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Inclinado na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Declinado na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Guiado\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"Barra Fixa\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Puxada Frontal na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Puxada Alta\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Remada Baixa na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Remada Baixa\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Remada Curvada com Barra\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Levantamento Terra\")",
+   "expected": "DEADLIFT"
+  },
+  {
+   "call": "levantamento(\"Remada Unilateral com Halter\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Remada na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Pulldown na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Remada Cavalinho\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Remada Cavalinho na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Desenvolvimento com Barra\")",
+   "expected": "OVERHEAD"
+  },
+  {
+   "call": "levantamento(\"Desenvolvimento com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Desenvolvimento na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevação Lateral\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevao lateral\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevação Frontal\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevacao Frontral\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Crucifixo Inverso\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Crucifixo Invertido na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Crucifixo Invertido Ombro\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Fly Costas\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Encolhimento com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevação Lateral na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevação Lateral Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Face Pull\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Direta com Barra\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Alternada com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Martelo\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Scott\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Scot\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca com Barra W\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca com a barra W\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Concentrada\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Rosca Martelo na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Tríceps Testa\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Tríceps Pulley\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Tríceps Corda\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Tríceps Francês\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Mergulho nas Paralelas\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino Fechado\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"Tríceps Coice na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Triceps Coice na Polia Baixa\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Tríceps na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Triceps Maquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Agachamento Livre\")",
+   "expected": "SQUAT"
+  },
+  {
+   "call": "levantamento(\"Agachamento no Smith\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Agachamento Smith\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Leg Press 45°\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Leg Press 45\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Leg Press\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Hack Squat\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Agachamento Hack\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Cadeira Extensora\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Agachamento Búlgaro\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Afundo com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Mesa Flexora\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Cadeira Flexora\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Stiff com Barra\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Levantamento Terra Romeno\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevação Pélvica\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Cadeira Abdutora\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Glúteo na Polia (Coice)\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Glúteo na Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Glúteo Máquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Cadeira Adutora\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Panturrilha em Pé\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Panturrilha Maquina\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Panturrilha Sentado\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Panturrilha no Leg Press\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Abdominal Supra\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Elevação de Pernas\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Prancha\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Abdominal na Polia\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO RETO COM BARRA\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"SUPINO INCLINADO COM BARRA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO RETO COM HALTERES\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO INCLINADO COM HALTERES\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"CRUCIFIXO COM HALTERES\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO NA MÁQUINA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"CRUCIFIXO NA MÁQUINA (PECK DECK)\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"CROSSOVER NA POLIA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"FLEXÃO DE BRAÇO\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO INCLINADO NA MÁQUINA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO DECLINADO NA MÁQUINA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"SUPINO GUIADO\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"BARRA FIXA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"PUXADA FRONTAL NA POLIA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"REMADA BAIXA NA POLIA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"REMADA CURVADA COM BARRA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"LEVANTAMENTO TERRA\")",
+   "expected": "DEADLIFT"
+  },
+  {
+   "call": "levantamento(\"REMADA UNILATERAL COM HALTER\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"REMADA NA MÁQUINA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"PULLDOWN NA POLIA\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Bench Press (Barbell)\")",
+   "expected": "BENCH"
+  },
+  {
+   "call": "levantamento(\"Incline Dumbbell Press\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Squat\")",
+   "expected": "SQUAT"
+  },
+  {
+   "call": "levantamento(\"Bulgarian Split Squat\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Front Squat\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Romanian Deadlift\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Deadlift (Barbell)\")",
+   "expected": "DEADLIFT"
+  },
+  {
+   "call": "levantamento(\"Overhead Press\")",
+   "expected": "OVERHEAD"
+  },
+  {
+   "call": "levantamento(\"Desenvolvimento Militar\")",
+   "expected": "OVERHEAD"
+  },
+  {
+   "call": "levantamento(\"Terra Sumô\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Supino com Halteres\")",
+   "expected": "-"
+  },
+  {
+   "call": "levantamento(\"Exercício inventado\")",
+   "expected": "-"
+  }
+ ],
+ "nivel": [
+  {
+   "call": "nivel(\"BENCH\", 20.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"BENCH\", 50.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"BENCH\", 80.0, 77.0, \"MALE\")",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 120.0, 77.0, \"MALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"BENCH\", 170.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 230.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 20.0, 77.0, \"FEMALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"BENCH\", 50.0, 77.0, \"FEMALE\")",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 80.0, 77.0, \"FEMALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"BENCH\", 120.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 170.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 230.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 20.0, 77.0, null)",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"BENCH\", 50.0, 77.0, null)",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"BENCH\", 80.0, 77.0, null)",
+   "expected": "INTERMEDIATE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 120.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 170.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"BENCH\", 230.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 20.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 50.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 80.0, 77.0, \"MALE\")",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 120.0, 77.0, \"MALE\")",
+   "expected": "INTERMEDIATE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 170.0, 77.0, \"MALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 230.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 20.0, 77.0, \"FEMALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 50.0, 77.0, \"FEMALE\")",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 80.0, 77.0, \"FEMALE\")",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 120.0, 77.0, \"FEMALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 170.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 230.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 20.0, 77.0, null)",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 50.0, 77.0, null)",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 80.0, 77.0, null)",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 120.0, 77.0, null)",
+   "expected": "INTERMEDIATE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 170.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"SQUAT\", 230.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 20.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 50.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 80.0, 77.0, \"MALE\")",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 120.0, 77.0, \"MALE\")",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 170.0, 77.0, \"MALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 230.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 20.0, 77.0, \"FEMALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 50.0, 77.0, \"FEMALE\")",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 80.0, 77.0, \"FEMALE\")",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 120.0, 77.0, \"FEMALE\")",
+   "expected": "INTERMEDIATE"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 170.0, 77.0, \"FEMALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 230.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 20.0, 77.0, null)",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 50.0, 77.0, null)",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 80.0, 77.0, null)",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 120.0, 77.0, null)",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 170.0, 77.0, null)",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"DEADLIFT\", 230.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 20.0, 77.0, \"MALE\")",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 50.0, 77.0, \"MALE\")",
+   "expected": "NOVICE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 80.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 120.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 170.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 230.0, 77.0, \"MALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 20.0, 77.0, \"FEMALE\")",
+   "expected": "BEGINNER"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 50.0, 77.0, \"FEMALE\")",
+   "expected": "ADVANCED"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 80.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 120.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 170.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 230.0, 77.0, \"FEMALE\")",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 20.0, 77.0, null)",
+   "expected": "-"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 50.0, 77.0, null)",
+   "expected": "INTERMEDIATE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 80.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 120.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 170.0, 77.0, null)",
+   "expected": "ELITE"
+  },
+  {
+   "call": "nivel(\"OVERHEAD\", 230.0, 77.0, null)",
+   "expected": "ELITE"
+  }
+ ],
+ "variacoes": [
+  {
+   "call": "variacoes(\"Supino Reto com Barra\")",
+   "expected": "Supino Reto com Halteres|Supino Inclinado com Halteres|Crucifixo com Halteres"
+  },
+  {
+   "call": "variacoes(\"Supino Inclinado com Barra\")",
+   "expected": "Supino Reto com Halteres|Supino Inclinado com Halteres|Crucifixo com Halteres"
+  },
+  {
+   "call": "variacoes(\"Supino Reto com Halteres\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino na Máquina"
+  },
+  {
+   "call": "variacoes(\"Supino Inclinado com Halteres\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino na Máquina"
+  },
+  {
+   "call": "variacoes(\"Crucifixo com Halteres\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino na Máquina"
+  },
+  {
+   "call": "variacoes(\"Supino na Máquina\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Supino Sentado\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Crucifixo na Máquina (Peck Deck)\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Fly\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Peck Deck\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Crossover na Polia\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Flexão de Braço\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Supino Inclinado na Máquina\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Supino Declinado na Máquina\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Supino Guiado\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"Barra Fixa\")",
+   "expected": "Puxada Frontal na Polia|Remada Baixa na Polia|Remada Curvada com Barra"
+  },
+  {
+   "call": "variacoes(\"Puxada Frontal na Polia\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"Puxada Alta\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"Remada Baixa na Polia\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"Remada Baixa\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"Remada Curvada com Barra\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"Levantamento Terra\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"Remada Unilateral com Halter\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"Remada na Máquina\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"Pulldown na Polia\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"Remada Cavalinho\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"Remada Cavalinho na Máquina\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"Desenvolvimento com Barra\")",
+   "expected": "Desenvolvimento com Halteres|Desenvolvimento na Máquina|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Desenvolvimento com Halteres\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento na Máquina|Crucifixo Inverso"
+  },
+  {
+   "call": "variacoes(\"Desenvolvimento na Máquina\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Elevação Lateral\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento na Máquina|Crucifixo Inverso"
+  },
+  {
+   "call": "variacoes(\"Elevao lateral\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento na Máquina|Crucifixo Inverso"
+  },
+  {
+   "call": "variacoes(\"Elevação Frontal\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento na Máquina|Crucifixo Inverso"
+  },
+  {
+   "call": "variacoes(\"Elevacao Frontral\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento na Máquina|Crucifixo Inverso"
+  },
+  {
+   "call": "variacoes(\"Crucifixo Inverso\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Crucifixo Invertido na Máquina\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Crucifixo Invertido Ombro\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Fly Costas\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Encolhimento com Halteres\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento na Máquina|Crucifixo Inverso"
+  },
+  {
+   "call": "variacoes(\"Elevação Lateral na Máquina\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Elevação Lateral Máquina\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Elevação Lateral"
+  },
+  {
+   "call": "variacoes(\"Face Pull\")",
+   "expected": "Desenvolvimento com Barra|Desenvolvimento com Halteres|Desenvolvimento na Máquina"
+  },
+  {
+   "call": "variacoes(\"Rosca Direta com Barra\")",
+   "expected": "Rosca Alternada com Halteres|Rosca Martelo|Rosca Scott"
+  },
+  {
+   "call": "variacoes(\"Rosca Alternada com Halteres\")",
+   "expected": "Rosca Direta com Barra|Rosca Scott|Rosca na Polia"
+  },
+  {
+   "call": "variacoes(\"Rosca Martelo\")",
+   "expected": "Rosca Direta com Barra|Rosca Scott|Rosca na Polia"
+  },
+  {
+   "call": "variacoes(\"Rosca Scott\")",
+   "expected": "Rosca Direta com Barra|Rosca Alternada com Halteres|Rosca Martelo"
+  },
+  {
+   "call": "variacoes(\"Rosca Scot\")",
+   "expected": "Rosca Direta com Barra|Rosca Alternada com Halteres|Rosca Martelo"
+  },
+  {
+   "call": "variacoes(\"Rosca na Polia\")",
+   "expected": "Rosca Direta com Barra|Rosca Alternada com Halteres|Rosca Martelo"
+  },
+  {
+   "call": "variacoes(\"Rosca com Barra W\")",
+   "expected": "Rosca Alternada com Halteres|Rosca Martelo|Rosca Scott"
+  },
+  {
+   "call": "variacoes(\"Rosca com a barra W\")",
+   "expected": "Rosca Alternada com Halteres|Rosca Martelo|Rosca Scott"
+  },
+  {
+   "call": "variacoes(\"Rosca Concentrada\")",
+   "expected": "Rosca Direta com Barra|Rosca Scott|Rosca na Polia"
+  },
+  {
+   "call": "variacoes(\"Rosca Martelo na Polia\")",
+   "expected": "Rosca Direta com Barra|Rosca Alternada com Halteres|Rosca Martelo"
+  },
+  {
+   "call": "variacoes(\"Tríceps Testa\")",
+   "expected": "Tríceps Pulley|Tríceps Corda|Tríceps Francês"
+  },
+  {
+   "call": "variacoes(\"Tríceps Pulley\")",
+   "expected": "Tríceps Testa|Tríceps Francês|Mergulho nas Paralelas"
+  },
+  {
+   "call": "variacoes(\"Tríceps Corda\")",
+   "expected": "Tríceps Testa|Tríceps Francês|Mergulho nas Paralelas"
+  },
+  {
+   "call": "variacoes(\"Tríceps Francês\")",
+   "expected": "Tríceps Testa|Tríceps Pulley|Tríceps Corda"
+  },
+  {
+   "call": "variacoes(\"Mergulho nas Paralelas\")",
+   "expected": "Tríceps Testa|Tríceps Pulley|Tríceps Corda"
+  },
+  {
+   "call": "variacoes(\"Supino Fechado\")",
+   "expected": "Tríceps Pulley|Tríceps Corda|Tríceps Francês"
+  },
+  {
+   "call": "variacoes(\"Tríceps Coice na Polia\")",
+   "expected": "Tríceps Testa|Tríceps Francês|Mergulho nas Paralelas"
+  },
+  {
+   "call": "variacoes(\"Triceps Coice na Polia Baixa\")",
+   "expected": "Tríceps Testa|Tríceps Francês|Mergulho nas Paralelas"
+  },
+  {
+   "call": "variacoes(\"Tríceps na Máquina\")",
+   "expected": "Tríceps Testa|Tríceps Pulley|Tríceps Corda"
+  },
+  {
+   "call": "variacoes(\"Triceps Maquina\")",
+   "expected": "Tríceps Testa|Tríceps Pulley|Tríceps Corda"
+  },
+  {
+   "call": "variacoes(\"Agachamento Livre\")",
+   "expected": "Agachamento no Smith|Leg Press 45°|Hack Squat"
+  },
+  {
+   "call": "variacoes(\"Agachamento no Smith\")",
+   "expected": "Agachamento Livre|Leg Press 45°|Hack Squat"
+  },
+  {
+   "call": "variacoes(\"Agachamento Smith\")",
+   "expected": "Agachamento Livre|Leg Press 45°|Hack Squat"
+  },
+  {
+   "call": "variacoes(\"Leg Press 45°\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Agachamento Búlgaro"
+  },
+  {
+   "call": "variacoes(\"Leg Press 45\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Agachamento Búlgaro"
+  },
+  {
+   "call": "variacoes(\"Leg Press\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Agachamento Búlgaro"
+  },
+  {
+   "call": "variacoes(\"Hack Squat\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Agachamento Búlgaro"
+  },
+  {
+   "call": "variacoes(\"Agachamento Hack\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Agachamento Búlgaro"
+  },
+  {
+   "call": "variacoes(\"Cadeira Extensora\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Agachamento Búlgaro"
+  },
+  {
+   "call": "variacoes(\"Agachamento Búlgaro\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Leg Press 45°"
+  },
+  {
+   "call": "variacoes(\"Afundo com Halteres\")",
+   "expected": "Agachamento Livre|Agachamento no Smith|Leg Press 45°"
+  },
+  {
+   "call": "variacoes(\"Mesa Flexora\")",
+   "expected": "Stiff com Barra|Levantamento Terra Romeno|Cadeira Flexora"
+  },
+  {
+   "call": "variacoes(\"Cadeira Flexora\")",
+   "expected": "Stiff com Barra|Levantamento Terra Romeno|Mesa Flexora"
+  },
+  {
+   "call": "variacoes(\"Stiff com Barra\")",
+   "expected": "Mesa Flexora|Cadeira Flexora|Levantamento Terra Romeno"
+  },
+  {
+   "call": "variacoes(\"Levantamento Terra Romeno\")",
+   "expected": "Mesa Flexora|Cadeira Flexora|Stiff com Barra"
+  },
+  {
+   "call": "variacoes(\"Elevação Pélvica\")",
+   "expected": "Cadeira Abdutora|Glúteo na Polia (Coice)|Glúteo na Máquina"
+  },
+  {
+   "call": "variacoes(\"Cadeira Abdutora\")",
+   "expected": "Elevação Pélvica|Glúteo na Polia (Coice)|Glúteo na Máquina"
+  },
+  {
+   "call": "variacoes(\"Glúteo na Polia (Coice)\")",
+   "expected": "Elevação Pélvica|Cadeira Abdutora|Glúteo na Máquina"
+  },
+  {
+   "call": "variacoes(\"Glúteo na Máquina\")",
+   "expected": "Elevação Pélvica|Glúteo na Polia (Coice)|Cadeira Abdutora"
+  },
+  {
+   "call": "variacoes(\"Glúteo Máquina\")",
+   "expected": "Elevação Pélvica|Glúteo na Polia (Coice)|Cadeira Abdutora"
+  },
+  {
+   "call": "variacoes(\"Cadeira Adutora\")",
+   "expected": "Elevação Pélvica|Glúteo na Polia (Coice)|Cadeira Abdutora"
+  },
+  {
+   "call": "variacoes(\"Panturrilha em Pé\")",
+   "expected": "Panturrilha Sentado|Panturrilha no Leg Press"
+  },
+  {
+   "call": "variacoes(\"Panturrilha Maquina\")",
+   "expected": "Panturrilha Sentado|Panturrilha no Leg Press"
+  },
+  {
+   "call": "variacoes(\"Panturrilha Sentado\")",
+   "expected": "Panturrilha em Pé|Panturrilha no Leg Press"
+  },
+  {
+   "call": "variacoes(\"Panturrilha no Leg Press\")",
+   "expected": "Panturrilha em Pé|Panturrilha Sentado"
+  },
+  {
+   "call": "variacoes(\"Abdominal Supra\")",
+   "expected": "Abdominal na Polia|Elevação de Pernas|Prancha"
+  },
+  {
+   "call": "variacoes(\"Elevação de Pernas\")",
+   "expected": "Abdominal na Polia|Abdominal Supra|Prancha"
+  },
+  {
+   "call": "variacoes(\"Prancha\")",
+   "expected": "Abdominal na Polia|Abdominal Supra|Elevação de Pernas"
+  },
+  {
+   "call": "variacoes(\"Abdominal na Polia\")",
+   "expected": "Abdominal Supra|Elevação de Pernas|Prancha"
+  },
+  {
+   "call": "variacoes(\"SUPINO RETO COM BARRA\")",
+   "expected": "Supino Reto com Halteres|Supino Inclinado com Halteres|Crucifixo com Halteres"
+  },
+  {
+   "call": "variacoes(\"SUPINO INCLINADO COM BARRA\")",
+   "expected": "Supino Reto com Halteres|Supino Inclinado com Halteres|Crucifixo com Halteres"
+  },
+  {
+   "call": "variacoes(\"SUPINO RETO COM HALTERES\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino na Máquina"
+  },
+  {
+   "call": "variacoes(\"SUPINO INCLINADO COM HALTERES\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino na Máquina"
+  },
+  {
+   "call": "variacoes(\"CRUCIFIXO COM HALTERES\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino na Máquina"
+  },
+  {
+   "call": "variacoes(\"SUPINO NA MÁQUINA\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"CRUCIFIXO NA MÁQUINA (PECK DECK)\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"CROSSOVER NA POLIA\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"FLEXÃO DE BRAÇO\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"SUPINO INCLINADO NA MÁQUINA\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"SUPINO DECLINADO NA MÁQUINA\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"SUPINO GUIADO\")",
+   "expected": "Supino Reto com Barra|Supino Inclinado com Barra|Supino Reto com Halteres"
+  },
+  {
+   "call": "variacoes(\"BARRA FIXA\")",
+   "expected": "Puxada Frontal na Polia|Remada Baixa na Polia|Remada Curvada com Barra"
+  },
+  {
+   "call": "variacoes(\"PUXADA FRONTAL NA POLIA\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"REMADA BAIXA NA POLIA\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"REMADA CURVADA COM BARRA\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"LEVANTAMENTO TERRA\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"REMADA UNILATERAL COM HALTER\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"REMADA NA MÁQUINA\")",
+   "expected": "Barra Fixa|Puxada Frontal na Polia|Remada Baixa na Polia"
+  },
+  {
+   "call": "variacoes(\"PULLDOWN NA POLIA\")",
+   "expected": "Barra Fixa|Remada Curvada com Barra|Levantamento Terra"
+  },
+  {
+   "call": "variacoes(\"Bench Press (Barbell)\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Incline Dumbbell Press\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Squat\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Bulgarian Split Squat\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Front Squat\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Romanian Deadlift\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Deadlift (Barbell)\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Overhead Press\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Desenvolvimento Militar\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Terra Sumô\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Supino com Halteres\")",
+   "expected": ""
+  },
+  {
+   "call": "variacoes(\"Exercício inventado\")",
+   "expected": ""
+  }
+ ],
+ "equipamento": [
+  {
+   "call": "equipamento(\"Supino Reto com Barra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Supino Inclinado com Barra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Supino Reto com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Supino Inclinado com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Crucifixo com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Supino na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Supino Sentado\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Crucifixo na Máquina (Peck Deck)\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Fly\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Peck Deck\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Crossover na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Flexão de Braço\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"Supino Inclinado na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Supino Declinado na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Supino Guiado\")",
+   "expected": "Smith"
+  },
+  {
+   "call": "equipamento(\"Barra Fixa\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"Puxada Frontal na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Puxada Alta\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Remada Baixa na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Remada Baixa\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Remada Curvada com Barra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Levantamento Terra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Remada Unilateral com Halter\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Remada na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Pulldown na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Remada Cavalinho\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Remada Cavalinho na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Desenvolvimento com Barra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Desenvolvimento com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Desenvolvimento na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Elevação Lateral\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Elevao lateral\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Elevação Frontal\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Elevacao Frontral\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Crucifixo Inverso\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Crucifixo Invertido na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Crucifixo Invertido Ombro\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Fly Costas\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Encolhimento com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Elevação Lateral na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Elevação Lateral Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Face Pull\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Rosca Direta com Barra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Rosca Alternada com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Rosca Martelo\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Rosca Scott\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Rosca Scot\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Rosca na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Rosca com Barra W\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Rosca com a barra W\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Rosca Concentrada\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Rosca Martelo na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Tríceps Testa\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Tríceps Pulley\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Tríceps Corda\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Tríceps Francês\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Mergulho nas Paralelas\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"Supino Fechado\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Tríceps Coice na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Triceps Coice na Polia Baixa\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Tríceps na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Triceps Maquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Agachamento Livre\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Agachamento no Smith\")",
+   "expected": "Smith"
+  },
+  {
+   "call": "equipamento(\"Agachamento Smith\")",
+   "expected": "Smith"
+  },
+  {
+   "call": "equipamento(\"Leg Press 45°\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Leg Press 45\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Leg Press\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Hack Squat\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Agachamento Hack\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Cadeira Extensora\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Agachamento Búlgaro\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Afundo com Halteres\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"Mesa Flexora\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Cadeira Flexora\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Stiff com Barra\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Levantamento Terra Romeno\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Elevação Pélvica\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"Cadeira Abdutora\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Glúteo na Polia (Coice)\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Glúteo na Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Glúteo Máquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Cadeira Adutora\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Panturrilha em Pé\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Panturrilha Maquina\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Panturrilha Sentado\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Panturrilha no Leg Press\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"Abdominal Supra\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"Elevação de Pernas\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"Prancha\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"Abdominal na Polia\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"SUPINO RETO COM BARRA\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"SUPINO INCLINADO COM BARRA\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"SUPINO RETO COM HALTERES\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"SUPINO INCLINADO COM HALTERES\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"CRUCIFIXO COM HALTERES\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"SUPINO NA MÁQUINA\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"CRUCIFIXO NA MÁQUINA (PECK DECK)\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"CROSSOVER NA POLIA\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"FLEXÃO DE BRAÇO\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"SUPINO INCLINADO NA MÁQUINA\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"SUPINO DECLINADO NA MÁQUINA\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"SUPINO GUIADO\")",
+   "expected": "Smith"
+  },
+  {
+   "call": "equipamento(\"BARRA FIXA\")",
+   "expected": "Peso do corpo"
+  },
+  {
+   "call": "equipamento(\"PUXADA FRONTAL NA POLIA\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"REMADA BAIXA NA POLIA\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"REMADA CURVADA COM BARRA\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"LEVANTAMENTO TERRA\")",
+   "expected": "Barra"
+  },
+  {
+   "call": "equipamento(\"REMADA UNILATERAL COM HALTER\")",
+   "expected": "Halteres"
+  },
+  {
+   "call": "equipamento(\"REMADA NA MÁQUINA\")",
+   "expected": "Máquina"
+  },
+  {
+   "call": "equipamento(\"PULLDOWN NA POLIA\")",
+   "expected": "Polia"
+  },
+  {
+   "call": "equipamento(\"Bench Press (Barbell)\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Incline Dumbbell Press\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Squat\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Bulgarian Split Squat\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Front Squat\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Romanian Deadlift\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Deadlift (Barbell)\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Overhead Press\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Desenvolvimento Militar\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Terra Sumô\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Supino com Halteres\")",
+   "expected": "Outros"
+  },
+  {
+   "call": "equipamento(\"Exercício inventado\")",
+   "expected": "Outros"
+  }
+ ]
+}

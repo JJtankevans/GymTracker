@@ -19,7 +19,8 @@ export function platesFor(target: number, bar = 20, plates: number[] = DEFAULT_P
   const perSide: PlatePlan['perSide'] = []
   let used = 0
   for (const p of sorted) {
-    const n = Math.floor(r2(side / p) + 1e-9)
+    // sem arredondar a divisão: 24,9 / 25 = 0,996 não pode virar uma anilha de 25 (montaria mais que o pedido)
+    const n = Math.floor(side / p + 1e-9)
     if (n > 0) { perSide.push({ plate: p, count: n }); side = r2(side - n * p); used += n * p }
   }
   const achieved = r2(bar + 2 * used)
@@ -32,18 +33,16 @@ export interface WarmupSet { kg: number; reps: number; label: string }
 export const roundTo = (kg: number, step = 2.5) => Math.round(kg / step) * step
 
 /**
- * Aquecimento progressivo até a carga de trabalho [work]: barra vazia, 50 %, 70 % e 85 % (reps caindo).
- * Pula degraus que ficam iguais ao anterior ou abaixo da barra; sem aquecimento se a carga é leve (≤ 1,2 × a barra).
+ * Aquecimento até a carga de trabalho [work], a mesma regra do app Android (warmupSets): barra ×10, ~40 % ×8, ~60 % ×5, ~80 % ×3.
+ * Cargas no degrau de [step], nunca abaixo da barra e sempre abaixo do trabalho; repetidas são puladas.
  */
 export function warmupFor(work: number, bar = 20, step = 2.5): WarmupSet[] {
-  if (!(work > bar * 1.2)) return []
-  const plan: [number, number, string][] = [[bar, 10, 'Barra'], [work * 0.5, 8, '50%'], [work * 0.7, 5, '70%'], [work * 0.85, 3, '85%']]
-  const out: WarmupSet[] = []
-  for (const [raw, reps, label] of plan) {
-    const kg = Math.max(bar, roundTo(raw, step))
-    if (kg >= work) continue
-    if (out.length > 0 && kg <= out[out.length - 1].kg) continue
-    out.push({ kg, reps, label })
+  if (!(work > bar + step)) return []
+  const out: WarmupSet[] = bar > 0 ? [{ kg: bar, reps: 10, label: 'Barra' }] : []
+  for (const [pct, reps] of [[0.4, 8], [0.6, 5], [0.8, 3]]) {
+    const kg = Math.max(bar, roundTo(work * pct, step))
+    if (kg <= 0 || kg >= work || out.some((s) => s.kg === kg)) continue
+    out.push({ kg, reps, label: `${pct * 100}%` })
   }
   return out
 }

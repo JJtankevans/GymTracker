@@ -250,7 +250,8 @@ export function projectWeight(points: { day: string; kg: number }[], goalKg: num
 /** Séries por equipamento (exercícios fora do catálogo contam como "Outros"). */
 export function equipmentSets(sets: SetLite[]): { equipment: string; sets: number }[] {
   const eq = new Map<string, string>()
-  for (const e of CATALOG) eq.set(foldName(e.name), e.equipment)
+  for (const e of CATALOG) for (const a of e.aliases ?? []) eq.set(foldName(a), e.equipment)
+  for (const e of CATALOG) eq.set(foldName(e.name), e.equipment) // o nome oficial vale sobre um apelido igual
   const counts = new Map<string, number>()
   for (const s of sets) { const k = eq.get(foldName(s.exercise)) ?? 'Outros'; counts.set(k, (counts.get(k) ?? 0) + 1) }
   return [...counts].map(([equipment, n]) => ({ equipment, sets: n })).sort((a, b) => b.sets - a.sets)

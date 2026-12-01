@@ -87,6 +87,9 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Importar CSV do Hevy/Strong (#589) — `web/src/importCsv.ts` e `importApply.ts` (Mais → Importar) | ❌ | Os treinos importados aparecem no Android por virem do banco; falta só a tela de importar |
 | Enviar treino por link `/?grupo=CÓDIGO` (#578) — `web/src/share.ts` | ❌ | Android não abre o link; o código continua valendo nos dois |
 
+## Teste automático de paridade (#532)
+`web/src/parity.test.ts` passa as mesmas entradas pelas regras da web e do `:shared` (aquecimento, anilhas, tabela de 1RM, Epley, reconhecimento dos 4 básicos, níveis de força, variações e equipamento). Respostas em `docs/paridade/casos.json`; o Kotlin é gerado (`ParidadeWebTest.kt`). Mudou uma regra: `GERAR_PARIDADE=1 npx vitest run src/parity.test.ts` e depois `tools/run-shared-tests.ps1`.
+
 ## Como atualizar
 1. Criou algo na web? Acrescente a linha na tabela certa com ❌.
 2. Levou para o Android? Troque por ✅ e ponha o hash do commit.
