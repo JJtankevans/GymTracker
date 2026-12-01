@@ -86,6 +86,7 @@ fun AchievementsContent(state: AchievementsUiState, onBack: () -> Unit, onRetry:
                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold
                     )
                 }
+                state.today?.let { today -> item(key = "challenge") { ChallengeCard(state.workoutDays, state.recentVolume, today) } }
                 state.achievements.groupBy { it.family }.forEach { (family, list) ->
                     item(key = "f-" + family.name) {
                         Text(

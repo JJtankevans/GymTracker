@@ -59,7 +59,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
 | Selos do mês (treinos, dias, volume) — #564 | ✅ (30/11) | Família "Este mês" nas Conquistas |
-| Desafio pessoal de 30 dias — #592 | ❌ | |
+| Desafio pessoal de 30 dias — #592 | ✅ (30/11) | `ChallengeCard.kt` nas Conquistas; guardado no aparelho |
 
 ## Social
 | Funcionalidade (web) | Android | Notas |

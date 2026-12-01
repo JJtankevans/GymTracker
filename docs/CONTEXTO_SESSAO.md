@@ -279,3 +279,7 @@ Quer autonomia ("yolo, sem perguntas"), mas **antes de commitar/encerrar a sess�
 - Análises: **séries por equipamento** (#590). Evolução: **meta de peso com projeção** (#586, `WeightGoal.kt`, meta só no aparelho).
 - Verificado: :shared ok, build ok; no emulador a projeção apareceu ("-0,4 kg por semana…") e o treino vazio sumiu do histórico. Meta de teste removida.
 - Não visto na tela: a linha de equipamento e o 1RM com 1 casa.
+
+## 30/11/2026 (leva 3, Android)
+- **Desafio de 30 dias** nas Conquistas (#592): `PersonalChallenge.kt` (:shared, 2 testes) + `ChallengeCard.kt`; um por vez, no aparelho.
+- :shared e assembleDebug ok. **NÃO visto na tela:** o app no emulador voltou deslogado (provável: o emulador foi encerrado à força depois de renovar a sessão). **O Thiago precisa entrar de novo no emulador.** Para fechar o emulador sem perder dados: `adb emu kill`.
