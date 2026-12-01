@@ -7,6 +7,7 @@ import { More } from './screens/More'
 import { Treino } from './screens/Treino'
 import { Historico } from './screens/Historico'
 import { Grupos } from './screens/Grupos'
+import { captureInvite } from './share'
 
 export type Tab = 'home' | 'treino' | 'historico' | 'grupos' | 'mais'
 
@@ -21,7 +22,8 @@ const labels: Record<Tab, string> = { home: 'Início', treino: 'Treino', histori
 
 export function App() {
   const [session, setSession] = useState<Session | null | undefined>(MOCK ? null : undefined)
-  const [tab, setTab] = useState<Tab>('home')
+  // quem chegou por um link de treino (?grupo=CÓDIGO) cai direto na importação, depois do login
+  const [tab, setTab] = useState<Tab>(() => (captureInvite() ? 'grupos' : 'home'))
   const [pending, setPending] = useState<string | null>(null)
   const goTo = (t: Tab, groupId?: string) => { if (groupId) setPending(groupId); setTab(t) }
 

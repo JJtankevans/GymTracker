@@ -47,6 +47,8 @@ try {
       await screen('Mais → Importar: planilha lida')
     }
   }
+  await page.goto(BASE + '&grupo=DEMO1234'); await page.getByText('Criar este grupo').waitFor(); await screen('convite por link')
+  check(`${theme} ${scheme} convite limpa o endereço`, !page.url().includes('grupo='))
   await context.close()
   }
 } catch (e) {

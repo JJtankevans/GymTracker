@@ -28,6 +28,29 @@ export function parseSharedExercises(raw: unknown): SharedExercise[] {
   return out
 }
 
+// ───────────── convite por link (#578) ─────────────
+const INVITE = 'gt-invite'
+/** Endereço que abre o app já na importação deste código. */
+export const inviteLink = (code: string, base: string): string => `${base.replace(/[?#].*$/, '').replace(/\/$/, '')}/?grupo=${encodeURIComponent(normalizeCode(code))}`
+/** Código válido de um endereço (?grupo=), ou null. */
+export function codeFromSearch(search: string): string | null {
+  const c = normalizeCode(new URLSearchParams(search).get('grupo') ?? '')
+  return /^[A-Z0-9]{4,12}$/.test(c) ? c : null
+}
+/** Guarda o convite do endereço (sobrevive ao login) e limpa a barra de endereço. Devolve o convite pendente. */
+export function captureInvite(): string | null {
+  try {
+    const code = codeFromSearch(location.search)
+    if (code) {
+      localStorage.setItem(INVITE, code)
+      const u = new URL(location.href); u.searchParams.delete('grupo'); history.replaceState(null, '', u)
+    }
+    return localStorage.getItem(INVITE)
+  } catch { return null }
+}
+export const pendingInvite = (): string | null => { try { return localStorage.getItem(INVITE) } catch { return null } }
+export const clearInvite = (): void => { try { localStorage.removeItem(INVITE) } catch { /* sem armazenamento */ } }
+
 export async function publishGroup(group: Group, exercises: Exercise[]): Promise<string> {
   const snapshot = buildSnapshot(exercises)
   if (snapshot.length === 0) throw new Error('Adicione exercícios ao grupo antes de compartilhar.')

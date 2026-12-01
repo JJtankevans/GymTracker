@@ -3,7 +3,7 @@ import { addExerciseToGroup, createGroup, deleteGroup, groupCounts, groupExercis
 import { prettyGroupName } from '../rules'
 import { loadFavs, saveFavs, toggleFav } from '../favs'
 import { CatalogPicker, TemplatePicker } from './CatalogPicker'
-import { importRoutine, lookupCode, publishGroup, type SharedRoutine } from '../share'
+import { clearInvite, importRoutine, inviteLink, lookupCode, pendingInvite, publishGroup, type SharedRoutine } from '../share'
 
 const COLORS = ['#4CAF50', '#2196F3', '#3F51B5', '#E91E63', '#FF9800', '#9C27B0', '#00BCD4', '#F44336']
 
@@ -20,7 +20,7 @@ export function Grupos() {
   const [open, setOpen] = useState<Group | null>(null)
   const [creating, setCreating] = useState(false)
   const [templates, setTemplates] = useState(false)
-  const [importing, setImporting] = useState(false)
+  const [importing, setImporting] = useState(() => !!pendingInvite())
 
   const load = () => {
     setError(null)
@@ -35,7 +35,7 @@ export function Grupos() {
   return (
     <>
       <div className="row"><div className="title grow">Grupos</div><button className="btn" onClick={() => setImporting(true)}>Código</button><button className="btn" onClick={() => setTemplates(true)}>Prontos</button><button className="btn primary" onClick={() => setCreating(true)}>+ Novo</button></div>
-      {importing && <ImportByCode onClose={() => setImporting(false)} onImported={() => { setImporting(false); load() }} />}
+      {importing && <ImportByCode onClose={() => { clearInvite(); setImporting(false) }} onImported={() => { clearInvite(); setImporting(false); load() }} />}
       {templates && <TemplatePicker onClose={() => setTemplates(false)} onCreated={() => { setTemplates(false); load() }} />}
       {creating && <NewGroup onCancel={() => setCreating(false)} onCreated={() => { setCreating(false); load() }} />}
       {groups.length === 0 && !creating && <div className="card muted">Nenhum grupo ainda. Toque em “+ Novo” para criar o primeiro.</div>}
@@ -96,6 +96,13 @@ function GroupDetail({ group, onBack, onDeleted }: { group: Group; onBack: () =>
   const [fav, setFav] = useState(() => loadFavs().includes(group.id))
   const [shareCode, setShareCode] = useState<string | null>(null)
   const [shareErr, setShareErr] = useState('')
+  const [copied, setCopied] = useState('')
+  const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); setCopied(done) } catch { setCopied(text) } }
+  const sendLink = async (code: string) => {
+    const url = inviteLink(code, location.origin)
+    if (!navigator.share) return copy(url, 'Link copiado.')
+    try { await navigator.share({ title: `Treino ${prettyGroupName(group.name)}`, url }) } catch (e) { if ((e as Error).name !== 'AbortError') await copy(url, 'Link copiado.') }
+  }
 
   return (
     <>
@@ -113,7 +120,9 @@ function GroupDetail({ group, onBack, onDeleted }: { group: Group; onBack: () =>
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {shareCode
           ? <><div className="label">Código do compartilhamento</div><div className="big num" style={{ letterSpacing: 2 }}>{shareCode}</div><div className="muted">Quem tiver o código importa uma cópia deste grupo (nomes, séries e reps). Nada do seu histórico vai junto.</div>
-              <button className="btn" onClick={() => navigator.clipboard?.writeText(shareCode)}>Copiar código</button></>
+              <button className="btn primary" onClick={() => void sendLink(shareCode)}>Enviar link</button>
+              <button className="btn" onClick={() => void copy(shareCode, 'Código copiado.')}>Copiar código</button>
+              {copied && <div className="muted" role="status" style={{ overflowWrap: 'anywhere' }}>{copied}</div>}</>
           : <button className="btn" onClick={async () => { setShareErr(''); try { setShareCode(await publishGroup(group, list ?? [])) } catch (e) { setShareErr((e as Error).message) } }}>Compartilhar este grupo por código</button>}
         {shareErr && <div className="error">{shareErr}</div>}
       </div>
@@ -134,10 +143,12 @@ function GroupDetail({ group, onBack, onDeleted }: { group: Group; onBack: () =>
 }
 
 function ImportByCode({ onClose, onImported }: { onClose: () => void; onImported: () => void }) {
-  const [code, setCode] = useState('')
+  const [code, setCode] = useState(() => pendingInvite() ?? '')
   const [found, setFound] = useState<SharedRoutine | null>(null)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  // veio por link: já busca; nada é criado sem o toque em "Criar este grupo"
+  useEffect(() => { const c = pendingInvite(); if (c) lookupCode(c).then(setFound).catch((x: Error) => setErr(x.message)) }, [])
   return (
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div className="label">Importar treino por código</div>
