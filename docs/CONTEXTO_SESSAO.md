@@ -292,3 +292,7 @@ Quer autonomia ("yolo, sem perguntas"), mas **antes de commitar/encerrar a sess�
 ## 01/12/2026 00:1x — correção na web
 - **Erro meu corrigido:** o commit 8f13b22 quebrava a tela Treino (o aviso de série guardada entrou na escolha do grupo). Não chegou a ser publicado (a web não está na Vercel). A confirmação de "Finalizar" passou para o topo (ficava fora da tela, atrás do cronômetro).
 - Novo `npm run smoke` (`web/scripts/smoke.mjs`): abre todas as telas no modo demonstração e falha se alguma quebrar. **Rodar antes de cada commit na web** (o vitest não monta telas).
+
+## 01/12/2026 01:4x — web: acessibilidade (#595, parte)
+- `npm run smoke` agora abre as 15 telas em claro e escuro e roda o axe (WCAG 2 A/AA): 60/60. Corrigido: rótulo da aba atual, textos apagados no cartão de destaque, medalhas bloqueadas no escuro, mapa de calor focável.
+- Só no tema padrão e com dados falsos: os outros temas não passaram pelo axe nas telas (há o teste de contraste dos tokens). Leitor de tela real não testado.

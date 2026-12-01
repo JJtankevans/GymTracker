@@ -1,22 +1,30 @@
 // Abre TODAS as telas em modo demonstração e falha se alguma quebrar. Os testes do vitest não montam as telas: foi
 // assim que um erro na escolha do treino passou. Uso: npm run smoke  (usa o Chrome instalado)
 import { spawn } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 const PORT = 5179
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
 const BASE = `http://localhost:${PORT}/?mock`
+const axe = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8')
 let fail = 0, browser
 const check = (name, cond, extra = '') => { console.log((cond ? 'ok     ' : 'FALHOU ') + name + (cond ? '' : ' ' + extra)); if (!cond) fail++ }
 try {
   for (let i = 0; i < 80; i++) { try { await fetch(BASE); break } catch { await new Promise((r) => setTimeout(r, 250)) } }
   browser = await chromium.launch({ channel: 'chrome' })
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  for (const scheme of ['light', 'dark']) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, reducedMotion: 'reduce' })
+  const page = await context.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   await page.goto(BASE); await page.locator('.tab').first().waitFor()
-  const screen = async (name) => { await page.waitForTimeout(500); const text = (await page.locator('#root').innerText()).trim(); check(name, errors.length === 0 && text.length > 20, errors.splice(0).join(' | ') || 'tela vazia') }
+  const screen = async (name) => { await page.waitForTimeout(500); const text = (await page.locator('#root').innerText()).trim(); check(`${scheme} ${name}`, errors.length === 0 && text.length > 20, errors.splice(0).join(' | ') || 'tela vazia')
+    if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: axe })
+    const bad = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`))
+    check(`${scheme} ${name}: acessibilidade`, bad.length === 0, '-> ' + bad.join(' || '))
+  }
   const tab = (name) => page.locator('.tab', { hasText: name }).click()
   await screen('Início')
   await tab('Treino'); await screen('Treino: escolha do grupo')
@@ -30,6 +38,8 @@ try {
     const item = page.locator('button.card', { hasText: sub }).first()
     if (await item.count() === 0) { check(`Mais → ${sub}`, false, 'item não achado'); continue }
     await item.click(); await screen(`Mais → ${sub}`)
+  }
+  await context.close()
   }
 } catch (e) {
   check('o roteiro chegou ao fim', false, e.message.split('\n')[0])

@@ -56,7 +56,7 @@ export function Analises() {
 
       <div className="card">
         <div className="label">Constância (26 semanas)</div>
-        <div role="img" aria-label="Mapa de calor dos treinos nas últimas 26 semanas" style={{ display: 'flex', gap: 3, margin: '10px 0', overflowX: 'auto' }}>
+        <div role="img" tabIndex={0} aria-label="Mapa de calor dos treinos nas últimas 26 semanas" style={{ display: 'flex', gap: 3, margin: '10px 0', overflowX: 'auto' }}>
           {v.heat.map((col, i) => (
             <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
               {col.map((c) => <i key={c.day} title={`${c.day}: ${c.count} séries`} style={{ width: 11, height: 11, borderRadius: 3, background: 'var(--accent)', opacity: LEVEL_OPACITY[c.level] }} />)}
