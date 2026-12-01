@@ -1,4 +1,794 @@
 {
+ "desequilibrio": [
+  {
+   "call": "desequilibrio(listOf(s(\"Supino Reto com Barra\", 0, 40.0, \"2026-05-31T12:11:06Z\"), s(\"Elevação Lateral\", 9, 0.0, \"2026-06-13T02:36:43Z\"), s(\"Tríceps Francês\", 8, 60.0, \"2026-06-11T23:02:48Z\"), s(\"Panturrilha em Pé\", 12, 20.0, \"2026-05-03T01:18:10Z\"), s(\"Panturrilha em Pé\", 3, 20.0, \"2026-04-18T17:11:26Z\"), s(\"Agachamento Livre\", 0, 60.0, \"2026-06-10T04:46:31Z\"), s(\"Levantamento Terra\", 8, 40.0, \"2026-04-07T19:11:06Z\"), s(\"Encolhimento com Halteres\", 12, 20.0, \"2026-05-11T14:39:14Z\"), s(\"Crossover na Polia\", 9, 80.0, \"2026-04-23T11:43:54Z\"), s(\"Remada Cavalinho na Máquina\", 4, 0.0, \"2026-04-11T13:28:01Z\"), s(\"Rosca na Polia\", 11, 0.0, \"2026-05-23T10:39:09Z\"), s(\"Mesa Flexora\", 9, 0.0, \"2026-04-18T15:25:30Z\"), s(\"Tríceps Francês\", 5, 80.0, \"2026-05-21T01:16:53Z\"), s(\"Levantamento Terra\", 6, 20.0, \"2026-05-04T12:40:09Z\"), s(\"Rosca na Polia\", 0, 20.0, \"2026-04-27T05:16:32Z\"), s(\"Puxada Alta\", 4, 0.0, \"2026-06-01T18:53:39Z\"), s(\"Supino Reto com Barra\", 9, 60.0, \"2026-05-08T03:40:56Z\"), s(\"Remada Cavalinho na Máquina\", 9, 60.0, \"2026-05-19T14:35:02Z\"), s(\"Remada Baixa na Polia\", 12, 80.0, \"2026-04-21T13:28:00Z\"), s(\"Crossover na Polia\", 8, 60.0, \"2026-05-14T17:55:07Z\"), s(\"Encolhimento com Halteres\", 7, 80.0, \"2026-05-14T14:33:40Z\"), s(\"Remada Baixa na Polia\", 4, 0.0, \"2026-06-11T10:15:25Z\"), s(\"Tríceps Francês\", 1, 20.0, \"2026-05-10T18:28:12Z\"), s(\"Supino Reto com Barra\", 0, 40.0, \"2026-05-01T05:43:22Z\"), s(\"Mesa Flexora\", 7, 0.0, \"2026-05-19T19:57:07Z\"), s(\"Rosca Direta com Barra\", 0, 0.0, \"2026-05-20T08:24:15Z\"), s(\"Rosca Direta com Barra\", 12, 80.0, \"2026-06-04T18:03:33Z\"), s(\"Levantamento Terra\", 11, 80.0, \"2026-04-10T21:23:43Z\"), s(\"Crossover na Polia\", 3, 60.0, \"2026-06-05T18:17:52Z\"), s(\"Stiff com Barra\", 5, 80.0, \"2026-05-07T01:28:36Z\"), s(\"Elevação Lateral\", 5, 0.0, \"2026-06-07T22:17:34Z\"), s(\"Puxada Alta\", 8, 60.0, \"2026-06-09T20:32:53Z\"), s(\"Crossover na Polia\", 7, 0.0, \"2026-05-28T09:08:21Z\"), s(\"Puxada Alta\", 10, 60.0, \"2026-05-05T14:17:48Z\"), s(\"Panturrilha em Pé\", 8, 20.0, \"2026-04-21T10:09:10Z\"), s(\"Levantamento Terra\", 5, 40.0, \"2026-05-12T22:36:39Z\"), s(\"Supino Sentado\", 4, 20.0, \"2026-06-10T10:53:49Z\"), s(\"Exercício inventado\", 3, 20.0, \"2026-04-09T15:15:02Z\"), s(\"Levantamento Terra\", 0, 20.0, \"2026-04-27T00:03:53Z\"), s(\"Fly\", 5, 60.0, \"2026-05-27T04:21:04Z\"), s(\"Tríceps Francês\", 9, 40.0, \"2026-04-27T17:54:40Z\"), s(\"Panturrilha em Pé\", 5, 20.0, \"2026-05-23T12:56:15Z\")))",
+   "expected": "8/6/false;0/1/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Rosca na Polia\", 5, 20.0, \"2026-05-20T22:53:12Z\"), s(\"Tríceps Francês\", 12, 20.0, \"2026-04-07T09:31:53Z\"), s(\"Elevação Lateral\", 2, 40.0, \"2026-06-02T03:42:56Z\"), s(\"Exercício inventado\", 9, 40.0, \"2026-05-28T08:39:03Z\"), s(\"Agachamento Livre\", 10, 40.0, \"2026-05-23T03:08:01Z\"), s(\"Supino Reto com Barra\", 4, 40.0, \"2026-06-10T07:12:12Z\"), s(\"Supino Reto com Barra\", 4, 20.0, \"2026-06-11T19:30:12Z\"), s(\"Exercício inventado\", 10, 0.0, \"2026-06-01T01:59:00Z\"), s(\"Stiff com Barra\", 0, 20.0, \"2026-04-16T03:16:58Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-05-26T23:02:30Z\"), s(\"Remada Baixa na Polia\", 6, 0.0, \"2026-06-11T15:07:10Z\"), s(\"Remada Baixa na Polia\", 10, 20.0, \"2026-06-07T03:39:49Z\"), s(\"Remada Cavalinho na Máquina\", 11, 0.0, \"2026-05-09T10:21:10Z\"), s(\"Puxada Alta\", 12, 40.0, \"2026-06-12T10:32:26Z\"), s(\"Elevação Lateral\", 4, 80.0, \"2026-06-09T13:51:01Z\"), s(\"Supino Reto com Barra\", 6, 0.0, \"2026-06-02T17:51:42Z\"), s(\"Supino Sentado\", 6, 20.0, \"2026-04-07T15:23:49Z\"), s(\"Levantamento Terra\", 4, 40.0, \"2026-06-07T16:15:37Z\")))",
+   "expected": "6/5/false;1/0/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Rosca na Polia\", 3, 0.0, \"2026-04-14T08:38:20Z\"), s(\"Remada Baixa na Polia\", 1, 40.0, \"2026-04-17T11:48:33Z\"), s(\"Rosca Direta com Barra\", 3, 0.0, \"2026-05-19T19:26:08Z\"), s(\"Rosca Direta com Barra\", 5, 60.0, \"2026-04-15T15:45:09Z\"), s(\"Supino Reto com Barra\", 5, 80.0, \"2026-04-29T19:44:20Z\"), s(\"Stiff com Barra\", 12, 80.0, \"2026-05-13T11:49:19Z\"), s(\"Mesa Flexora\", 9, 20.0, \"2026-05-04T05:49:13Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-04-17T11:00:11Z\"), s(\"Crossover na Polia\", 4, 20.0, \"2026-06-03T06:24:06Z\"), s(\"Remada Baixa na Polia\", 6, 40.0, \"2026-04-14T20:10:12Z\"), s(\"Encolhimento com Halteres\", 4, 20.0, \"2026-06-01T05:28:24Z\"), s(\"Supino Sentado\", 1, 60.0, \"2026-05-28T10:25:33Z\"), s(\"Leg Press 45°\", 3, 0.0, \"2026-05-18T06:32:35Z\"), s(\"Levantamento Terra\", 0, 20.0, \"2026-05-07T15:37:07Z\"), s(\"Mesa Flexora\", 3, 40.0, \"2026-06-01T03:10:58Z\"), s(\"Mesa Flexora\", 2, 20.0, \"2026-04-09T22:50:47Z\"), s(\"Leg Press 45°\", 2, 40.0, \"2026-06-10T04:48:46Z\"), s(\"Supino Reto com Barra\", 3, 40.0, \"2026-06-11T23:58:40Z\"), s(\"Levantamento Terra\", 10, 80.0, \"2026-05-31T22:16:50Z\"), s(\"Exercício inventado\", 3, 20.0, \"2026-05-17T14:32:47Z\"), s(\"Tríceps Francês\", 1, 0.0, \"2026-04-15T23:13:23Z\"), s(\"Rosca Direta com Barra\", 3, 80.0, \"2026-05-17T16:29:55Z\"), s(\"Leg Press 45°\", 11, 40.0, \"2026-04-17T12:58:19Z\"), s(\"Supino Sentado\", 4, 20.0, \"2026-06-07T22:32:30Z\"), s(\"Agachamento Livre\", 7, 40.0, \"2026-06-02T17:09:30Z\"), s(\"Tríceps Francês\", 7, 20.0, \"2026-05-22T22:41:07Z\"), s(\"Encolhimento com Halteres\", 0, 80.0, \"2026-05-06T21:13:15Z\"), s(\"Panturrilha em Pé\", 6, 80.0, \"2026-04-17T18:21:45Z\"), s(\"Puxada Alta\", 0, 60.0, \"2026-05-23T16:16:51Z\")))",
+   "expected": "6/2/false;2/1/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Encolhimento com Halteres\", 5, 40.0, \"2026-06-08T01:33:33Z\"), s(\"Agachamento Livre\", 4, 60.0, \"2026-06-01T05:41:40Z\"), s(\"Stiff com Barra\", 1, 80.0, \"2026-05-31T08:13:06Z\"), s(\"Fly\", 9, 20.0, \"2026-05-15T14:38:27Z\"), s(\"Supino Reto com Barra\", 8, 80.0, \"2026-06-02T05:30:10Z\"), s(\"Supino Reto com Barra\", 7, 20.0, \"2026-06-14T04:50:00Z\"), s(\"Levantamento Terra\", 3, 0.0, \"2026-06-06T00:57:51Z\"), s(\"Encolhimento com Halteres\", 11, 60.0, \"2026-04-29T23:41:00Z\")))",
+   "expected": "3/1/false;1/1/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Agachamento Livre\", 4, 80.0, \"2026-05-23T22:58:49Z\"), s(\"Panturrilha em Pé\", 11, 20.0, \"2026-04-18T00:10:27Z\"), s(\"Exercício inventado\", 10, 0.0, \"2026-04-09T10:15:46Z\"), s(\"Supino Reto com Barra\", 8, 20.0, \"2026-05-16T23:55:30Z\"), s(\"Leg Press 45°\", 2, 80.0, \"2026-05-28T21:55:39Z\"), s(\"Exercício inventado\", 2, 40.0, \"2026-04-16T11:43:11Z\"), s(\"Fly\", 11, 60.0, \"2026-06-14T07:28:50Z\"), s(\"Remada Baixa na Polia\", 3, 40.0, \"2026-05-21T16:02:03Z\"), s(\"Leg Press 45°\", 11, 80.0, \"2026-06-02T10:46:50Z\"), s(\"Remada Baixa na Polia\", 2, 0.0, \"2026-04-13T19:39:14Z\"), s(\"Puxada Alta\", 2, 20.0, \"2026-05-22T09:53:42Z\"), s(\"Supino Reto com Barra\", 9, 0.0, \"2026-05-20T20:11:09Z\"), s(\"Rosca na Polia\", 10, 20.0, \"2026-05-02T21:03:08Z\"), s(\"Tríceps Francês\", 11, 20.0, \"2026-06-05T18:17:56Z\"), s(\"Remada Baixa na Polia\", 8, 40.0, \"2026-05-05T18:51:09Z\"), s(\"Leg Press 45°\", 4, 20.0, \"2026-04-30T15:16:42Z\"), s(\"Supino Reto com Barra\", 4, 20.0, \"2026-05-26T17:24:44Z\"), s(\"Mesa Flexora\", 10, 20.0, \"2026-06-06T02:36:38Z\"), s(\"Levantamento Terra\", 11, 0.0, \"2026-05-28T00:40:50Z\"), s(\"Levantamento Terra\", 3, 20.0, \"2026-04-19T18:09:35Z\"), s(\"Remada Baixa na Polia\", 10, 40.0, \"2026-06-03T00:39:41Z\"), s(\"Fly\", 4, 20.0, \"2026-05-01T10:41:12Z\"), s(\"Rosca Direta com Barra\", 5, 0.0, \"2026-06-14T10:37:28Z\"), s(\"Mesa Flexora\", 0, 0.0, \"2026-06-03T01:15:04Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-06-08T19:55:36Z\"), s(\"Encolhimento com Halteres\", 1, 60.0, \"2026-04-15T12:46:56Z\"), s(\"Levantamento Terra\", 11, 80.0, \"2026-05-09T19:23:56Z\"), s(\"Encolhimento com Halteres\", 2, 60.0, \"2026-06-03T05:26:15Z\"), s(\"Agachamento Livre\", 0, 20.0, \"2026-06-02T03:22:09Z\"), s(\"Crossover na Polia\", 10, 40.0, \"2026-04-26T21:09:12Z\"), s(\"Tríceps Francês\", 0, 40.0, \"2026-04-19T02:32:40Z\"), s(\"Mesa Flexora\", 4, 0.0, \"2026-06-11T02:01:07Z\"), s(\"Supino Reto com Barra\", 10, 0.0, \"2026-05-10T12:23:37Z\"), s(\"Crossover na Polia\", 2, 20.0, \"2026-05-07T10:29:43Z\"), s(\"Exercício inventado\", 2, 0.0, \"2026-04-25T04:55:48Z\"), s(\"Leg Press 45°\", 2, 40.0, \"2026-06-13T19:12:33Z\"), s(\"Mesa Flexora\", 3, 0.0, \"2026-05-14T21:45:28Z\"), s(\"Rosca Direta com Barra\", 8, 80.0, \"2026-04-13T12:28:42Z\"), s(\"Encolhimento com Halteres\", 9, 40.0, \"2026-04-09T07:42:26Z\"), s(\"Mesa Flexora\", 1, 20.0, \"2026-04-11T19:09:52Z\"), s(\"Rosca na Polia\", 12, 0.0, \"2026-04-19T07:42:17Z\"), s(\"Rosca na Polia\", 11, 80.0, \"2026-05-19T07:28:30Z\")))",
+   "expected": "6/6/false;4/2/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Rosca na Polia\", 1, 80.0, \"2026-04-28T12:44:15Z\"), s(\"Crossover na Polia\", 6, 80.0, \"2026-05-06T03:12:13Z\"), s(\"Panturrilha em Pé\", 5, 40.0, \"2026-04-28T16:56:32Z\"), s(\"Exercício inventado\", 11, 40.0, \"2026-04-23T14:39:59Z\"), s(\"Encolhimento com Halteres\", 3, 80.0, \"2026-05-15T05:06:48Z\"), s(\"Levantamento Terra\", 7, 20.0, \"2026-04-07T02:04:32Z\")))",
+   "expected": "0/0/false;0/0/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Cadeira Extensora\", 3, 40.0, \"2026-05-26T02:41:01Z\"), s(\"Remada Cavalinho na Máquina\", 8, 60.0, \"2026-05-14T15:18:53Z\"), s(\"Panturrilha em Pé\", 8, 40.0, \"2026-04-29T16:52:04Z\"), s(\"Puxada Alta\", 12, 40.0, \"2026-05-01T17:19:25Z\"), s(\"Elevação Lateral\", 7, 20.0, \"2026-05-30T19:38:36Z\"), s(\"Panturrilha em Pé\", 3, 60.0, \"2026-06-12T21:30:42Z\"), s(\"Panturrilha em Pé\", 9, 80.0, \"2026-05-24T13:03:02Z\"), s(\"Levantamento Terra\", 10, 20.0, \"2026-05-09T04:58:03Z\"), s(\"Leg Press 45°\", 1, 40.0, \"2026-05-30T18:11:15Z\"), s(\"Crossover na Polia\", 0, 60.0, \"2026-05-13T18:51:11Z\"), s(\"Mesa Flexora\", 10, 20.0, \"2026-05-06T15:57:27Z\"), s(\"Levantamento Terra\", 3, 80.0, \"2026-05-09T13:55:33Z\"), s(\"Elevação Lateral\", 6, 40.0, \"2026-05-01T17:58:11Z\"), s(\"Puxada Alta\", 1, 0.0, \"2026-05-08T23:09:28Z\"), s(\"Crossover na Polia\", 11, 40.0, \"2026-05-21T11:10:49Z\"), s(\"Panturrilha em Pé\", 0, 80.0, \"2026-04-18T07:41:03Z\"), s(\"Elevação Lateral\", 0, 0.0, \"2026-05-04T06:04:48Z\"), s(\"Fly\", 3, 20.0, \"2026-04-08T14:38:43Z\"), s(\"Levantamento Terra\", 3, 60.0, \"2026-06-09T08:12:22Z\"), s(\"Remada Baixa na Polia\", 2, 40.0, \"2026-05-07T11:54:16Z\"), s(\"Leg Press 45°\", 1, 40.0, \"2026-05-27T02:33:31Z\"), s(\"Supino Sentado\", 5, 20.0, \"2026-05-13T18:22:49Z\"), s(\"Levantamento Terra\", 8, 20.0, \"2026-04-28T07:30:53Z\"), s(\"Encolhimento com Halteres\", 7, 20.0, \"2026-05-30T10:38:09Z\"), s(\"Puxada Alta\", 5, 80.0, \"2026-04-17T00:59:46Z\")))",
+   "expected": "3/1/false;3/0/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Levantamento Terra\", 10, 40.0, \"2026-06-05T20:04:27Z\"), s(\"Rosca na Polia\", 12, 40.0, \"2026-05-15T18:06:56Z\"), s(\"Supino Reto com Barra\", 2, 0.0, \"2026-05-23T05:03:30Z\"), s(\"Supino Reto com Barra\", 4, 20.0, \"2026-04-27T08:40:08Z\"), s(\"Panturrilha em Pé\", 4, 20.0, \"2026-05-06T10:52:03Z\"), s(\"Rosca Direta com Barra\", 8, 60.0, \"2026-05-25T00:46:08Z\"), s(\"Supino Reto com Barra\", 10, 60.0, \"2026-05-25T13:50:32Z\"), s(\"Rosca Direta com Barra\", 3, 40.0, \"2026-06-11T18:46:19Z\"), s(\"Rosca na Polia\", 12, 0.0, \"2026-06-09T03:17:46Z\"), s(\"Panturrilha em Pé\", 10, 0.0, \"2026-05-04T17:32:22Z\"), s(\"Supino Reto com Barra\", 4, 80.0, \"2026-04-26T04:32:35Z\"), s(\"Fly\", 10, 0.0, \"2026-05-04T00:04:04Z\"), s(\"Tríceps Francês\", 2, 80.0, \"2026-05-28T15:41:21Z\"), s(\"Tríceps Francês\", 7, 20.0, \"2026-05-09T03:30:02Z\"), s(\"Elevação Lateral\", 0, 0.0, \"2026-05-29T20:07:02Z\"), s(\"Remada Baixa na Polia\", 12, 80.0, \"2026-05-12T20:34:56Z\"), s(\"Mesa Flexora\", 8, 80.0, \"2026-04-15T04:17:55Z\"), s(\"Remada Baixa na Polia\", 9, 60.0, \"2026-05-06T01:33:00Z\"), s(\"Crossover na Polia\", 10, 20.0, \"2026-05-05T15:45:42Z\"), s(\"Fly\", 2, 20.0, \"2026-06-13T04:05:33Z\"), s(\"Puxada Alta\", 5, 60.0, \"2026-06-01T07:56:20Z\"), s(\"Supino Reto com Barra\", 5, 40.0, \"2026-04-16T12:48:48Z\"), s(\"Remada Baixa na Polia\", 12, 0.0, \"2026-05-26T19:53:45Z\"), s(\"Supino Reto com Barra\", 8, 40.0, \"2026-04-19T08:31:34Z\"), s(\"Mesa Flexora\", 3, 60.0, \"2026-06-13T14:45:00Z\"), s(\"Elevação Lateral\", 2, 0.0, \"2026-05-04T10:10:41Z\"), s(\"Supino Reto com Barra\", 7, 20.0, \"2026-05-31T09:06:54Z\"), s(\"Stiff com Barra\", 10, 0.0, \"2026-05-09T03:32:09Z\"), s(\"Exercício inventado\", 11, 20.0, \"2026-05-31T04:39:58Z\"), s(\"Panturrilha em Pé\", 12, 40.0, \"2026-06-12T09:02:25Z\"), s(\"Supino Reto com Barra\", 10, 20.0, \"2026-06-12T13:04:57Z\"), s(\"Stiff com Barra\", 12, 60.0, \"2026-04-08T19:45:59Z\"), s(\"Supino Sentado\", 4, 20.0, \"2026-04-22T22:36:45Z\"), s(\"Leg Press 45°\", 1, 80.0, \"2026-05-09T06:55:17Z\"), s(\"Exercício inventado\", 4, 20.0, \"2026-05-21T23:54:09Z\"), s(\"Exercício inventado\", 6, 0.0, \"2026-05-07T02:59:32Z\"), s(\"Fly\", 6, 20.0, \"2026-05-25T15:32:32Z\"), s(\"Leg Press 45°\", 10, 20.0, \"2026-05-14T11:15:59Z\"), s(\"Encolhimento com Halteres\", 1, 40.0, \"2026-04-25T06:20:17Z\"), s(\"Mesa Flexora\", 2, 80.0, \"2026-04-13T17:06:08Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-04-06T21:08:18Z\"), s(\"Agachamento Livre\", 6, 60.0, \"2026-05-19T07:02:32Z\"), s(\"Exercício inventado\", 11, 40.0, \"2026-05-16T02:02:52Z\"), s(\"Supino Reto com Barra\", 1, 40.0, \"2026-05-01T00:37:19Z\"), s(\"Supino Reto com Barra\", 10, 20.0, \"2026-05-19T02:25:12Z\"), s(\"Remada Baixa na Polia\", 8, 60.0, \"2026-06-01T19:07:02Z\"), s(\"Remada Baixa na Polia\", 6, 40.0, \"2026-04-08T03:53:40Z\"), s(\"Levantamento Terra\", 3, 80.0, \"2026-05-08T20:39:38Z\"), s(\"Puxada Alta\", 1, 40.0, \"2026-06-09T13:09:41Z\"), s(\"Leg Press 45°\", 1, 60.0, \"2026-06-06T22:06:43Z\"), s(\"Elevação Lateral\", 7, 60.0, \"2026-06-04T16:16:42Z\"), s(\"Tríceps Francês\", 6, 40.0, \"2026-06-08T06:02:37Z\"), s(\"Crossover na Polia\", 12, 0.0, \"2026-05-10T20:50:10Z\"), s(\"Fly\", 9, 0.0, \"2026-06-04T03:38:30Z\"), s(\"Agachamento Livre\", 4, 60.0, \"2026-06-12T02:48:13Z\"), s(\"Fly\", 7, 40.0, \"2026-06-08T22:05:55Z\"), s(\"Mesa Flexora\", 0, 80.0, \"2026-04-08T13:51:27Z\"), s(\"Stiff com Barra\", 8, 60.0, \"2026-05-11T21:52:05Z\"), s(\"Mesa Flexora\", 7, 40.0, \"2026-06-03T09:22:39Z\")))",
+   "expected": "12/8/false;3/2/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Panturrilha em Pé\", 12, 20.0, \"2026-04-14T09:30:03Z\"), s(\"Leg Press 45°\", 12, 0.0, \"2026-04-23T15:44:46Z\"), s(\"Remada Baixa na Polia\", 0, 40.0, \"2026-04-12T10:30:11Z\"), s(\"Supino Sentado\", 11, 0.0, \"2026-05-28T07:03:01Z\"), s(\"Cadeira Extensora\", 6, 20.0, \"2026-04-12T21:20:51Z\"), s(\"Fly\", 4, 40.0, \"2026-05-11T12:19:27Z\"), s(\"Encolhimento com Halteres\", 4, 60.0, \"2026-04-10T07:34:27Z\"), s(\"Encolhimento com Halteres\", 0, 80.0, \"2026-04-23T12:14:35Z\"), s(\"Encolhimento com Halteres\", 2, 60.0, \"2026-05-25T18:53:00Z\"), s(\"Elevação Lateral\", 7, 20.0, \"2026-04-20T08:23:27Z\"), s(\"Leg Press 45°\", 7, 80.0, \"2026-04-20T14:16:55Z\"), s(\"Puxada Alta\", 5, 80.0, \"2026-04-16T11:34:35Z\"), s(\"Rosca Direta com Barra\", 1, 80.0, \"2026-05-28T02:02:39Z\"), s(\"Panturrilha em Pé\", 5, 20.0, \"2026-05-02T03:26:59Z\"), s(\"Remada Baixa na Polia\", 0, 40.0, \"2026-05-11T02:49:07Z\"), s(\"Stiff com Barra\", 3, 20.0, \"2026-04-08T23:39:17Z\"), s(\"Levantamento Terra\", 10, 40.0, \"2026-04-16T01:50:41Z\"), s(\"Remada Baixa na Polia\", 8, 80.0, \"2026-04-15T17:51:06Z\"), s(\"Rosca na Polia\", 12, 0.0, \"2026-06-02T13:17:07Z\"), s(\"Stiff com Barra\", 6, 40.0, \"2026-05-03T11:34:49Z\")))",
+   "expected": "2/2/false;0/0/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Tríceps Francês\", 12, 40.0, \"2026-05-23T19:22:20Z\"), s(\"Elevação Lateral\", 3, 80.0, \"2026-05-17T21:27:51Z\"), s(\"Encolhimento com Halteres\", 11, 0.0, \"2026-04-28T18:45:05Z\"), s(\"Tríceps Francês\", 5, 60.0, \"2026-05-09T14:24:04Z\"), s(\"Elevação Lateral\", 6, 80.0, \"2026-06-14T03:03:07Z\"), s(\"Crossover na Polia\", 8, 40.0, \"2026-04-25T13:27:22Z\"), s(\"Leg Press 45°\", 8, 20.0, \"2026-06-01T16:33:48Z\"), s(\"Leg Press 45°\", 2, 0.0, \"2026-04-19T09:45:59Z\"), s(\"Crossover na Polia\", 4, 20.0, \"2026-04-10T13:14:30Z\"), s(\"Puxada Alta\", 11, 20.0, \"2026-05-23T13:09:21Z\"), s(\"Rosca Direta com Barra\", 7, 40.0, \"2026-05-08T19:38:17Z\"), s(\"Rosca na Polia\", 0, 80.0, \"2026-05-27T21:37:36Z\"), s(\"Supino Sentado\", 1, 80.0, \"2026-06-07T18:25:55Z\"), s(\"Panturrilha em Pé\", 0, 40.0, \"2026-04-11T01:44:18Z\"), s(\"Stiff com Barra\", 12, 20.0, \"2026-05-05T07:21:12Z\"), s(\"Panturrilha em Pé\", 8, 0.0, \"2026-04-19T20:25:31Z\"), s(\"Elevação Lateral\", 6, 60.0, \"2026-04-26T00:02:40Z\"), s(\"Cadeira Extensora\", 4, 60.0, \"2026-04-17T12:16:58Z\"), s(\"Exercício inventado\", 10, 0.0, \"2026-06-03T10:22:12Z\"), s(\"Tríceps Francês\", 5, 0.0, \"2026-04-22T16:03:10Z\"), s(\"Tríceps Francês\", 1, 20.0, \"2026-06-02T15:39:18Z\"), s(\"Tríceps Francês\", 2, 80.0, \"2026-05-09T15:55:08Z\"), s(\"Supino Reto com Barra\", 10, 60.0, \"2026-06-05T04:47:43Z\")))",
+   "expected": "5/1/false;1/0/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Tríceps Francês\", 2, 60.0, \"2026-06-14T15:27:08Z\"), s(\"Exercício inventado\", 8, 20.0, \"2026-05-27T16:45:47Z\"), s(\"Levantamento Terra\", 5, 20.0, \"2026-06-06T03:50:08Z\"), s(\"Stiff com Barra\", 6, 80.0, \"2026-05-04T16:06:02Z\"), s(\"Stiff com Barra\", 7, 40.0, \"2026-04-20T13:51:12Z\"), s(\"Supino Reto com Barra\", 2, 40.0, \"2026-06-01T14:18:24Z\"), s(\"Rosca na Polia\", 6, 0.0, \"2026-04-13T01:38:03Z\"), s(\"Rosca na Polia\", 0, 80.0, \"2026-06-06T15:56:31Z\"), s(\"Exercício inventado\", 8, 0.0, \"2026-04-15T07:21:15Z\"), s(\"Leg Press 45°\", 11, 0.0, \"2026-05-12T03:27:15Z\")))",
+   "expected": "2/1/false;0/0/false"
+  },
+  {
+   "call": "desequilibrio(listOf(s(\"Leg Press 45°\", 3, 40.0, \"2026-06-04T00:59:49Z\"), s(\"Panturrilha em Pé\", 6, 40.0, \"2026-04-08T22:35:08Z\"), s(\"Remada Baixa na Polia\", 7, 40.0, \"2026-05-27T19:39:36Z\"), s(\"Supino Sentado\", 6, 60.0, \"2026-05-11T21:08:41Z\"), s(\"Supino Sentado\", 12, 40.0, \"2026-05-11T21:43:28Z\"), s(\"Exercício inventado\", 8, 40.0, \"2026-05-16T09:33:54Z\"), s(\"Levantamento Terra\", 10, 0.0, \"2026-05-08T17:11:57Z\"), s(\"Puxada Alta\", 6, 60.0, \"2026-06-01T12:33:51Z\"), s(\"Cadeira Extensora\", 9, 40.0, \"2026-05-24T01:00:29Z\"), s(\"Cadeira Extensora\", 3, 40.0, \"2026-04-16T20:40:06Z\"), s(\"Supino Reto com Barra\", 9, 40.0, \"2026-06-08T07:40:14Z\"), s(\"Exercício inventado\", 5, 80.0, \"2026-06-15T03:45:26Z\"), s(\"Mesa Flexora\", 0, 0.0, \"2026-04-30T02:46:13Z\"), s(\"Stiff com Barra\", 3, 40.0, \"2026-05-22T07:36:47Z\"), s(\"Rosca Direta com Barra\", 10, 0.0, \"2026-05-17T05:18:24Z\"), s(\"Leg Press 45°\", 10, 60.0, \"2026-05-15T16:41:49Z\"), s(\"Fly\", 0, 60.0, \"2026-04-17T23:44:01Z\"), s(\"Remada Baixa na Polia\", 2, 0.0, \"2026-05-03T08:36:56Z\"), s(\"Elevação Lateral\", 7, 80.0, \"2026-05-13T23:34:18Z\"), s(\"Rosca na Polia\", 2, 20.0, \"2026-05-31T16:11:26Z\"), s(\"Rosca Direta com Barra\", 2, 60.0, \"2026-05-24T01:40:41Z\"), s(\"Supino Reto com Barra\", 12, 0.0, \"2026-05-22T09:22:05Z\"), s(\"Encolhimento com Halteres\", 1, 0.0, \"2026-04-22T11:34:39Z\"), s(\"Remada Baixa na Polia\", 0, 20.0, \"2026-05-05T07:18:20Z\"), s(\"Tríceps Francês\", 11, 0.0, \"2026-06-14T21:11:06Z\"), s(\"Supino Reto com Barra\", 10, 40.0, \"2026-04-11T13:00:06Z\"), s(\"Encolhimento com Halteres\", 5, 40.0, \"2026-04-24T22:21:48Z\"), s(\"Rosca Direta com Barra\", 11, 80.0, \"2026-04-18T02:20:20Z\"), s(\"Elevação Lateral\", 7, 60.0, \"2026-05-24T09:52:54Z\"), s(\"Supino Reto com Barra\", 10, 20.0, \"2026-04-16T04:29:37Z\"), s(\"Supino Sentado\", 5, 0.0, \"2026-04-24T23:36:37Z\"), s(\"Exercício inventado\", 2, 40.0, \"2026-05-09T04:43:42Z\"), s(\"Fly\", 9, 20.0, \"2026-04-13T10:58:00Z\"), s(\"Crossover na Polia\", 12, 60.0, \"2026-04-13T21:26:33Z\"), s(\"Mesa Flexora\", 8, 40.0, \"2026-04-27T03:23:59Z\"), s(\"Elevação Lateral\", 9, 60.0, \"2026-06-07T02:45:19Z\"), s(\"Encolhimento com Halteres\", 8, 80.0, \"2026-06-13T19:14:55Z\"), s(\"Elevação Lateral\", 11, 20.0, \"2026-05-16T06:26:32Z\"), s(\"Supino Sentado\", 7, 80.0, \"2026-04-09T16:14:46Z\"), s(\"Panturrilha em Pé\", 4, 0.0, \"2026-05-09T17:16:51Z\"), s(\"Supino Reto com Barra\", 12, 40.0, \"2026-05-27T11:59:03Z\"), s(\"Fly\", 1, 20.0, \"2026-06-05T17:51:21Z\"), s(\"Puxada Alta\", 8, 40.0, \"2026-04-10T19:14:06Z\"), s(\"Elevação Lateral\", 9, 40.0, \"2026-05-10T09:19:21Z\"), s(\"Supino Sentado\", 10, 0.0, \"2026-04-10T12:18:49Z\"), s(\"Remada Baixa na Polia\", 10, 0.0, \"2026-05-07T20:32:27Z\"), s(\"Levantamento Terra\", 10, 80.0, \"2026-04-27T05:43:28Z\")))",
+   "expected": "8/4/false;2/1/false"
+  }
+ ],
+ "plato": [
+  {
+   "call": "plato(listOf(s(\"Supino Reto com Barra\", 0, 40.0, \"2026-05-31T12:11:06Z\"), s(\"Elevação Lateral\", 9, 0.0, \"2026-06-13T02:36:43Z\"), s(\"Tríceps Francês\", 8, 60.0, \"2026-06-11T23:02:48Z\"), s(\"Panturrilha em Pé\", 12, 20.0, \"2026-05-03T01:18:10Z\"), s(\"Panturrilha em Pé\", 3, 20.0, \"2026-04-18T17:11:26Z\"), s(\"Agachamento Livre\", 0, 60.0, \"2026-06-10T04:46:31Z\"), s(\"Levantamento Terra\", 8, 40.0, \"2026-04-07T19:11:06Z\"), s(\"Encolhimento com Halteres\", 12, 20.0, \"2026-05-11T14:39:14Z\"), s(\"Crossover na Polia\", 9, 80.0, \"2026-04-23T11:43:54Z\"), s(\"Remada Cavalinho na Máquina\", 4, 0.0, \"2026-04-11T13:28:01Z\"), s(\"Rosca na Polia\", 11, 0.0, \"2026-05-23T10:39:09Z\"), s(\"Mesa Flexora\", 9, 0.0, \"2026-04-18T15:25:30Z\"), s(\"Tríceps Francês\", 5, 80.0, \"2026-05-21T01:16:53Z\"), s(\"Levantamento Terra\", 6, 20.0, \"2026-05-04T12:40:09Z\"), s(\"Rosca na Polia\", 0, 20.0, \"2026-04-27T05:16:32Z\"), s(\"Puxada Alta\", 4, 0.0, \"2026-06-01T18:53:39Z\"), s(\"Supino Reto com Barra\", 9, 60.0, \"2026-05-08T03:40:56Z\"), s(\"Remada Cavalinho na Máquina\", 9, 60.0, \"2026-05-19T14:35:02Z\"), s(\"Remada Baixa na Polia\", 12, 80.0, \"2026-04-21T13:28:00Z\"), s(\"Crossover na Polia\", 8, 60.0, \"2026-05-14T17:55:07Z\"), s(\"Encolhimento com Halteres\", 7, 80.0, \"2026-05-14T14:33:40Z\"), s(\"Remada Baixa na Polia\", 4, 0.0, \"2026-06-11T10:15:25Z\"), s(\"Tríceps Francês\", 1, 20.0, \"2026-05-10T18:28:12Z\"), s(\"Supino Reto com Barra\", 0, 40.0, \"2026-05-01T05:43:22Z\"), s(\"Mesa Flexora\", 7, 0.0, \"2026-05-19T19:57:07Z\"), s(\"Rosca Direta com Barra\", 0, 0.0, \"2026-05-20T08:24:15Z\"), s(\"Rosca Direta com Barra\", 12, 80.0, \"2026-06-04T18:03:33Z\"), s(\"Levantamento Terra\", 11, 80.0, \"2026-04-10T21:23:43Z\"), s(\"Crossover na Polia\", 3, 60.0, \"2026-06-05T18:17:52Z\"), s(\"Stiff com Barra\", 5, 80.0, \"2026-05-07T01:28:36Z\"), s(\"Elevação Lateral\", 5, 0.0, \"2026-06-07T22:17:34Z\"), s(\"Puxada Alta\", 8, 60.0, \"2026-06-09T20:32:53Z\"), s(\"Crossover na Polia\", 7, 0.0, \"2026-05-28T09:08:21Z\"), s(\"Puxada Alta\", 10, 60.0, \"2026-05-05T14:17:48Z\"), s(\"Panturrilha em Pé\", 8, 20.0, \"2026-04-21T10:09:10Z\"), s(\"Levantamento Terra\", 5, 40.0, \"2026-05-12T22:36:39Z\"), s(\"Supino Sentado\", 4, 20.0, \"2026-06-10T10:53:49Z\"), s(\"Exercício inventado\", 3, 20.0, \"2026-04-09T15:15:02Z\"), s(\"Levantamento Terra\", 0, 20.0, \"2026-04-27T00:03:53Z\"), s(\"Fly\", 5, 60.0, \"2026-05-27T04:21:04Z\"), s(\"Tríceps Francês\", 9, 40.0, \"2026-04-27T17:54:40Z\"), s(\"Panturrilha em Pé\", 5, 20.0, \"2026-05-23T12:56:15Z\")))",
+   "expected": "Crossover na Polia:7:104000;Puxada Alta:5:80000"
+  },
+  {
+   "call": "plato(listOf(s(\"Rosca na Polia\", 5, 20.0, \"2026-05-20T22:53:12Z\"), s(\"Tríceps Francês\", 12, 20.0, \"2026-04-07T09:31:53Z\"), s(\"Elevação Lateral\", 2, 40.0, \"2026-06-02T03:42:56Z\"), s(\"Exercício inventado\", 9, 40.0, \"2026-05-28T08:39:03Z\"), s(\"Agachamento Livre\", 10, 40.0, \"2026-05-23T03:08:01Z\"), s(\"Supino Reto com Barra\", 4, 40.0, \"2026-06-10T07:12:12Z\"), s(\"Supino Reto com Barra\", 4, 20.0, \"2026-06-11T19:30:12Z\"), s(\"Exercício inventado\", 10, 0.0, \"2026-06-01T01:59:00Z\"), s(\"Stiff com Barra\", 0, 20.0, \"2026-04-16T03:16:58Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-05-26T23:02:30Z\"), s(\"Remada Baixa na Polia\", 6, 0.0, \"2026-06-11T15:07:10Z\"), s(\"Remada Baixa na Polia\", 10, 20.0, \"2026-06-07T03:39:49Z\"), s(\"Remada Cavalinho na Máquina\", 11, 0.0, \"2026-05-09T10:21:10Z\"), s(\"Puxada Alta\", 12, 40.0, \"2026-06-12T10:32:26Z\"), s(\"Elevação Lateral\", 4, 80.0, \"2026-06-09T13:51:01Z\"), s(\"Supino Reto com Barra\", 6, 0.0, \"2026-06-02T17:51:42Z\"), s(\"Supino Sentado\", 6, 20.0, \"2026-04-07T15:23:49Z\"), s(\"Levantamento Terra\", 4, 40.0, \"2026-06-07T16:15:37Z\")))",
+   "expected": ""
+  },
+  {
+   "call": "plato(listOf(s(\"Rosca na Polia\", 3, 0.0, \"2026-04-14T08:38:20Z\"), s(\"Remada Baixa na Polia\", 1, 40.0, \"2026-04-17T11:48:33Z\"), s(\"Rosca Direta com Barra\", 3, 0.0, \"2026-05-19T19:26:08Z\"), s(\"Rosca Direta com Barra\", 5, 60.0, \"2026-04-15T15:45:09Z\"), s(\"Supino Reto com Barra\", 5, 80.0, \"2026-04-29T19:44:20Z\"), s(\"Stiff com Barra\", 12, 80.0, \"2026-05-13T11:49:19Z\"), s(\"Mesa Flexora\", 9, 20.0, \"2026-05-04T05:49:13Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-04-17T11:00:11Z\"), s(\"Crossover na Polia\", 4, 20.0, \"2026-06-03T06:24:06Z\"), s(\"Remada Baixa na Polia\", 6, 40.0, \"2026-04-14T20:10:12Z\"), s(\"Encolhimento com Halteres\", 4, 20.0, \"2026-06-01T05:28:24Z\"), s(\"Supino Sentado\", 1, 60.0, \"2026-05-28T10:25:33Z\"), s(\"Leg Press 45°\", 3, 0.0, \"2026-05-18T06:32:35Z\"), s(\"Levantamento Terra\", 0, 20.0, \"2026-05-07T15:37:07Z\"), s(\"Mesa Flexora\", 3, 40.0, \"2026-06-01T03:10:58Z\"), s(\"Mesa Flexora\", 2, 20.0, \"2026-04-09T22:50:47Z\"), s(\"Leg Press 45°\", 2, 40.0, \"2026-06-10T04:48:46Z\"), s(\"Supino Reto com Barra\", 3, 40.0, \"2026-06-11T23:58:40Z\"), s(\"Levantamento Terra\", 10, 80.0, \"2026-05-31T22:16:50Z\"), s(\"Exercício inventado\", 3, 20.0, \"2026-05-17T14:32:47Z\"), s(\"Tríceps Francês\", 1, 0.0, \"2026-04-15T23:13:23Z\"), s(\"Rosca Direta com Barra\", 3, 80.0, \"2026-05-17T16:29:55Z\"), s(\"Leg Press 45°\", 11, 40.0, \"2026-04-17T12:58:19Z\"), s(\"Supino Sentado\", 4, 20.0, \"2026-06-07T22:32:30Z\"), s(\"Agachamento Livre\", 7, 40.0, \"2026-06-02T17:09:30Z\"), s(\"Tríceps Francês\", 7, 20.0, \"2026-05-22T22:41:07Z\"), s(\"Encolhimento com Halteres\", 0, 80.0, \"2026-05-06T21:13:15Z\"), s(\"Panturrilha em Pé\", 6, 80.0, \"2026-04-17T18:21:45Z\"), s(\"Puxada Alta\", 0, 60.0, \"2026-05-23T16:16:51Z\")))",
+   "expected": "Leg Press 45°:8:54667;Supino Reto com Barra:6:93333"
+  },
+  {
+   "call": "plato(listOf(s(\"Encolhimento com Halteres\", 5, 40.0, \"2026-06-08T01:33:33Z\"), s(\"Agachamento Livre\", 4, 60.0, \"2026-06-01T05:41:40Z\"), s(\"Stiff com Barra\", 1, 80.0, \"2026-05-31T08:13:06Z\"), s(\"Fly\", 9, 20.0, \"2026-05-15T14:38:27Z\"), s(\"Supino Reto com Barra\", 8, 80.0, \"2026-06-02T05:30:10Z\"), s(\"Supino Reto com Barra\", 7, 20.0, \"2026-06-14T04:50:00Z\"), s(\"Levantamento Terra\", 3, 0.0, \"2026-06-06T00:57:51Z\"), s(\"Encolhimento com Halteres\", 11, 60.0, \"2026-04-29T23:41:00Z\")))",
+   "expected": "Encolhimento com Halteres:6:82000"
+  },
+  {
+   "call": "plato(listOf(s(\"Agachamento Livre\", 4, 80.0, \"2026-05-23T22:58:49Z\"), s(\"Panturrilha em Pé\", 11, 20.0, \"2026-04-18T00:10:27Z\"), s(\"Exercício inventado\", 10, 0.0, \"2026-04-09T10:15:46Z\"), s(\"Supino Reto com Barra\", 8, 20.0, \"2026-05-16T23:55:30Z\"), s(\"Leg Press 45°\", 2, 80.0, \"2026-05-28T21:55:39Z\"), s(\"Exercício inventado\", 2, 40.0, \"2026-04-16T11:43:11Z\"), s(\"Fly\", 11, 60.0, \"2026-06-14T07:28:50Z\"), s(\"Remada Baixa na Polia\", 3, 40.0, \"2026-05-21T16:02:03Z\"), s(\"Leg Press 45°\", 11, 80.0, \"2026-06-02T10:46:50Z\"), s(\"Remada Baixa na Polia\", 2, 0.0, \"2026-04-13T19:39:14Z\"), s(\"Puxada Alta\", 2, 20.0, \"2026-05-22T09:53:42Z\"), s(\"Supino Reto com Barra\", 9, 0.0, \"2026-05-20T20:11:09Z\"), s(\"Rosca na Polia\", 10, 20.0, \"2026-05-02T21:03:08Z\"), s(\"Tríceps Francês\", 11, 20.0, \"2026-06-05T18:17:56Z\"), s(\"Remada Baixa na Polia\", 8, 40.0, \"2026-05-05T18:51:09Z\"), s(\"Leg Press 45°\", 4, 20.0, \"2026-04-30T15:16:42Z\"), s(\"Supino Reto com Barra\", 4, 20.0, \"2026-05-26T17:24:44Z\"), s(\"Mesa Flexora\", 10, 20.0, \"2026-06-06T02:36:38Z\"), s(\"Levantamento Terra\", 11, 0.0, \"2026-05-28T00:40:50Z\"), s(\"Levantamento Terra\", 3, 20.0, \"2026-04-19T18:09:35Z\"), s(\"Remada Baixa na Polia\", 10, 40.0, \"2026-06-03T00:39:41Z\"), s(\"Fly\", 4, 20.0, \"2026-05-01T10:41:12Z\"), s(\"Rosca Direta com Barra\", 5, 0.0, \"2026-06-14T10:37:28Z\"), s(\"Mesa Flexora\", 0, 0.0, \"2026-06-03T01:15:04Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-06-08T19:55:36Z\"), s(\"Encolhimento com Halteres\", 1, 60.0, \"2026-04-15T12:46:56Z\"), s(\"Levantamento Terra\", 11, 80.0, \"2026-05-09T19:23:56Z\"), s(\"Encolhimento com Halteres\", 2, 60.0, \"2026-06-03T05:26:15Z\"), s(\"Agachamento Livre\", 0, 20.0, \"2026-06-02T03:22:09Z\"), s(\"Crossover na Polia\", 10, 40.0, \"2026-04-26T21:09:12Z\"), s(\"Tríceps Francês\", 0, 40.0, \"2026-04-19T02:32:40Z\"), s(\"Mesa Flexora\", 4, 0.0, \"2026-06-11T02:01:07Z\"), s(\"Supino Reto com Barra\", 10, 0.0, \"2026-05-10T12:23:37Z\"), s(\"Crossover na Polia\", 2, 20.0, \"2026-05-07T10:29:43Z\"), s(\"Exercício inventado\", 2, 0.0, \"2026-04-25T04:55:48Z\"), s(\"Leg Press 45°\", 2, 40.0, \"2026-06-13T19:12:33Z\"), s(\"Mesa Flexora\", 3, 0.0, \"2026-05-14T21:45:28Z\"), s(\"Rosca Direta com Barra\", 8, 80.0, \"2026-04-13T12:28:42Z\"), s(\"Encolhimento com Halteres\", 9, 40.0, \"2026-04-09T07:42:26Z\"), s(\"Mesa Flexora\", 1, 20.0, \"2026-04-11T19:09:52Z\"), s(\"Rosca na Polia\", 12, 0.0, \"2026-04-19T07:42:17Z\"), s(\"Rosca na Polia\", 11, 80.0, \"2026-05-19T07:28:30Z\")))",
+   "expected": "Supino Reto com Barra:4:25333"
+  },
+  {
+   "call": "plato(listOf(s(\"Rosca na Polia\", 1, 80.0, \"2026-04-28T12:44:15Z\"), s(\"Crossover na Polia\", 6, 80.0, \"2026-05-06T03:12:13Z\"), s(\"Panturrilha em Pé\", 5, 40.0, \"2026-04-28T16:56:32Z\"), s(\"Exercício inventado\", 11, 40.0, \"2026-04-23T14:39:59Z\"), s(\"Encolhimento com Halteres\", 3, 80.0, \"2026-05-15T05:06:48Z\"), s(\"Levantamento Terra\", 7, 20.0, \"2026-04-07T02:04:32Z\")))",
+   "expected": ""
+  },
+  {
+   "call": "plato(listOf(s(\"Cadeira Extensora\", 3, 40.0, \"2026-05-26T02:41:01Z\"), s(\"Remada Cavalinho na Máquina\", 8, 60.0, \"2026-05-14T15:18:53Z\"), s(\"Panturrilha em Pé\", 8, 40.0, \"2026-04-29T16:52:04Z\"), s(\"Puxada Alta\", 12, 40.0, \"2026-05-01T17:19:25Z\"), s(\"Elevação Lateral\", 7, 20.0, \"2026-05-30T19:38:36Z\"), s(\"Panturrilha em Pé\", 3, 60.0, \"2026-06-12T21:30:42Z\"), s(\"Panturrilha em Pé\", 9, 80.0, \"2026-05-24T13:03:02Z\"), s(\"Levantamento Terra\", 10, 20.0, \"2026-05-09T04:58:03Z\"), s(\"Leg Press 45°\", 1, 40.0, \"2026-05-30T18:11:15Z\"), s(\"Crossover na Polia\", 0, 60.0, \"2026-05-13T18:51:11Z\"), s(\"Mesa Flexora\", 10, 20.0, \"2026-05-06T15:57:27Z\"), s(\"Levantamento Terra\", 3, 80.0, \"2026-05-09T13:55:33Z\"), s(\"Elevação Lateral\", 6, 40.0, \"2026-05-01T17:58:11Z\"), s(\"Puxada Alta\", 1, 0.0, \"2026-05-08T23:09:28Z\"), s(\"Crossover na Polia\", 11, 40.0, \"2026-05-21T11:10:49Z\"), s(\"Panturrilha em Pé\", 0, 80.0, \"2026-04-18T07:41:03Z\"), s(\"Elevação Lateral\", 0, 0.0, \"2026-05-04T06:04:48Z\"), s(\"Fly\", 3, 20.0, \"2026-04-08T14:38:43Z\"), s(\"Levantamento Terra\", 3, 60.0, \"2026-06-09T08:12:22Z\"), s(\"Remada Baixa na Polia\", 2, 40.0, \"2026-05-07T11:54:16Z\"), s(\"Leg Press 45°\", 1, 40.0, \"2026-05-27T02:33:31Z\"), s(\"Supino Sentado\", 5, 20.0, \"2026-05-13T18:22:49Z\"), s(\"Levantamento Terra\", 8, 20.0, \"2026-04-28T07:30:53Z\"), s(\"Encolhimento com Halteres\", 7, 20.0, \"2026-05-30T10:38:09Z\"), s(\"Puxada Alta\", 5, 80.0, \"2026-04-17T00:59:46Z\")))",
+   "expected": "Elevação Lateral:6:48000;Levantamento Terra:5:88000"
+  },
+  {
+   "call": "plato(listOf(s(\"Levantamento Terra\", 10, 40.0, \"2026-06-05T20:04:27Z\"), s(\"Rosca na Polia\", 12, 40.0, \"2026-05-15T18:06:56Z\"), s(\"Supino Reto com Barra\", 2, 0.0, \"2026-05-23T05:03:30Z\"), s(\"Supino Reto com Barra\", 4, 20.0, \"2026-04-27T08:40:08Z\"), s(\"Panturrilha em Pé\", 4, 20.0, \"2026-05-06T10:52:03Z\"), s(\"Rosca Direta com Barra\", 8, 60.0, \"2026-05-25T00:46:08Z\"), s(\"Supino Reto com Barra\", 10, 60.0, \"2026-05-25T13:50:32Z\"), s(\"Rosca Direta com Barra\", 3, 40.0, \"2026-06-11T18:46:19Z\"), s(\"Rosca na Polia\", 12, 0.0, \"2026-06-09T03:17:46Z\"), s(\"Panturrilha em Pé\", 10, 0.0, \"2026-05-04T17:32:22Z\"), s(\"Supino Reto com Barra\", 4, 80.0, \"2026-04-26T04:32:35Z\"), s(\"Fly\", 10, 0.0, \"2026-05-04T00:04:04Z\"), s(\"Tríceps Francês\", 2, 80.0, \"2026-05-28T15:41:21Z\"), s(\"Tríceps Francês\", 7, 20.0, \"2026-05-09T03:30:02Z\"), s(\"Elevação Lateral\", 0, 0.0, \"2026-05-29T20:07:02Z\"), s(\"Remada Baixa na Polia\", 12, 80.0, \"2026-05-12T20:34:56Z\"), s(\"Mesa Flexora\", 8, 80.0, \"2026-04-15T04:17:55Z\"), s(\"Remada Baixa na Polia\", 9, 60.0, \"2026-05-06T01:33:00Z\"), s(\"Crossover na Polia\", 10, 20.0, \"2026-05-05T15:45:42Z\"), s(\"Fly\", 2, 20.0, \"2026-06-13T04:05:33Z\"), s(\"Puxada Alta\", 5, 60.0, \"2026-06-01T07:56:20Z\"), s(\"Supino Reto com Barra\", 5, 40.0, \"2026-04-16T12:48:48Z\"), s(\"Remada Baixa na Polia\", 12, 0.0, \"2026-05-26T19:53:45Z\"), s(\"Supino Reto com Barra\", 8, 40.0, \"2026-04-19T08:31:34Z\"), s(\"Mesa Flexora\", 3, 60.0, \"2026-06-13T14:45:00Z\"), s(\"Elevação Lateral\", 2, 0.0, \"2026-05-04T10:10:41Z\"), s(\"Supino Reto com Barra\", 7, 20.0, \"2026-05-31T09:06:54Z\"), s(\"Stiff com Barra\", 10, 0.0, \"2026-05-09T03:32:09Z\"), s(\"Exercício inventado\", 11, 20.0, \"2026-05-31T04:39:58Z\"), s(\"Panturrilha em Pé\", 12, 40.0, \"2026-06-12T09:02:25Z\"), s(\"Supino Reto com Barra\", 10, 20.0, \"2026-06-12T13:04:57Z\"), s(\"Stiff com Barra\", 12, 60.0, \"2026-04-08T19:45:59Z\"), s(\"Supino Sentado\", 4, 20.0, \"2026-04-22T22:36:45Z\"), s(\"Leg Press 45°\", 1, 80.0, \"2026-05-09T06:55:17Z\"), s(\"Exercício inventado\", 4, 20.0, \"2026-05-21T23:54:09Z\"), s(\"Exercício inventado\", 6, 0.0, \"2026-05-07T02:59:32Z\"), s(\"Fly\", 6, 20.0, \"2026-05-25T15:32:32Z\"), s(\"Leg Press 45°\", 10, 20.0, \"2026-05-14T11:15:59Z\"), s(\"Encolhimento com Halteres\", 1, 40.0, \"2026-04-25T06:20:17Z\"), s(\"Mesa Flexora\", 2, 80.0, \"2026-04-13T17:06:08Z\"), s(\"Supino Reto com Barra\", 1, 0.0, \"2026-04-06T21:08:18Z\"), s(\"Agachamento Livre\", 6, 60.0, \"2026-05-19T07:02:32Z\"), s(\"Exercício inventado\", 11, 40.0, \"2026-05-16T02:02:52Z\"), s(\"Supino Reto com Barra\", 1, 40.0, \"2026-05-01T00:37:19Z\"), s(\"Supino Reto com Barra\", 10, 20.0, \"2026-05-19T02:25:12Z\"), s(\"Remada Baixa na Polia\", 8, 60.0, \"2026-06-01T19:07:02Z\"), s(\"Remada Baixa na Polia\", 6, 40.0, \"2026-04-08T03:53:40Z\"), s(\"Levantamento Terra\", 3, 80.0, \"2026-05-08T20:39:38Z\"), s(\"Puxada Alta\", 1, 40.0, \"2026-06-09T13:09:41Z\"), s(\"Leg Press 45°\", 1, 60.0, \"2026-06-06T22:06:43Z\"), s(\"Elevação Lateral\", 7, 60.0, \"2026-06-04T16:16:42Z\"), s(\"Tríceps Francês\", 6, 40.0, \"2026-06-08T06:02:37Z\"), s(\"Crossover na Polia\", 12, 0.0, \"2026-05-10T20:50:10Z\"), s(\"Fly\", 9, 0.0, \"2026-06-04T03:38:30Z\"), s(\"Agachamento Livre\", 4, 60.0, \"2026-06-12T02:48:13Z\"), s(\"Fly\", 7, 40.0, \"2026-06-08T22:05:55Z\"), s(\"Mesa Flexora\", 0, 80.0, \"2026-04-08T13:51:27Z\"), s(\"Stiff com Barra\", 8, 60.0, \"2026-05-11T21:52:05Z\"), s(\"Mesa Flexora\", 7, 40.0, \"2026-06-03T09:22:39Z\")))",
+   "expected": "Exercício inventado:4:54667;Leg Press 45°:5:80000;Levantamento Terra:5:88000;Mesa Flexora:8:101333;Remada Baixa na Polia:4:112000;Supino Reto com Barra:7:90667"
+  },
+  {
+   "call": "plato(listOf(s(\"Panturrilha em Pé\", 12, 20.0, \"2026-04-14T09:30:03Z\"), s(\"Leg Press 45°\", 12, 0.0, \"2026-04-23T15:44:46Z\"), s(\"Remada Baixa na Polia\", 0, 40.0, \"2026-04-12T10:30:11Z\"), s(\"Supino Sentado\", 11, 0.0, \"2026-05-28T07:03:01Z\"), s(\"Cadeira Extensora\", 6, 20.0, \"2026-04-12T21:20:51Z\"), s(\"Fly\", 4, 40.0, \"2026-05-11T12:19:27Z\"), s(\"Encolhimento com Halteres\", 4, 60.0, \"2026-04-10T07:34:27Z\"), s(\"Encolhimento com Halteres\", 0, 80.0, \"2026-04-23T12:14:35Z\"), s(\"Encolhimento com Halteres\", 2, 60.0, \"2026-05-25T18:53:00Z\"), s(\"Elevação Lateral\", 7, 20.0, \"2026-04-20T08:23:27Z\"), s(\"Leg Press 45°\", 7, 80.0, \"2026-04-20T14:16:55Z\"), s(\"Puxada Alta\", 5, 80.0, \"2026-04-16T11:34:35Z\"), s(\"Rosca Direta com Barra\", 1, 80.0, \"2026-05-28T02:02:39Z\"), s(\"Panturrilha em Pé\", 5, 20.0, \"2026-05-02T03:26:59Z\"), s(\"Remada Baixa na Polia\", 0, 40.0, \"2026-05-11T02:49:07Z\"), s(\"Stiff com Barra\", 3, 20.0, \"2026-04-08T23:39:17Z\"), s(\"Levantamento Terra\", 10, 40.0, \"2026-04-16T01:50:41Z\"), s(\"Remada Baixa na Polia\", 8, 80.0, \"2026-04-15T17:51:06Z\"), s(\"Rosca na Polia\", 12, 0.0, \"2026-06-02T13:17:07Z\"), s(\"Stiff com Barra\", 6, 40.0, \"2026-05-03T11:34:49Z\")))",
+   "expected": "Encolhimento com Halteres:9:68000"
+  },
+  {
+   "call": "plato(listOf(s(\"Tríceps Francês\", 12, 40.0, \"2026-05-23T19:22:20Z\"), s(\"Elevação Lateral\", 3, 80.0, \"2026-05-17T21:27:51Z\"), s(\"Encolhimento com Halteres\", 11, 0.0, \"2026-04-28T18:45:05Z\"), s(\"Tríceps Francês\", 5, 60.0, \"2026-05-09T14:24:04Z\"), s(\"Elevação Lateral\", 6, 80.0, \"2026-06-14T03:03:07Z\"), s(\"Crossover na Polia\", 8, 40.0, \"2026-04-25T13:27:22Z\"), s(\"Leg Press 45°\", 8, 20.0, \"2026-06-01T16:33:48Z\"), s(\"Leg Press 45°\", 2, 0.0, \"2026-04-19T09:45:59Z\"), s(\"Crossover na Polia\", 4, 20.0, \"2026-04-10T13:14:30Z\"), s(\"Puxada Alta\", 11, 20.0, \"2026-05-23T13:09:21Z\"), s(\"Rosca Direta com Barra\", 7, 40.0, \"2026-05-08T19:38:17Z\"), s(\"Rosca na Polia\", 0, 80.0, \"2026-05-27T21:37:36Z\"), s(\"Supino Sentado\", 1, 80.0, \"2026-06-07T18:25:55Z\"), s(\"Panturrilha em Pé\", 0, 40.0, \"2026-04-11T01:44:18Z\"), s(\"Stiff com Barra\", 12, 20.0, \"2026-05-05T07:21:12Z\"), s(\"Panturrilha em Pé\", 8, 0.0, \"2026-04-19T20:25:31Z\"), s(\"Elevação Lateral\", 6, 60.0, \"2026-04-26T00:02:40Z\"), s(\"Cadeira Extensora\", 4, 60.0, \"2026-04-17T12:16:58Z\"), s(\"Exercício inventado\", 10, 0.0, \"2026-06-03T10:22:12Z\"), s(\"Tríceps Francês\", 5, 0.0, \"2026-04-22T16:03:10Z\"), s(\"Tríceps Francês\", 1, 20.0, \"2026-06-02T15:39:18Z\"), s(\"Tríceps Francês\", 2, 80.0, \"2026-05-09T15:55:08Z\"), s(\"Supino Reto com Barra\", 10, 60.0, \"2026-06-05T04:47:43Z\")))",
+   "expected": "Tríceps Francês:5:85333"
+  },
+  {
+   "call": "plato(listOf(s(\"Tríceps Francês\", 2, 60.0, \"2026-06-14T15:27:08Z\"), s(\"Exercício inventado\", 8, 20.0, \"2026-05-27T16:45:47Z\"), s(\"Levantamento Terra\", 5, 20.0, \"2026-06-06T03:50:08Z\"), s(\"Stiff com Barra\", 6, 80.0, \"2026-05-04T16:06:02Z\"), s(\"Stiff com Barra\", 7, 40.0, \"2026-04-20T13:51:12Z\"), s(\"Supino Reto com Barra\", 2, 40.0, \"2026-06-01T14:18:24Z\"), s(\"Rosca na Polia\", 6, 0.0, \"2026-04-13T01:38:03Z\"), s(\"Rosca na Polia\", 0, 80.0, \"2026-06-06T15:56:31Z\"), s(\"Exercício inventado\", 8, 0.0, \"2026-04-15T07:21:15Z\"), s(\"Leg Press 45°\", 11, 0.0, \"2026-05-12T03:27:15Z\")))",
+   "expected": ""
+  },
+  {
+   "call": "plato(listOf(s(\"Leg Press 45°\", 3, 40.0, \"2026-06-04T00:59:49Z\"), s(\"Panturrilha em Pé\", 6, 40.0, \"2026-04-08T22:35:08Z\"), s(\"Remada Baixa na Polia\", 7, 40.0, \"2026-05-27T19:39:36Z\"), s(\"Supino Sentado\", 6, 60.0, \"2026-05-11T21:08:41Z\"), s(\"Supino Sentado\", 12, 40.0, \"2026-05-11T21:43:28Z\"), s(\"Exercício inventado\", 8, 40.0, \"2026-05-16T09:33:54Z\"), s(\"Levantamento Terra\", 10, 0.0, \"2026-05-08T17:11:57Z\"), s(\"Puxada Alta\", 6, 60.0, \"2026-06-01T12:33:51Z\"), s(\"Cadeira Extensora\", 9, 40.0, \"2026-05-24T01:00:29Z\"), s(\"Cadeira Extensora\", 3, 40.0, \"2026-04-16T20:40:06Z\"), s(\"Supino Reto com Barra\", 9, 40.0, \"2026-06-08T07:40:14Z\"), s(\"Exercício inventado\", 5, 80.0, \"2026-06-15T03:45:26Z\"), s(\"Mesa Flexora\", 0, 0.0, \"2026-04-30T02:46:13Z\"), s(\"Stiff com Barra\", 3, 40.0, \"2026-05-22T07:36:47Z\"), s(\"Rosca Direta com Barra\", 10, 0.0, \"2026-05-17T05:18:24Z\"), s(\"Leg Press 45°\", 10, 60.0, \"2026-05-15T16:41:49Z\"), s(\"Fly\", 0, 60.0, \"2026-04-17T23:44:01Z\"), s(\"Remada Baixa na Polia\", 2, 0.0, \"2026-05-03T08:36:56Z\"), s(\"Elevação Lateral\", 7, 80.0, \"2026-05-13T23:34:18Z\"), s(\"Rosca na Polia\", 2, 20.0, \"2026-05-31T16:11:26Z\"), s(\"Rosca Direta com Barra\", 2, 60.0, \"2026-05-24T01:40:41Z\"), s(\"Supino Reto com Barra\", 12, 0.0, \"2026-05-22T09:22:05Z\"), s(\"Encolhimento com Halteres\", 1, 0.0, \"2026-04-22T11:34:39Z\"), s(\"Remada Baixa na Polia\", 0, 20.0, \"2026-05-05T07:18:20Z\"), s(\"Tríceps Francês\", 11, 0.0, \"2026-06-14T21:11:06Z\"), s(\"Supino Reto com Barra\", 10, 40.0, \"2026-04-11T13:00:06Z\"), s(\"Encolhimento com Halteres\", 5, 40.0, \"2026-04-24T22:21:48Z\"), s(\"Rosca Direta com Barra\", 11, 80.0, \"2026-04-18T02:20:20Z\"), s(\"Elevação Lateral\", 7, 60.0, \"2026-05-24T09:52:54Z\"), s(\"Supino Reto com Barra\", 10, 20.0, \"2026-04-16T04:29:37Z\"), s(\"Supino Sentado\", 5, 0.0, \"2026-04-24T23:36:37Z\"), s(\"Exercício inventado\", 2, 40.0, \"2026-05-09T04:43:42Z\"), s(\"Fly\", 9, 20.0, \"2026-04-13T10:58:00Z\"), s(\"Crossover na Polia\", 12, 60.0, \"2026-04-13T21:26:33Z\"), s(\"Mesa Flexora\", 8, 40.0, \"2026-04-27T03:23:59Z\"), s(\"Elevação Lateral\", 9, 60.0, \"2026-06-07T02:45:19Z\"), s(\"Encolhimento com Halteres\", 8, 80.0, \"2026-06-13T19:14:55Z\"), s(\"Elevação Lateral\", 11, 20.0, \"2026-05-16T06:26:32Z\"), s(\"Supino Sentado\", 7, 80.0, \"2026-04-09T16:14:46Z\"), s(\"Panturrilha em Pé\", 4, 0.0, \"2026-05-09T17:16:51Z\"), s(\"Supino Reto com Barra\", 12, 40.0, \"2026-05-27T11:59:03Z\"), s(\"Fly\", 1, 20.0, \"2026-06-05T17:51:21Z\"), s(\"Puxada Alta\", 8, 40.0, \"2026-04-10T19:14:06Z\"), s(\"Elevação Lateral\", 9, 40.0, \"2026-05-10T09:19:21Z\"), s(\"Supino Sentado\", 10, 0.0, \"2026-04-10T12:18:49Z\"), s(\"Remada Baixa na Polia\", 10, 0.0, \"2026-05-07T20:32:27Z\"), s(\"Levantamento Terra\", 10, 80.0, \"2026-04-27T05:43:28Z\")))",
+   "expected": "Elevação Lateral:4:98667;Fly:9:26000;Leg Press 45°:4:80000"
+  }
+ ],
+ "descarga": [
+  {
+   "call": "descarga(listOf(1009.0, 1109.0, 1571.0, 1559.0, 994.0, 1052.0, 958.0, 1740.0, 1661.0, 997.0, 1548.0, 1658.0, 1768.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1074.0, 976.0, 1063.0, 995.0, 0.0, 1033.0, 1492.0, 1767.0, 1412.0, 1563.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1622.0, 1758.0, 1144.0, 1210.0, 1118.0, 1781.0, 1803.0, 1207.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1097.0, 1054.0, 0.0, 1027.0, 950.0, 1068.0, 1026.0, 918.0, 1434.0, 1374.0, 1545.0, 1505.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1085.0, 1788.0, 1130.0, 1694.0, 1792.0, 1901.0, 1839.0, 1236.0, 1772.0, 1679.0, 1813.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(0.0, 0.0, 1288.0, 0.0, 1731.0, 1833.0, 1893.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1693.0, 925.0, 950.0, 1050.0, 933.0, 1544.0, 1089.0, 910.0, 1615.0, 1065.0, 1392.0, 1087.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1271.0, 1351.0, 1750.0, 1857.0, 2005.0, 1808.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1321.0, 1772.0, 1747.0, 1247.0, 1284.0, 1961.0, 1184.0, 1750.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1228.0, 1329.0, 0.0, 1337.0, 1300.0, 1286.0, 1277.0, 1230.0, 1236.0, 1806.0, 1870.0, 1948.0, 1717.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1011.0, 1516.0, 0.0, 1098.0, 1679.0, 1646.0, 1094.0, 1085.0, 1609.0, 996.0, 979.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(996.0, 912.0, 813.0, 865.0, 1001.0, 880.0, 912.0, 954.0, 978.0, 0.0, 1369.0, 1381.0, 1523.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(948.0, 950.0, 962.0, 1505.0, 1511.0, 0.0, 879.0, 946.0, 1434.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1047.0, 951.0, 1017.0, 967.0, 965.0, 967.0, 1035.0, 1086.0, 1737.0, 1508.0, 1536.0, 1354.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1654.0, 1387.0, 1732.0, 1233.0, 1273.0, 1289.0, 1225.0, 1278.0, 1955.0, 1360.0, 1251.0, 1707.0, 1214.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(944.0, 1063.0, 1091.0, 0.0, 0.0, 1653.0, 1569.0, 1693.0, 1599.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(960.0, 1762.0, 1098.0, 1420.0, 1147.0, 1371.0, 1149.0, 1610.0, 1043.0, 1536.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1148.0, 1221.0, 1692.0, 1939.0, 1736.0, 1675.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1655.0, 1935.0, 1268.0, 1198.0, 1567.0, 0.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1183.0, 1160.0, 1319.0, 1251.0, 1220.0, 1243.0, 1199.0, 1675.0, 1638.0, 1759.0, 1842.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(852.0, 1321.0, 1555.0, 896.0, 1660.0, 1549.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1212.0, 1299.0, 1254.0, 1332.0, 1372.0, 1249.0, 1352.0, 1791.0, 1776.0, 1799.0, 1660.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(955.0, 1652.0, 1571.0, 1670.0, 1696.0, 1522.0, 1506.0, 1496.0, 1603.0, 1513.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(813.0, 996.0, 1543.0, 1283.0, 1463.0, 1474.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1749.0, 1869.0, 1585.0, 1148.0, 1179.0, 1124.0, 1546.0, 1686.0, 1095.0, 1615.0, 1140.0, 1747.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1067.0, 1029.0, 970.0, 1003.0, 999.0, 1640.0, 1727.0, 1564.0, 1720.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1080.0, 1498.0, 903.0, 1446.0, 967.0, 993.0, 1506.0, 1369.0, 908.0, 1560.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(0.0, 1057.0, 1126.0, 1168.0, 1199.0, 1019.0, 1482.0, 1845.0, 1589.0, 1605.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1795.0, 0.0, 1207.0, 1312.0, 1787.0, 1255.0, 1361.0, 1368.0, 1211.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(969.0, 1013.0, 1025.0, 1108.0, 970.0, 0.0, 1446.0, 1360.0, 1701.0, 1597.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1762.0, 1223.0, 1133.0, 1711.0, 1679.0, 1278.0, 1857.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1068.0, 1048.0, 1137.0, 1161.0, 1094.0, 0.0, 1139.0, 1153.0, 1089.0, 0.0, 1547.0, 1773.0, 1669.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1545.0, 978.0, 1356.0, 1062.0, 1137.0, 1574.0, 1648.0, 1116.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1130.0, 960.0, 1042.0, 0.0, 0.0, 1084.0, 963.0, 1769.0, 1466.0, 1537.0, 1513.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1441.0, 1068.0, 997.0, 1502.0, 1096.0, 1058.0, 915.0, 1029.0, 1103.0, 974.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(948.0, 830.0, 904.0, 865.0, 829.0, 836.0, 958.0, 822.0, 1275.0, 1298.0, 1361.0, 1596.0))",
+   "expected": "true"
+  },
+  {
+   "call": "descarga(listOf(1097.0, 1629.0, 1176.0, 1125.0, 1847.0, 1026.0, 1634.0, 1682.0, 1654.0, 1014.0, 1510.0, 1519.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(870.0, 976.0, 970.0, 825.0, 944.0, 865.0, 941.0, 972.0, 978.0, 1409.0, 1562.0, 0.0, 1354.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(1501.0, 1373.0, 959.0, 1416.0, 1400.0, 1528.0, 0.0, 830.0, 1386.0))",
+   "expected": "false"
+  },
+  {
+   "call": "descarga(listOf(975.0, 1003.0, 1019.0, 963.0, 0.0, 1046.0, 966.0, 983.0, 1589.0, 1605.0, 1638.0, 1378.0))",
+   "expected": "true"
+  }
+ ],
+ "sequencia": [
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-23\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-29\"), dia(\"2026-05-31\"), dia(\"2026-05-26\"), dia(\"2026-06-05\"), dia(\"2026-05-27\"), dia(\"2026-05-25\"), dia(\"2026-06-09\"), dia(\"2026-05-30\"), dia(\"2026-05-29\")))",
+   "expected": "0|3|1"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-10\"), dia(\"2026-06-05\"), dia(\"2026-05-28\"), dia(\"2026-06-13\"), dia(\"2026-05-30\"), dia(\"2026-06-06\"), dia(\"2026-06-04\"), dia(\"2026-05-28\"), dia(\"2026-06-03\"), dia(\"2026-06-05\"), dia(\"2026-06-02\"), dia(\"2026-05-27\"), dia(\"2026-06-02\")))",
+   "expected": "0|5|3"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-14\"), dia(\"2026-05-30\"), dia(\"2026-05-27\"), dia(\"2026-06-12\"), dia(\"2026-05-31\"), dia(\"2026-06-11\"), dia(\"2026-06-02\")))",
+   "expected": "1|2|2"
+  },
+  {
+   "call": "sequencia(emptyList())",
+   "expected": "0|0|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-28\"), dia(\"2026-06-06\"), dia(\"2026-06-03\"), dia(\"2026-06-15\"), dia(\"2026-06-10\"), dia(\"2026-06-07\")))",
+   "expected": "1|2|1"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-04\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-28\"), dia(\"2026-05-29\"), dia(\"2026-05-26\"), dia(\"2026-05-24\"), dia(\"2026-06-02\")))",
+   "expected": "0|2|1"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-02\"), dia(\"2026-06-13\"), dia(\"2026-06-08\"), dia(\"2026-06-01\"), dia(\"2026-06-15\"), dia(\"2026-06-02\"), dia(\"2026-06-11\"), dia(\"2026-05-28\")))",
+   "expected": "1|2|2"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-06\"), dia(\"2026-06-14\"), dia(\"2026-06-02\"), dia(\"2026-06-01\"), dia(\"2026-05-29\"), dia(\"2026-06-10\"), dia(\"2026-06-11\"), dia(\"2026-06-02\"), dia(\"2026-06-14\"), dia(\"2026-06-13\"), dia(\"2026-06-04\"), dia(\"2026-06-14\"), dia(\"2026-05-29\")))",
+   "expected": "2|2|3"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-27\"), dia(\"2026-06-12\"), dia(\"2026-06-15\"), dia(\"2026-06-12\"), dia(\"2026-06-07\"), dia(\"2026-06-02\")))",
+   "expected": "1|1|2"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-30\"), dia(\"2026-05-25\"), dia(\"2026-06-06\"), dia(\"2026-05-28\"), dia(\"2026-06-12\"), dia(\"2026-06-08\")))",
+   "expected": "0|1|2"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-07\"), dia(\"2026-06-04\"), dia(\"2026-06-13\"), dia(\"2026-06-10\"), dia(\"2026-06-07\"), dia(\"2026-06-03\"), dia(\"2026-06-03\"), dia(\"2026-06-10\"), dia(\"2026-05-25\")))",
+   "expected": "0|2|2"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-29\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-23\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-03\"), dia(\"2026-06-10\"), dia(\"2026-06-02\"), dia(\"2026-06-14\"), dia(\"2026-05-23\"), dia(\"2026-06-13\"), dia(\"2026-05-28\"), dia(\"2026-06-08\"), dia(\"2026-05-27\")))",
+   "expected": "2|2|3"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-07\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(emptyList())",
+   "expected": "0|0|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-05-23\"), dia(\"2026-06-09\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-14\"), dia(\"2026-06-12\"), dia(\"2026-05-27\"), dia(\"2026-06-12\"), dia(\"2026-06-01\"), dia(\"2026-06-12\"), dia(\"2026-06-10\"), dia(\"2026-05-28\")))",
+   "expected": "1|2|2"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-06\"), dia(\"2026-05-29\"), dia(\"2026-06-01\"), dia(\"2026-06-15\"), dia(\"2026-06-13\"), dia(\"2026-06-09\"), dia(\"2026-05-24\"), dia(\"2026-05-30\"), dia(\"2026-06-15\"), dia(\"2026-05-25\"), dia(\"2026-06-12\"), dia(\"2026-06-06\"), dia(\"2026-05-31\")))",
+   "expected": "1|4|4"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-10\")))",
+   "expected": "0|1|0"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-11\"), dia(\"2026-06-04\"), dia(\"2026-05-29\"), dia(\"2026-06-09\"), dia(\"2026-06-07\"), dia(\"2026-05-23\"), dia(\"2026-05-23\"), dia(\"2026-06-06\"), dia(\"2026-06-02\"), dia(\"2026-06-04\"), dia(\"2026-05-30\"), dia(\"2026-05-27\")))",
+   "expected": "0|2|4"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-07\"), dia(\"2026-06-14\"), dia(\"2026-06-01\"), dia(\"2026-06-08\")))",
+   "expected": "1|2|2"
+  },
+  {
+   "call": "sequencia(listOf(dia(\"2026-06-13\"), dia(\"2026-06-05\"), dia(\"2026-06-13\"), dia(\"2026-05-26\"), dia(\"2026-06-08\"), dia(\"2026-05-31\"), dia(\"2026-06-14\"), dia(\"2026-06-13\"), dia(\"2026-06-12\"), dia(\"2026-06-06\"), dia(\"2026-05-23\"), dia(\"2026-05-30\")))",
+   "expected": "3|3|3"
+  }
+ ],
+ "duracao": [
+  {
+   "call": "duracao(null, \"2026-06-15T03:00:00Z\", listOf(\"2026-06-15T03:04:21Z\", \"2026-06-15T03:18:44Z\", \"2026-06-15T03:21:55Z\", \"2026-06-15T04:38:34Z\", \"2026-06-15T04:44:06Z\", \"2026-06-15T06:35:57Z\"))",
+   "expected": "21"
+  },
+  {
+   "call": "duracao(1455L, \"2026-06-15T01:00:00Z\", listOf(\"2026-06-15T01:16:15Z\", \"2026-06-15T01:17:20Z\", \"2026-06-15T03:50:42Z\", \"2026-06-15T04:07:43Z\", \"2026-06-15T06:20:18Z\"))",
+   "expected": "17"
+  },
+  {
+   "call": "duracao(1798L, \"2026-06-14T01:00:00Z\", emptyList())",
+   "expected": "1798"
+  },
+  {
+   "call": "duracao(611L, \"2026-06-12T18:00:00Z\", listOf(\"2026-06-12T18:04:24Z\", \"2026-06-12T18:19:40Z\", \"2026-06-12T18:39:09Z\", \"2026-06-12T18:46:18Z\"))",
+   "expected": "46"
+  },
+  {
+   "call": "duracao(109L, \"2026-06-15T03:00:00Z\", emptyList())",
+   "expected": "109"
+  },
+  {
+   "call": "duracao(null, \"2026-06-13T07:00:00Z\", listOf(\"2026-06-13T07:10:51Z\", \"2026-06-13T07:29:42Z\", \"2026-06-13T07:32:42Z\", \"2026-06-13T07:46:27Z\", \"2026-06-13T08:00:16Z\"))",
+   "expected": "60"
+  },
+  {
+   "call": "duracao(159L, \"2026-06-15T09:00:00Z\", listOf(\"2026-06-15T09:02:38Z\"))",
+   "expected": "159"
+  },
+  {
+   "call": "duracao(null, \"2026-06-13T20:00:00Z\", listOf(\"2026-06-13T20:10:19Z\", \"2026-06-13T20:28:39Z\", \"2026-06-13T20:39:45Z\", \"2026-06-13T23:59:28Z\"))",
+   "expected": "39"
+  },
+  {
+   "call": "duracao(1492L, \"2026-06-15T05:00:00Z\", emptyList())",
+   "expected": "1492"
+  },
+  {
+   "call": "duracao(177L, \"2026-06-14T15:00:00Z\", listOf(\"2026-06-14T18:08:51Z\", \"2026-06-14T20:29:52Z\", \"2026-06-14T20:34:11Z\"))",
+   "expected": "177"
+  },
+  {
+   "call": "duracao(null, \"2026-06-15T04:00:00Z\", listOf(\"2026-06-15T04:16:48Z\", \"2026-06-15T04:34:30Z\", \"2026-06-15T04:37:01Z\", \"2026-06-15T04:51:34Z\"))",
+   "expected": "51"
+  },
+  {
+   "call": "duracao(null, \"2026-06-14T17:00:00Z\", emptyList())",
+   "expected": "null"
+  },
+  {
+   "call": "duracao(922L, \"2026-06-12T09:00:00Z\", listOf(\"2026-06-12T11:37:05Z\", \"2026-06-12T13:29:16Z\", \"2026-06-12T13:38:57Z\", \"2026-06-12T13:59:27Z\"))",
+   "expected": "157"
+  },
+  {
+   "call": "duracao(354L, \"2026-06-14T02:00:00Z\", emptyList())",
+   "expected": "354"
+  },
+  {
+   "call": "duracao(150L, \"2026-06-12T18:00:00Z\", emptyList())",
+   "expected": "150"
+  },
+  {
+   "call": "duracao(175L, \"2026-06-13T05:00:00Z\", listOf(\"2026-06-13T05:13:00Z\", \"2026-06-13T05:31:35Z\"))",
+   "expected": "175"
+  },
+  {
+   "call": "duracao(862L, \"2026-06-13T09:00:00Z\", listOf(\"2026-06-13T11:59:28Z\", \"2026-06-13T12:06:58Z\", \"2026-06-13T12:23:22Z\", \"2026-06-13T12:27:11Z\", \"2026-06-13T12:37:43Z\"))",
+   "expected": "217"
+  },
+  {
+   "call": "duracao(1470L, \"2026-06-11T19:00:00Z\", listOf(\"2026-06-11T19:05:10Z\", \"2026-06-11T20:31:43Z\", \"2026-06-11T20:41:08Z\", \"2026-06-11T20:53:51Z\", \"2026-06-11T21:11:54Z\", \"2026-06-11T21:27:44Z\"))",
+   "expected": "5"
+  },
+  {
+   "call": "duracao(null, \"2026-06-13T02:00:00Z\", listOf(\"2026-06-13T02:05:52Z\", \"2026-06-13T02:19:48Z\", \"2026-06-13T02:31:17Z\", \"2026-06-13T02:51:51Z\", \"2026-06-13T03:59:13Z\"))",
+   "expected": "51"
+  },
+  {
+   "call": "duracao(1685L, \"2026-06-11T21:00:00Z\", listOf(\"2026-06-11T21:08:17Z\", \"2026-06-11T21:24:11Z\"))",
+   "expected": "24"
+  },
+  {
+   "call": "duracao(113L, \"2026-06-12T05:00:00Z\", listOf(\"2026-06-12T05:04:40Z\", \"2026-06-12T05:20:33Z\", \"2026-06-12T05:41:19Z\", \"2026-06-12T07:10:07Z\", \"2026-06-12T09:00:39Z\"))",
+   "expected": "113"
+  },
+  {
+   "call": "duracao(1219L, \"2026-06-13T16:00:00Z\", listOf(\"2026-06-13T18:58:05Z\", \"2026-06-13T19:09:47Z\", \"2026-06-13T19:21:35Z\", \"2026-06-13T19:41:20Z\"))",
+   "expected": "221"
+  },
+  {
+   "call": "duracao(102L, \"2026-06-14T13:00:00Z\", emptyList())",
+   "expected": "102"
+  },
+  {
+   "call": "duracao(1249L, \"2026-06-12T19:00:00Z\", listOf(\"2026-06-12T19:07:47Z\", \"2026-06-12T19:24:51Z\", \"2026-06-12T19:45:24Z\", \"2026-06-12T19:55:57Z\", \"2026-06-12T20:14:05Z\"))",
+   "expected": "74"
+  },
+  {
+   "call": "duracao(75L, \"2026-06-12T21:00:00Z\", listOf(\"2026-06-12T21:17:35Z\", \"2026-06-12T21:23:06Z\", \"2026-06-12T21:42:24Z\", \"2026-06-12T21:48:07Z\", \"2026-06-13T00:54:36Z\"))",
+   "expected": "75"
+  },
+  {
+   "call": "duracao(2L, \"2026-06-13T18:00:00Z\", listOf(\"2026-06-13T18:19:43Z\"))",
+   "expected": "2"
+  },
+  {
+   "call": "duracao(185L, \"2026-06-11T23:00:00Z\", listOf(\"2026-06-12T01:03:19Z\", \"2026-06-12T01:12:54Z\", \"2026-06-12T01:32:00Z\", \"2026-06-12T01:37:19Z\", \"2026-06-12T01:38:21Z\", \"2026-06-12T01:55:13Z\"))",
+   "expected": "185"
+  },
+  {
+   "call": "duracao(36L, \"2026-06-13T08:00:00Z\", listOf(\"2026-06-13T09:51:25Z\", \"2026-06-13T09:56:01Z\", \"2026-06-13T12:51:24Z\", \"2026-06-13T14:45:16Z\"))",
+   "expected": "36"
+  },
+  {
+   "call": "duracao(979L, \"2026-06-13T12:00:00Z\", emptyList())",
+   "expected": "979"
+  },
+  {
+   "call": "duracao(1478L, \"2026-06-15T04:00:00Z\", listOf(\"2026-06-15T04:03:27Z\", \"2026-06-15T04:27:47Z\", \"2026-06-15T04:43:55Z\", \"2026-06-15T04:49:25Z\", \"2026-06-15T05:05:57Z\"))",
+   "expected": "65"
+  },
+  {
+   "call": "duracao(34L, \"2026-06-14T04:00:00Z\", listOf(\"2026-06-14T04:04:56Z\"))",
+   "expected": "34"
+  },
+  {
+   "call": "duracao(128L, \"2026-06-12T02:00:00Z\", listOf(\"2026-06-12T02:13:13Z\", \"2026-06-12T02:59:55Z\", \"2026-06-12T05:23:05Z\"))",
+   "expected": "128"
+  },
+  {
+   "call": "duracao(59L, \"2026-06-14T09:00:00Z\", listOf(\"2026-06-14T09:20:39Z\", \"2026-06-14T09:40:39Z\", \"2026-06-14T09:44:52Z\", \"2026-06-14T09:56:10Z\"))",
+   "expected": "59"
+  },
+  {
+   "call": "duracao(null, \"2026-06-13T20:00:00Z\", listOf(\"2026-06-13T20:17:12Z\", \"2026-06-13T20:31:12Z\", \"2026-06-13T20:32:23Z\"))",
+   "expected": "32"
+  },
+  {
+   "call": "duracao(null, \"2026-06-14T05:00:00Z\", listOf(\"2026-06-14T07:15:32Z\", \"2026-06-14T07:17:52Z\", \"2026-06-14T07:31:57Z\", \"2026-06-14T07:46:11Z\"))",
+   "expected": "166"
+  },
+  {
+   "call": "duracao(159L, \"2026-06-14T22:00:00Z\", listOf(\"2026-06-15T01:00:36Z\", \"2026-06-15T01:11:29Z\"))",
+   "expected": "159"
+  },
+  {
+   "call": "duracao(null, \"2026-06-13T15:00:00Z\", emptyList())",
+   "expected": "null"
+  },
+  {
+   "call": "duracao(null, \"2026-06-14T19:00:00Z\", listOf(\"2026-06-14T19:11:33Z\"))",
+   "expected": "11"
+  },
+  {
+   "call": "duracao(90L, \"2026-06-12T10:00:00Z\", listOf(\"2026-06-12T10:08:05Z\", \"2026-06-12T10:26:19Z\", \"2026-06-12T10:40:49Z\", \"2026-06-12T10:51:30Z\", \"2026-06-12T11:03:52Z\"))",
+   "expected": "90"
+  },
+  {
+   "call": "duracao(2105L, \"2026-06-13T13:00:00Z\", listOf(\"2026-06-13T13:04:13Z\", \"2026-06-13T13:20:18Z\", \"2026-06-13T13:31:04Z\", \"2026-06-13T13:34:44Z\", \"2026-06-13T13:42:51Z\", \"2026-06-13T13:58:07Z\"))",
+   "expected": "58"
+  }
+ ],
+ "esquecido": [
+  {
+   "call": "esquecido(\"2026-06-15T03:00:00Z\", listOf(\"2026-06-15T03:04:21Z\", \"2026-06-15T03:18:44Z\", \"2026-06-15T03:21:55Z\", \"2026-06-15T04:38:34Z\", \"2026-06-15T04:44:06Z\", \"2026-06-15T06:35:57Z\"), \"2026-06-15T08:00:57Z\")",
+   "expected": "fim:1781505357000"
+  },
+  {
+   "call": "esquecido(\"2026-06-15T01:00:00Z\", listOf(\"2026-06-15T01:16:15Z\", \"2026-06-15T01:17:20Z\", \"2026-06-15T03:50:42Z\", \"2026-06-15T04:07:43Z\", \"2026-06-15T06:20:18Z\"), \"2026-06-15T06:20:18Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T01:00:00Z\", emptyList(), \"2026-06-14T02:06:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T18:00:00Z\", listOf(\"2026-06-12T18:04:24Z\", \"2026-06-12T18:19:40Z\", \"2026-06-12T18:39:09Z\", \"2026-06-12T18:46:18Z\"), \"2026-06-12T19:52:18Z\")",
+   "expected": "fim:1781289978000"
+  },
+  {
+   "call": "esquecido(\"2026-06-15T03:00:00Z\", emptyList(), \"2026-06-15T04:13:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T07:00:00Z\", listOf(\"2026-06-13T07:10:51Z\", \"2026-06-13T07:29:42Z\", \"2026-06-13T07:32:42Z\", \"2026-06-13T07:46:27Z\", \"2026-06-13T08:00:16Z\"), \"2026-06-13T09:38:16Z\")",
+   "expected": "fim:1781337616000"
+  },
+  {
+   "call": "esquecido(\"2026-06-15T09:00:00Z\", listOf(\"2026-06-15T09:02:38Z\"), \"2026-06-15T11:06:38Z\")",
+   "expected": "fim:1781514158000"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T20:00:00Z\", listOf(\"2026-06-13T20:10:19Z\", \"2026-06-13T20:28:39Z\", \"2026-06-13T20:39:45Z\", \"2026-06-13T23:59:28Z\"), \"2026-06-14T00:38:28Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-15T05:00:00Z\", emptyList(), \"2026-06-15T05:56:00Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T15:00:00Z\", listOf(\"2026-06-14T18:08:51Z\", \"2026-06-14T20:29:52Z\", \"2026-06-14T20:34:11Z\"), \"2026-06-14T21:48:11Z\")",
+   "expected": "fim:1781469251000"
+  },
+  {
+   "call": "esquecido(\"2026-06-15T04:00:00Z\", listOf(\"2026-06-15T04:16:48Z\", \"2026-06-15T04:34:30Z\", \"2026-06-15T04:37:01Z\", \"2026-06-15T04:51:34Z\"), \"2026-06-15T06:44:34Z\")",
+   "expected": "fim:1781499094000"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T17:00:00Z\", emptyList(), \"2026-06-14T17:05:00Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T09:00:00Z\", listOf(\"2026-06-12T11:37:05Z\", \"2026-06-12T13:29:16Z\", \"2026-06-12T13:38:57Z\", \"2026-06-12T13:59:27Z\"), \"2026-06-12T15:11:27Z\")",
+   "expected": "fim:1781272767000"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T02:00:00Z\", emptyList(), \"2026-06-14T04:46:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T18:00:00Z\", emptyList(), \"2026-06-12T20:24:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T05:00:00Z\", listOf(\"2026-06-13T05:13:00Z\", \"2026-06-13T05:31:35Z\"), \"2026-06-13T06:40:35Z\")",
+   "expected": "fim:1781328695000"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T09:00:00Z\", listOf(\"2026-06-13T11:59:28Z\", \"2026-06-13T12:06:58Z\", \"2026-06-13T12:23:22Z\", \"2026-06-13T12:27:11Z\", \"2026-06-13T12:37:43Z\"), \"2026-06-13T15:34:43Z\")",
+   "expected": "fim:1781354263000"
+  },
+  {
+   "call": "esquecido(\"2026-06-11T19:00:00Z\", listOf(\"2026-06-11T19:05:10Z\", \"2026-06-11T20:31:43Z\", \"2026-06-11T20:41:08Z\", \"2026-06-11T20:53:51Z\", \"2026-06-11T21:11:54Z\", \"2026-06-11T21:27:44Z\"), \"2026-06-11T21:59:44Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T02:00:00Z\", listOf(\"2026-06-13T02:05:52Z\", \"2026-06-13T02:19:48Z\", \"2026-06-13T02:31:17Z\", \"2026-06-13T02:51:51Z\", \"2026-06-13T03:59:13Z\"), \"2026-06-13T05:45:13Z\")",
+   "expected": "fim:1781323153000"
+  },
+  {
+   "call": "esquecido(\"2026-06-11T21:00:00Z\", listOf(\"2026-06-11T21:08:17Z\", \"2026-06-11T21:24:11Z\"), \"2026-06-11T22:56:11Z\")",
+   "expected": "fim:1781213051000"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T05:00:00Z\", listOf(\"2026-06-12T05:04:40Z\", \"2026-06-12T05:20:33Z\", \"2026-06-12T05:41:19Z\", \"2026-06-12T07:10:07Z\", \"2026-06-12T09:00:39Z\"), \"2026-06-12T11:48:39Z\")",
+   "expected": "fim:1781254839000"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T16:00:00Z\", listOf(\"2026-06-13T18:58:05Z\", \"2026-06-13T19:09:47Z\", \"2026-06-13T19:21:35Z\", \"2026-06-13T19:41:20Z\"), \"2026-06-13T22:34:20Z\")",
+   "expected": "fim:1781379680000"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T13:00:00Z\", emptyList(), \"2026-06-14T14:34:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T19:00:00Z\", listOf(\"2026-06-12T19:07:47Z\", \"2026-06-12T19:24:51Z\", \"2026-06-12T19:45:24Z\", \"2026-06-12T19:55:57Z\", \"2026-06-12T20:14:05Z\"), \"2026-06-12T22:36:05Z\")",
+   "expected": "fim:1781295245000"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T21:00:00Z\", listOf(\"2026-06-12T21:17:35Z\", \"2026-06-12T21:23:06Z\", \"2026-06-12T21:42:24Z\", \"2026-06-12T21:48:07Z\", \"2026-06-13T00:54:36Z\"), \"2026-06-13T00:54:36Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T18:00:00Z\", listOf(\"2026-06-13T18:19:43Z\"), \"2026-06-13T20:52:43Z\")",
+   "expected": "fim:1781374783000"
+  },
+  {
+   "call": "esquecido(\"2026-06-11T23:00:00Z\", listOf(\"2026-06-12T01:03:19Z\", \"2026-06-12T01:12:54Z\", \"2026-06-12T01:32:00Z\", \"2026-06-12T01:37:19Z\", \"2026-06-12T01:38:21Z\", \"2026-06-12T01:55:13Z\"), \"2026-06-12T04:04:13Z\")",
+   "expected": "fim:1781229313000"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T08:00:00Z\", listOf(\"2026-06-13T09:51:25Z\", \"2026-06-13T09:56:01Z\", \"2026-06-13T12:51:24Z\", \"2026-06-13T14:45:16Z\"), \"2026-06-13T15:30:16Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T12:00:00Z\", emptyList(), \"2026-06-13T14:04:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-15T04:00:00Z\", listOf(\"2026-06-15T04:03:27Z\", \"2026-06-15T04:27:47Z\", \"2026-06-15T04:43:55Z\", \"2026-06-15T04:49:25Z\", \"2026-06-15T05:05:57Z\"), \"2026-06-15T07:18:57Z\")",
+   "expected": "fim:1781499957000"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T04:00:00Z\", listOf(\"2026-06-14T04:04:56Z\"), \"2026-06-14T04:23:56Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T02:00:00Z\", listOf(\"2026-06-12T02:13:13Z\", \"2026-06-12T02:59:55Z\", \"2026-06-12T05:23:05Z\"), \"2026-06-12T06:25:05Z\")",
+   "expected": "fim:1781241785000"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T09:00:00Z\", listOf(\"2026-06-14T09:20:39Z\", \"2026-06-14T09:40:39Z\", \"2026-06-14T09:44:52Z\", \"2026-06-14T09:56:10Z\"), \"2026-06-14T10:33:10Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T20:00:00Z\", listOf(\"2026-06-13T20:17:12Z\", \"2026-06-13T20:31:12Z\", \"2026-06-13T20:32:23Z\"), \"2026-06-13T20:55:23Z\")",
+   "expected": "segue"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T05:00:00Z\", listOf(\"2026-06-14T07:15:32Z\", \"2026-06-14T07:17:52Z\", \"2026-06-14T07:31:57Z\", \"2026-06-14T07:46:11Z\"), \"2026-06-14T09:25:11Z\")",
+   "expected": "fim:1781423171000"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T22:00:00Z\", listOf(\"2026-06-15T01:00:36Z\", \"2026-06-15T01:11:29Z\"), \"2026-06-15T03:27:29Z\")",
+   "expected": "fim:1781485889000"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T15:00:00Z\", emptyList(), \"2026-06-13T16:32:00Z\")",
+   "expected": "apaga"
+  },
+  {
+   "call": "esquecido(\"2026-06-14T19:00:00Z\", listOf(\"2026-06-14T19:11:33Z\"), \"2026-06-14T20:26:33Z\")",
+   "expected": "fim:1781464293000"
+  },
+  {
+   "call": "esquecido(\"2026-06-12T10:00:00Z\", listOf(\"2026-06-12T10:08:05Z\", \"2026-06-12T10:26:19Z\", \"2026-06-12T10:40:49Z\", \"2026-06-12T10:51:30Z\", \"2026-06-12T11:03:52Z\"), \"2026-06-12T13:44:52Z\")",
+   "expected": "fim:1781262232000"
+  },
+  {
+   "call": "esquecido(\"2026-06-13T13:00:00Z\", listOf(\"2026-06-13T13:04:13Z\", \"2026-06-13T13:20:18Z\", \"2026-06-13T13:31:04Z\", \"2026-06-13T13:34:44Z\", \"2026-06-13T13:42:51Z\", \"2026-06-13T13:58:07Z\"), \"2026-06-13T16:38:07Z\")",
+   "expected": "fim:1781359087000"
+  }
+ ],
+ "proximo": [
+  {
+   "call": "proximo(listOf(\"g0\"), listOf(\"g0\" to \"2026-05-29T09:00:00Z\", \"g0\" to \"2026-05-27T06:00:00Z\", \"g4\" to \"2026-05-20T08:00:00Z\", \"g3\" to \"2026-05-14T04:00:00Z\", \"g3\" to \"2026-05-31T21:00:00Z\"))",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g4\" to \"2026-05-16T04:00:00Z\"))",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\", \"g3\"), listOf(\"g4\" to \"2026-05-24T05:00:00Z\", \"g2\" to \"2026-06-08T05:00:00Z\", \"g4\" to \"2026-06-08T21:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g1\" to \"2026-06-05T04:00:00Z\", \"g2\" to \"2026-05-28T22:00:00Z\", \"g4\" to \"2026-05-22T20:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g1\" to \"2026-06-10T00:00:00Z\", \"g4\" to \"2026-05-22T03:00:00Z\", \"g3\" to \"2026-05-30T09:00:00Z\", \"g4\" to \"2026-06-11T20:00:00Z\", \"g1\" to \"2026-06-13T04:00:00Z\", \"g1\" to \"2026-05-28T14:00:00Z\", \"g0\" to \"2026-05-14T21:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\"), listOf(\"g1\" to \"2026-05-24T14:00:00Z\", \"g0\" to \"2026-06-15T05:00:00Z\", \"g4\" to \"2026-05-12T16:00:00Z\", \"g2\" to \"2026-05-30T17:00:00Z\", \"g3\" to \"2026-06-12T00:00:00Z\", \"g0\" to \"2026-05-29T12:00:00Z\", \"g2\" to \"2026-05-16T18:00:00Z\"))",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g3\" to \"2026-05-19T17:00:00Z\", \"g0\" to \"2026-05-09T03:00:00Z\", \"g3\" to \"2026-05-24T15:00:00Z\", \"g3\" to \"2026-06-09T14:00:00Z\"))",
+   "expected": "g1"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g1\" to \"2026-05-16T22:00:00Z\", \"g4\" to \"2026-06-10T19:00:00Z\", \"g0\" to \"2026-06-08T12:00:00Z\", \"g3\" to \"2026-05-22T23:00:00Z\", \"g0\" to \"2026-05-19T06:00:00Z\"))",
+   "expected": "g1"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g2\" to \"2026-05-11T04:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\", \"g3\"), listOf(\"g1\" to \"2026-05-25T12:00:00Z\", \"g1\" to \"2026-06-05T14:00:00Z\", \"g0\" to \"2026-05-12T13:00:00Z\", \"g0\" to \"2026-06-04T15:00:00Z\"))",
+   "expected": "g2"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g3\" to \"2026-05-05T08:00:00Z\", \"g3\" to \"2026-05-13T19:00:00Z\", \"g0\" to \"2026-05-20T01:00:00Z\", \"g2\" to \"2026-05-11T17:00:00Z\", \"g2\" to \"2026-05-28T01:00:00Z\", \"g1\" to \"2026-05-08T18:00:00Z\"))",
+   "expected": "g1"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g4\" to \"2026-05-26T11:00:00Z\", \"g1\" to \"2026-05-28T04:00:00Z\", \"g3\" to \"2026-05-15T22:00:00Z\", \"g3\" to \"2026-05-15T21:00:00Z\", \"g2\" to \"2026-06-08T16:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), emptyList())",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g0\" to \"2026-05-30T12:00:00Z\"))",
+   "expected": "g1"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), emptyList())",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g2\" to \"2026-06-12T06:00:00Z\", \"g1\" to \"2026-05-14T11:00:00Z\", \"g1\" to \"2026-05-06T02:00:00Z\", \"g3\" to \"2026-05-06T10:00:00Z\", \"g1\" to \"2026-06-08T00:00:00Z\", \"g2\" to \"2026-06-08T10:00:00Z\", \"g4\" to \"2026-05-26T16:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g0\" to \"2026-06-13T10:00:00Z\", \"g1\" to \"2026-06-03T10:00:00Z\", \"g4\" to \"2026-05-12T03:00:00Z\", \"g1\" to \"2026-05-26T07:00:00Z\"))",
+   "expected": "g2"
+  },
+  {
+   "call": "proximo(listOf(\"g0\"), emptyList())",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g4\" to \"2026-05-06T20:00:00Z\", \"g4\" to \"2026-05-09T08:00:00Z\", \"g3\" to \"2026-05-06T13:00:00Z\"))",
+   "expected": "-"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\", \"g3\"), listOf(\"g2\" to \"2026-06-07T00:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g1\" to \"2026-06-11T03:00:00Z\", \"g0\" to \"2026-05-25T04:00:00Z\", \"g0\" to \"2026-06-02T15:00:00Z\", \"g4\" to \"2026-05-29T00:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g1\" to \"2026-05-22T04:00:00Z\", \"g4\" to \"2026-05-29T12:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\"), listOf(\"g3\" to \"2026-06-10T00:00:00Z\", \"g3\" to \"2026-06-15T04:00:00Z\", \"g1\" to \"2026-05-20T14:00:00Z\", \"g3\" to \"2026-06-09T02:00:00Z\", \"g3\" to \"2026-05-09T02:00:00Z\", \"g4\" to \"2026-05-19T19:00:00Z\", \"g2\" to \"2026-05-13T03:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\"), listOf(\"g1\" to \"2026-05-19T20:00:00Z\", \"g3\" to \"2026-05-21T03:00:00Z\", \"g2\" to \"2026-05-22T08:00:00Z\"))",
+   "expected": "g0"
+  },
+  {
+   "call": "proximo(listOf(\"g0\", \"g1\", \"g2\", \"g3\"), listOf(\"g2\" to \"2026-05-17T15:00:00Z\", \"g1\" to \"2026-05-16T17:00:00Z\", \"g4\" to \"2026-06-01T17:00:00Z\"))",
+   "expected": "g0"
+  }
+ ],
  "aquecimento": [
   {
    "call": "aquecimento(0.0, 20.0)",

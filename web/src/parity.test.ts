@@ -4,9 +4,10 @@
 import { describe, expect, it } from 'vitest'
 // @ts-ignore: só o teste lê e escreve arquivos
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { longestStreak, weeksMeetingGoal } from './achievements'
 import { CATALOG } from './catalog'
-import { equipmentSets, variationsFor } from './insights'
-import { estimateOneRepMax, loadForReps } from './rules'
+import { equipmentSets, imbalances, needsDeload, plateaus, variationsFor } from './insights'
+import { estimateOneRepMax, loadForReps, realDurationMinutes, staleEndsAt, streakDays, suggestNextGroup } from './rules'
 import { levelFor, liftFor, type Lift, type Sex } from './strength'
 import { platesFor, repMaxTable, warmupFor } from './tools'
 
@@ -26,7 +27,44 @@ function cases(): Record<string, Case[]> {
   ])]
   const q = (s: string) => JSON.stringify(s).replace(/\$/g, '\\$')
   const d = (n: number) => (Number.isInteger(n) ? `${n}.0` : String(n))
+  // números "ao acaso" com semente fixa: os mesmos casos sempre
+  let seed = 7
+  const rnd = (n: number) => { seed = (seed * 48271) % 2147483647; return seed % n }
+  const NOW = Date.parse('2026-06-15T15:00:00Z'), DAY = 86400000
+  const iso = (ms: number) => new Date(ms).toISOString().replace('.000Z', 'Z')
+  const list = (items: string[]) => (items.length ? `listOf(${items.join(', ')})` : 'emptyList()')
+  const some = ['Supino Reto com Barra', 'Supino Sentado', 'Puxada Alta', 'Remada Baixa na Polia', 'Elevação Lateral', 'Fly', 'Levantamento Terra', 'Agachamento Livre', 'Cadeira Extensora', 'Mesa Flexora', 'Rosca Direta com Barra', 'Exercício inventado', ...CATALOG.filter((_, i) => i % 7 === 0).map((e) => e.name)]
+  const series = (count: number) => Array.from({ length: count }, () => ({ exercise: some[rnd(some.length)], reps: rnd(13), kg: rnd(5) * 20, at: iso(NOW - rnd(70) * DAY - rnd(86000) * 1000) }))
+  const points = (l: ReturnType<typeof series>) => list(l.map((s) => `s(${q(s.exercise)}, ${s.reps}, ${d(s.kg)}, ${q(s.at)})`))
+  const dates = () => Array.from({ length: rnd(14) }, () => NOW - rnd(24) * DAY)
+  const ymd = (ms: number) => iso(ms).slice(0, 10)
+  const local = (ms: number) => new Date(ymd(ms) + 'T12:00:00')
+  const kdates = (l: number[]) => list(l.map((x) => `dia(${q(ymd(x))})`))
+  const sets = Array.from({ length: 12 }, () => series(5 + rnd(60)))
+  const days = Array.from({ length: 25 }, dates)
+  const durations = Array.from({ length: 40 }, () => {
+    const start = NOW - rnd(100) * 3600000
+    let t = start
+    const times = Array.from({ length: rnd(7) }, () => (t += (1 + rnd(rnd(4) === 0 ? 200 : 20)) * 60000 + rnd(60) * 1000))
+    const recorded = rnd(3) === 0 ? null : rnd(2) === 0 ? 1 + rnd(200) : 241 + rnd(2000)
+    return { recorded, start: iso(start), times: times.map(iso) }
+  })
+  const rotations = Array.from({ length: 25 }, () => {
+    const groups = Array.from({ length: 1 + rnd(4) }, (_, i) => `g${i}`)
+    const history = Array.from({ length: rnd(8) }, () => ({ group: `g${rnd(5)}`, at: iso(NOW - rnd(1000) * 3600000) }))
+    return { groups, history }
+  })
+  // metade com as 4 últimas semanas mais pesadas (pede descarga), metade ao acaso
+  const volumes = Array.from({ length: 40 }, (_, k) => { const base = 800 + rnd(400), n = 6 + rnd(8); return Array.from({ length: n }, (_, i) => (rnd(15) === 0 ? 0 : base + rnd(200) + ((k % 2 ? i >= n - 4 : rnd(2) === 0) ? 400 + rnd(300) : 0))) })
   return {
+    desequilibrio: sets.map((l) => ({ call: `desequilibrio(${points(l)})`, expected: imbalances(l, NOW).map((x) => `${x.setsA}/${x.setsB}/${x.warn}`).join(';') })),
+    plato: sets.map((l) => ({ call: `plato(${points(l)})`, expected: plateaus(l, NOW).map((p) => `${p.exercise}:${p.weeks}:${g(p.bestOneRm)}`).sort().join(';') })),
+    descarga: volumes.map((v) => ({ call: `descarga(${list(v.map(d))})`, expected: String(needsDeload(v)) })),
+    sequencia: days.map((l) => ({ call: `sequencia(${kdates(l)})`, expected: `${streakDays(l.map((x) => ({ id: 'w', muscle_group_id: null, started_at: local(x).toISOString(), finished_at: local(x).toISOString() })), local(NOW))}|${longestStreak(l.map(local))}|${weeksMeetingGoal(l.map(local), 2)}` })),
+    duracao: durations.map((c) => ({ call: `duracao(${c.recorded === null ? 'null' : c.recorded + 'L'}, ${q(c.start)}, ${list(c.times.map(q))})`, expected: String(realDurationMinutes(c.recorded, c.start, c.times)) })),
+    // "agora" de 0 a 3 horas depois da última atividade: pega os dois lados do limite de 1 h
+    esquecido: durations.map((c) => { const now = Date.parse(c.times.length ? c.times[c.times.length - 1] : c.start) + rnd(181) * 60000; const end = staleEndsAt(c.start, c.times, now); return { call: `esquecido(${q(c.start)}, ${list(c.times.map(q))}, ${q(iso(now))})`, expected: end === null ? 'segue' : c.times.length ? `fim:${Date.parse(end)}` : 'apaga' } }),
+    proximo: rotations.map((c) => ({ call: `proximo(${list(c.groups.map(q))}, ${list(c.history.map((h) => `${q(h.group)} to ${q(h.at)}`))})`, expected: suggestNextGroup(c.groups.map((id) => ({ id, name: id })), c.history.map((h) => ({ id: 'w', muscle_group_id: h.group, started_at: h.at, finished_at: h.at }))) ?? '-' })),
     aquecimento: bars.flatMap((bar) => loads.map((w) => ({ call: `aquecimento(${d(w)}, ${d(bar)})`, expected: warmupFor(w, bar).map((s) => `${g(s.kg)}x${s.reps}`).join(';') }))),
     anilhas: bars.flatMap((bar) => loads.filter((w) => w >= bar).map((w) => { const p = platesFor(w, bar); return { call: `anilhas(${d(w)}, ${d(bar)})`, expected: `${p.perSide.flatMap((x) => Array(x.count).fill(g(x.plate))).join(',')}|${g(p.achieved)}|${g(p.missing)}` } })),
     tabela: [1, 37.5, 60, 100, 142.5].map((w) => ({ call: `tabela(${d(w)})`, expected: repMaxTable(w).map((r) => `${r.reps}:${g(r.kg)}:${r.percent}`).join(';') })),
@@ -44,22 +82,33 @@ function kotlin(all: Record<string, Case[]>): string {
   return `// GERADO por web/src/parity.test.ts (não editar à mão). Paridade web x Android, card #532.
 package com.vitoroliveira.gymtracker.presentation
 
-import com.vitoroliveira.gymtracker.data.catalog.ExerciseCatalog
+import com.vitoroliveira.gymtracker.data.model.MuscleGroup
+import com.vitoroliveira.gymtracker.data.model.Workout
+import com.vitoroliveira.gymtracker.presentation.DashboardCalculator
+import com.vitoroliveira.gymtracker.presentation.achievements.Achievements
 import com.vitoroliveira.gymtracker.presentation.body.AnalysisSet
 import com.vitoroliveira.gymtracker.presentation.body.Lift
 import com.vitoroliveira.gymtracker.presentation.body.Sex
 import com.vitoroliveira.gymtracker.presentation.body.StrengthStandards
 import com.vitoroliveira.gymtracker.presentation.body.equipmentSets
 import com.vitoroliveira.gymtracker.presentation.body.estimateOneRepMax
+import com.vitoroliveira.gymtracker.presentation.body.imbalances
+import com.vitoroliveira.gymtracker.presentation.body.needsDeload
+import com.vitoroliveira.gymtracker.presentation.body.plateaus
 import com.vitoroliveira.gymtracker.presentation.body.loadForReps
 import com.vitoroliveira.gymtracker.presentation.body.variationsFor
 import com.vitoroliveira.gymtracker.presentation.workout.PlateCalculator
+import com.vitoroliveira.gymtracker.presentation.workout.StaleDecision
+import com.vitoroliveira.gymtracker.presentation.workout.StaleWorkoutPolicy
+import com.vitoroliveira.gymtracker.presentation.workout.realDurationMinutes
+import com.vitoroliveira.gymtracker.presentation.workout.suggestNextGroup
 import com.vitoroliveira.gymtracker.presentation.workout.repMaxTable
 import com.vitoroliveira.gymtracker.presentation.workout.warmupSets
 import kotlin.math.roundToLong
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
+import kotlinx.datetime.LocalDate
 
 class ParidadeWebTest {
     private fun g(kg: Double) = (kg * 1000).roundToLong()
@@ -71,6 +120,22 @@ class ParidadeWebTest {
     private fun nivel(lift: String, rm: Double, body: Double, sex: String?) = StrengthStandards.levelFor(Lift.valueOf(lift), rm, body, sex?.let { Sex.valueOf(it) })?.name ?: "-"
     private fun variacoes(n: String) = variationsFor(n).joinToString("|")
     private fun equipamento(n: String) = equipmentSets(listOf(AnalysisSet(n, 1, 1.0, Instant.parse("2026-01-01T12:00:00Z")))).first().first
+
+    private val agora = Instant.parse("2026-06-15T15:00:00Z")
+    private fun s(n: String, reps: Int, kg: Double, at: String) = AnalysisSet(n, reps, kg, Instant.parse(at))
+    private fun dia(d: String) = LocalDate.parse(d)
+    private fun desequilibrio(l: List<AnalysisSet>) = imbalances(l, agora).joinToString(";") { "\${it.setsA}/\${it.setsB}/\${it.warn}" }
+    private fun plato(l: List<AnalysisSet>) = plateaus(l, agora).map { "\${it.exercise}:\${it.weeks}:\${g(it.bestOneRm)}" }.sorted().joinToString(";")
+    private fun descarga(v: List<Double>) = needsDeload(v).toString()
+    private fun sequencia(l: List<LocalDate>) = "\${DashboardCalculator.streak(l, dia("2026-06-15"))}|\${Achievements.longestStreak(l)}|\${Achievements.weeksMeetingGoal(l, 2)}"
+    private fun duracao(rec: Long?, start: String, times: List<String>) = realDurationMinutes(rec, Instant.parse(start), times).toString()
+    private fun esquecido(start: String, times: List<String>, now: String) = when (val r = StaleWorkoutPolicy.decide(start, times, Instant.parse(now))) {
+        StaleDecision.Keep -> "segue"
+        StaleDecision.Discard -> "apaga"
+        is StaleDecision.FinishAt -> "fim:\${Instant.parse(r.iso).toEpochMilliseconds()}"
+    }
+    private fun proximo(groups: List<String>, history: List<Pair<String, String>>) =
+        suggestNextGroup(groups.map { MuscleGroup(id = it, name = it) }, history.map { (grupo, at) -> Workout(id = "w", muscleGroupId = grupo, startedAt = at) }) ?: "-"
 
     private fun conferir(vararg casos: Pair<() -> String, String>) {
         val erros = casos.mapIndexedNotNull { i, (fazer, esperado) -> val veio = fazer(); if (veio == esperado) null else "caso $i: web=$esperado android=$veio" }
