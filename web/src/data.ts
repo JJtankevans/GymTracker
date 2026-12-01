@@ -85,7 +85,8 @@ const sendSet = async (row: SetRow): Promise<string | null> => {
   const { error } = await supabase.from('workout_sets').upsert(row, { onConflict: 'id', ignoreDuplicates: true })
   return error ? error.message : null
 }
-export const flushSets = (): Promise<void> => (MOCK || !setQueue.all().length ? Promise.resolve() : setQueue.flush(sendSet))
+const undoSet = async (id: string) => { await supabase.from('workout_sets').delete().eq('id', id).select('id') }
+export const flushSets = (): Promise<void> => (MOCK || !setQueue.all().length ? Promise.resolve() : setQueue.flush(sendSet, undoSet))
 
 export async function workoutSets(workoutId: string): Promise<SetRow[]> {
   if (MOCK) return mockStore.sets(workoutId)

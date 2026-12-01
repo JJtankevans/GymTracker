@@ -18,12 +18,17 @@ export function createQueue(store: Store, onChange: () => void = () => {}) {
   const write = (list: Queued[]) => { store.setItem(KEY, JSON.stringify(list)); onChange() }
   let running: Promise<void> | null = null
 
-  async function drain(send: Send) {
+  /** [undo] apaga no servidor uma série que a pessoa apagou enquanto ela estava sendo enviada. */
+  async function drain(send: Send, undo?: (id: string) => Promise<unknown>) {
     for (const item of read()) {
+      if (!read().some((q) => q.id === item.id)) continue // apagada depois que esta rodada começou
       const { error: _old, ...row } = item
       let error: string | null
       try { error = await send(row) } catch (e) { error = (e as Error).message }
-      if (error === null) write(read().filter((q) => q.id !== row.id))
+      if (error === null) {
+        if (read().some((q) => q.id === row.id)) write(read().filter((q) => q.id !== row.id))
+        else await undo?.(row.id)
+      }
       else if (isNetworkError(error)) return // sem rede: para aqui e mantém a ordem
       else write(read().map((q) => (q.id === row.id ? { ...q, error: error! } : q))) // recusada: fica guardada, com o motivo
     }
@@ -43,6 +48,6 @@ export function createQueue(store: Store, onChange: () => void = () => {}) {
       return [...server, ...read().filter((q) => q.workout_id === workoutId && !have.has(q.id))]
     },
     /** Envia o que der. Duas chamadas ao mesmo tempo viram uma. */
-    flush(send: Send): Promise<void> { return (running ??= drain(send).finally(() => { running = null })) },
+    flush(send: Send, undo?: (id: string) => Promise<unknown>): Promise<void> { return (running ??= drain(send, undo).finally(() => { running = null })) },
   }
 }

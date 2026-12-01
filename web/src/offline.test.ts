@@ -52,6 +52,13 @@ describe('fila de séries sem internet', () => {
     expect(calls).toBe(1)
   })
 
+  it('série apagada durante o envio não volta: não é enviada, ou é desfeita no servidor', async () => {
+    const q = createQueue(mem()); q.add(row('s1')); q.add(row('s2'))
+    const sent: string[] = [], undone: string[] = []
+    await q.flush(async (r) => { sent.push(r.id); q.remove('s1'); q.remove('s2'); return null }, async (id) => { undone.push(id) })
+    expect(sent).toEqual(['s1']); expect(undone).toEqual(['s1']); expect(q.all()).toEqual([])
+  })
+
   it('armazenamento estragado vira fila vazia', () => {
     const s = mem(); s.setItem('gt-queue-sets', '{oi'); expect(createQueue(s).all()).toEqual([])
   })
