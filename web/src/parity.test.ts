@@ -6,9 +6,10 @@ import { describe, expect, it } from 'vitest'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { longestStreak, weeksMeetingGoal } from './achievements'
 import { CATALOG } from './catalog'
-import { equipmentSets, imbalances, needsDeload, plateaus, variationsFor } from './insights'
+import { bandRecords, equipmentSets, estimateKcal, imbalances, needsDeload, plateaus, variationsFor } from './insights'
 import { estimateOneRepMax, loadForReps, realDurationMinutes, staleEndsAt, streakDays, suggestNextGroup } from './rules'
 import { levelFor, liftFor, type Lift, type Sex } from './strength'
+import { groupLabel, nextInRound, supersetGroups } from './superset'
 import { platesFor, repMaxTable, warmupFor } from './tools'
 
 declare const process: { env: Record<string, string | undefined> }
@@ -56,7 +57,14 @@ function cases(): Record<string, Case[]> {
   })
   // metade com as 4 últimas semanas mais pesadas (pede descarga), metade ao acaso
   const volumes = Array.from({ length: 40 }, (_, k) => { const base = 800 + rnd(400), n = 6 + rnd(8); return Array.from({ length: n }, (_, i) => (rnd(15) === 0 ? 0 : base + rnd(200) + ((k % 2 ? i >= n - 4 : rnd(2) === 0) ? 400 + rnd(300) : 0))) })
+  const rounds = Array.from({ length: 30 }, () => {
+    const ids = Array.from({ length: 1 + rnd(6) }, (_, i) => `e${i}`)
+    return { ids, links: ids.filter(() => rnd(2) === 0), at: ids[rnd(ids.length)] }
+  })
   return {
+    recordesPorFaixa: sets.map((l) => ({ call: `recordesPorFaixa(${points(l)})`, expected: bandRecords(l).map((r) => `${r.exercise}:${r.band}:${g(r.kg)}:${Date.parse(r.at)}`).sort().join(';') })),
+    calorias: [0, 1, 17, 45, 60, 90.5, 180].flatMap((m) => [48, 70.5, 101].map((kg) => ({ call: `calorias(${d(m)}, ${d(kg)})`, expected: String(estimateKcal(m, kg)) }))),
+    superserie: rounds.map((c) => { const groups = supersetGroups(c.ids, Object.fromEntries(c.links.map((id) => [id, true]))); return { call: `superserie(${list(c.ids.map(q))}, ${c.links.length ? `setOf(${c.links.map(q).join(', ')})` : 'emptySet()'}, ${q(c.at)})`, expected: `${groups.map((x) => x.join('+')).join(',')}|${nextInRound(groups, c.at) ?? '-'}|${groups.map((x) => groupLabel(x.length) ?? '-').join(',')}` } }),
     desequilibrio: sets.map((l) => ({ call: `desequilibrio(${points(l)})`, expected: imbalances(l, NOW).map((x) => `${x.setsA}/${x.setsB}/${x.warn}`).join(';') })),
     plato: sets.map((l) => ({ call: `plato(${points(l)})`, expected: plateaus(l, NOW).map((p) => `${p.exercise}:${p.weeks}:${g(p.bestOneRm)}`).sort().join(';') })),
     descarga: volumes.map((v) => ({ call: `descarga(${list(v.map(d))})`, expected: String(needsDeload(v)) })),
@@ -90,6 +98,8 @@ import com.vitoroliveira.gymtracker.presentation.body.AnalysisSet
 import com.vitoroliveira.gymtracker.presentation.body.Lift
 import com.vitoroliveira.gymtracker.presentation.body.Sex
 import com.vitoroliveira.gymtracker.presentation.body.StrengthStandards
+import com.vitoroliveira.gymtracker.presentation.body.bandRecords
+import com.vitoroliveira.gymtracker.presentation.body.estimateKcal
 import com.vitoroliveira.gymtracker.presentation.body.equipmentSets
 import com.vitoroliveira.gymtracker.presentation.body.estimateOneRepMax
 import com.vitoroliveira.gymtracker.presentation.body.imbalances
@@ -100,6 +110,9 @@ import com.vitoroliveira.gymtracker.presentation.body.variationsFor
 import com.vitoroliveira.gymtracker.presentation.workout.PlateCalculator
 import com.vitoroliveira.gymtracker.presentation.workout.StaleDecision
 import com.vitoroliveira.gymtracker.presentation.workout.StaleWorkoutPolicy
+import com.vitoroliveira.gymtracker.presentation.workout.groupLabel
+import com.vitoroliveira.gymtracker.presentation.workout.nextInRound
+import com.vitoroliveira.gymtracker.presentation.workout.supersetGroups
 import com.vitoroliveira.gymtracker.presentation.workout.realDurationMinutes
 import com.vitoroliveira.gymtracker.presentation.workout.suggestNextGroup
 import com.vitoroliveira.gymtracker.presentation.workout.repMaxTable
@@ -136,6 +149,13 @@ class ParidadeWebTest {
     }
     private fun proximo(groups: List<String>, history: List<Pair<String, String>>) =
         suggestNextGroup(groups.map { MuscleGroup(id = it, name = it) }, history.map { (grupo, at) -> Workout(id = "w", muscleGroupId = grupo, startedAt = at) }) ?: "-"
+
+    private fun recordesPorFaixa(l: List<AnalysisSet>) = bandRecords(l).map { "\${it.exercise}:\${it.band}:\${g(it.kg)}:\${it.at.toEpochMilliseconds()}" }.sorted().joinToString(";")
+    private fun calorias(min: Double, kg: Double) = estimateKcal(min, kg).toString()
+    private fun superserie(ids: List<String>, links: Set<String>, at: String): String {
+        val groups = supersetGroups(ids, links)
+        return "\${groups.joinToString(",") { it.joinToString("+") }}|\${nextInRound(groups, at) ?: "-"}|\${groups.joinToString(",") { groupLabel(it.size) ?: "-" }}"
+    }
 
     private fun conferir(vararg casos: Pair<() -> String, String>) {
         val erros = casos.mapIndexedNotNull { i, (fazer, esperado) -> val veio = fazer(); if (veio == esperado) null else "caso $i: web=$esperado android=$veio" }
