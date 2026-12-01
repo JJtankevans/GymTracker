@@ -2,6 +2,9 @@
 
 Escrito em 22/11/2026. Marque `[x]` conforme for fazendo. Tudo aqui precisa de você porque envolve conta, senha ou decisão; eu não consigo (ou não devo) fazer sozinho.
 
+## 0. De 30/11 (primeiro)
+- [ ] Emulador gym35: entrar de novo no GymTracker (a sessão caiu) e conferir o cartão "Desafio de 30 dias" nas Conquistas
+
 ## 1. Banco de dados (Supabase, projeto `ygbrrypyydxnuskrobeu`)
 Abra o **SQL Editor** e rode **nesta ordem** (todas aditivas e idempotentes; detalhes em `docs/MIGRACOES_PENDENTES.md`):
 - [ ] `docs/supabase/013_medidas_corporais.sql` — medidas corporais na nuvem (libera #568 e as medidas na web)
