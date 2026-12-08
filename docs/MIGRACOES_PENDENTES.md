@@ -18,7 +18,8 @@ Depois de aplicar: o app pode passar a enviar `rpe` (hoje fica só no aparelho).
 
 *(Outras migrações da noite entram abaixo, com data.)*
 
-### 015 (opcional) — Restaurar histórico de um backup (#364)
+### 015 (NÃO precisa mais) — Restaurar histórico de um backup (#364)
+> 08/12/2026: restaurar o histórico foi feito sem função no servidor (#538, versão 1.7 e web): o cliente grava treinos com a data antiga, como permite a regra do dono (`ERROS_CONHECIDOS.md` #24). O texto abaixo fica só como registro.
 O app já restaura o **catálogo** (grupos e exercícios). Para restaurar também **treinos e séries com as datas antigas** é preciso uma função no servidor, porque o cliente só consegue criar treino "agora". Esboço (SECURITY INVOKER, respeita RLS):
 ```sql
 create or replace function public.restore_workout(p_started timestamptz, p_finished timestamptz, p_group uuid, p_sets jsonb)

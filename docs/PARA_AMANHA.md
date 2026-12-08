@@ -10,7 +10,7 @@ Escrito em 22/11/2026. Marque `[x]` conforme for fazendo. Tudo aqui precisa de v
 - [ ] (07/12) Rodar a migração 011 (item 1): sem ela o convite por link abre o app, mas não acha o treino
 - [ ] (07/12) **Fila de séries sem internet** está pronta num branch separado (`claude/android-fila-offline`), fora do APK oficial porque mexe na gravação dos treinos e eu não pude testar num treino real. Para experimentar: instalar `APK/GymTracker-1.9-TESTE-fila-offline.apk`, começar um treino com internet, ligar o modo avião, registrar 2 séries (aparece o aviso), desligar o modo avião e conferir no Histórico que entraram **uma vez só**. Vale também **editar** uma série registrada sem internet e conferir que o Histórico ficou com o valor editado (nesta revisão achei e corrigi um defeito justamente aí). Se passar, eu junto.
 - [ ] Juntar no `master`: o branch está 100+ commits à frente; o Vitor integra por pull request, então não fiz o merge. Abrir: https://github.com/JJtankevans/GymTracker/compare/master...claude/remover-leitura-notificacoes
-- [ ] (01/12) **Antes de importar o histórico inteiro pela web** (Mais → Importar, #589): importe um arquivo com **1 treino** e confira no Histórico se a data veio certa. Nunca gravei no banco real; o item 015 abaixo diz que o servidor só criaria treino "agora" e eu não consegui conferir. Se for assim, a importação falha e desfaz, sem estragar nada.
+- [ ] **Antes de importar o histórico inteiro** (web ou app): importe um arquivo com **1 treino** e confira no Histórico se a data veio certa. Nunca gravei no banco real. Pelo que está em `ERROS_CONHECIDOS.md` (#24), o dono pode gravar as datas dos próprios treinos, então deve funcionar; se vier a data de hoje, use "Desfazer a última importação" e me avise.
 - [ ] (01/12) Aquecimento na web agora é 40/60/80%, igual ao app (antes 50/70/85%). Se preferia o outro, avise.
 - [ ] (01/12) Testar "Enviar link" de um grupo (#578) quando a web estiver publicada.
 
@@ -23,13 +23,13 @@ Abra o **SQL Editor** e rode **nesta ordem** (todas aditivas e idempotentes; det
 - [ ] `docs/supabase/016_foto_no_post.sql` — foto do treino no post (libera #554)
 - [ ] `docs/supabase/017_superset_e_cadencia.sql` — supersérie e cadência na nuvem (#575, #581)
 - [ ] `docs/supabase/018_marca_da_serie.sql` — marca da série (aquecimento/drop/rest-pause/falha) e aquecimento fora dos recordes e do perfil (#603, #604). **Rodar depois da 012.** Leia antes: não foi testada em Postgres local.
-- [ ] (opcional) `015` — restaurar histórico de backup (#538); confira os nomes das colunas antes
+- ~~`015`~~ não é mais necessária: restaurar o histórico do backup (#538) já funciona pelo importador (1.7)
 - Depois de cada uma, me avise: eu ligo o código (web e Android) às colunas novas.
 
 ## 2. Web na Vercel (publicada em 07/12)
 No ar: https://gymtracker-web-zeta.vercel.app (projeto `gymtracker-web`; publicar de novo: `node web/scripts/publicar.cjs`). Não está ligada ao GitHub: a Vercel não tem acesso ao repositório do Vitor, então cada versão é enviada pelo script.
 - [ ] Entrar com a sua conta (eu não digito senha: só vi a tela de login e o modo demonstração no ar).
-- [ ] Antes de importar histórico (Mais → Importar), testar com 1 treino (item 0).
+- [ ] Antes de importar histórico (Mais → Importar: CSV ou backup JSON), testar com 1 treino (item 0).
 - [ ] No iPhone (Safari): Compartilhar → Adicionar à Tela de Início; conferir Início, registrar série, descanso com bip, compartilhar imagem.
 - [ ] Se for usar link de e-mail ou redefinir senha: no Supabase → Authentication → URL Configuration, acrescentar o endereço acima.
 
