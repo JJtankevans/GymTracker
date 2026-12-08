@@ -85,7 +85,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 |---|---|---|
 | Fila de séries sem rede (#596): guarda no aparelho, id gerado no cliente, envia ao voltar a rede — `web/src/offline.ts` | ❌ | Android: card #345 |
 | Importar CSV do Hevy/Strong (#589) — `web/src/importCsv.ts` e `importApply.ts` (Mais → Importar) | ❌ | Os treinos importados aparecem no Android por virem do banco; falta só a tela de importar |
-| Enviar treino por link `/?grupo=CÓDIGO` (#578) — `web/src/share.ts` | ❌ | Android não abre o link; o código continua valendo nos dois |
+| Enviar treino por link `/?grupo=CÓDIGO` (#578) — `web/src/share.ts` | ✅ | Android (07/12): App Link `/convite?grupo=CÓDIGO` (verificado no emulador, `assetlinks.json` publicado com a assinatura do APK debug). **Depende da migração 011**, que não está no banco |
 | Escolha de tema em lista com enxame de pixels (OriginKit, 07/12) — `web/src/screens/ThemeSelect.tsx` | ➖ | Enfeite de web (canvas); o Android tem a própria tela de temas com amostras |
 
 ## Teste automático de paridade (#532)

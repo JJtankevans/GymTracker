@@ -104,7 +104,10 @@ object LaunchActions {
 }
 
 @Composable
-fun GymTrackerNavHost(launchAction: String? = null, onActionConsumed: () -> Unit = {}) {
+fun GymTrackerNavHost(
+    launchAction: String? = null, onActionConsumed: () -> Unit = {},
+    inviteCode: String? = null, onInviteConsumed: () -> Unit = {}
+) {
     val navController = rememberNavController()
 
     NavHost(
@@ -161,6 +164,11 @@ fun GymTrackerNavHost(launchAction: String? = null, onActionConsumed: () -> Unit
                 }
             }
 
+            // Link de convite: como o atalho, só chega aqui com a pessoa entrada.
+            androidx.compose.runtime.LaunchedEffect(inviteCode) {
+                if (inviteCode != null) navController.navigate(Screen.MuscleGroups.route)
+            }
+
             HomeScreen(
                 onNavigateToMuscleGroups = {
                     navController.navigate(Screen.MuscleGroups.route)
@@ -200,6 +208,8 @@ fun GymTrackerNavHost(launchAction: String? = null, onActionConsumed: () -> Unit
 
         composable(Screen.MuscleGroups.route) {
             MuscleGroupScreen(
+                inviteCode = inviteCode,
+                onInviteConsumed = onInviteConsumed,
                 onNavigateToExercises = { groupId, groupName ->
                     navController.navigate(
                         Screen.Exercises.createRoute(groupId, groupName)

@@ -31,7 +31,7 @@ export function parseSharedExercises(raw: unknown): SharedExercise[] {
 // ───────────── convite por link (#578) ─────────────
 const INVITE = 'gt-invite'
 /** Endereço que abre o app já na importação deste código. */
-export const inviteLink = (code: string, base: string): string => `${base.replace(/[?#].*$/, '').replace(/\/$/, '')}/?grupo=${encodeURIComponent(normalizeCode(code))}`
+export const inviteLink = (code: string, base: string): string => `${base.replace(/[?#].*$/, '').replace(/\/$/, '')}/convite?grupo=${encodeURIComponent(normalizeCode(code))}`
 /** Código válido de um endereço (?grupo=), ou null. */
 export function codeFromSearch(search: string): string | null {
   const c = normalizeCode(new URLSearchParams(search).get('grupo') ?? '')
@@ -43,7 +43,7 @@ export function captureInvite(): string | null {
     const code = codeFromSearch(location.search)
     if (code) {
       localStorage.setItem(INVITE, code)
-      const u = new URL(location.href); u.searchParams.delete('grupo'); history.replaceState(null, '', u)
+      const u = new URL(location.href); u.searchParams.delete('grupo'); if (u.pathname === '/convite') u.pathname = '/'; history.replaceState(null, '', u)
     }
     return localStorage.getItem(INVITE)
   } catch { return null }
@@ -65,7 +65,7 @@ export async function lookupCode(code: string): Promise<SharedRoutine> {
   if (!c) throw new Error('Digite o código.')
   if (MOCK) return { code: c, name: 'Costas (demonstração)', color_hex: '#2196F3', exercises: [{ name: 'Remada Curvada', sets: 4, reps: 10 }, { name: 'Puxada Frontal', sets: 3, reps: 12 }], owner_username: 'Marina', imports: 3 }
   const { data, error } = await supabase.rpc('get_shared_routine', { p_code: c, p_count_import: false })
-  if (error) throw new Error(error.message)
+  if (error) throw new Error(/could not find the function/i.test(error.message) ? 'Compartilhar por código ainda não está ligado no servidor (falta uma atualização do banco).' : error.message)
   const row = (data as { code: string; name: string; color_hex: string; exercises: unknown; owner_username: string | null; imports: number }[] | null)?.[0]
   if (!row) throw new Error('Código não encontrado.')
   const exercises = parseSharedExercises(row.exercises)

@@ -3,7 +3,7 @@ import { buildSnapshot, codeFromSearch, inviteLink, normalizeCode, parseSharedEx
 
 describe('compartilhar treino', () => {
   it('monta e lê o link de convite (#578)', () => {
-    expect(inviteLink(' ab12cd34 ', 'https://x.app/')).toBe('https://x.app/?grupo=AB12CD34')
+    expect(inviteLink(' ab12cd34 ', 'https://x.app/')).toBe('https://x.app/convite?grupo=AB12CD34')
     expect(codeFromSearch(new URL(inviteLink('AB12CD34', 'https://x.app')).search)).toBe('AB12CD34')
     expect(codeFromSearch('?grupo=<script>')).toBeNull()
     expect(codeFromSearch('?mock')).toBeNull()

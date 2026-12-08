@@ -45,6 +45,8 @@ val availableColors = listOf(
 
 @Composable
 fun MuscleGroupScreen(
+    inviteCode: String? = null,
+    onInviteConsumed: () -> Unit = {},
     onNavigateToExercises: (String, String) -> Unit,
     onBack: () -> Unit = {},
     viewModel: MuscleGroupViewModel = koinViewModel()
@@ -90,6 +92,14 @@ fun MuscleGroupScreen(
         if (share.importedCount > 0) {
             viewModel.loadMuscleGroups()
             showImport = false
+        }
+    }
+    LaunchedEffect(inviteCode) {
+        if (inviteCode != null) {
+            shareVm.clearMessages()
+            showImport = true
+            shareVm.lookup(inviteCode)
+            onInviteConsumed()
         }
     }
     share.shared?.let { ShareCodeDialog(it, onDismiss = shareVm::closeShared) }

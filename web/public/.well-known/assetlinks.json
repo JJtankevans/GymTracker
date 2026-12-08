@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vitoroliveira.gymtracker",
+      "sha256_cert_fingerprints": ["8E:C8:5D:2E:44:FC:7E:D2:E0:27:AF:46:B7:48:55:5C:CD:80:33:4E:90:6B:3D:D6:E5:6E:68:90:7B:BB:AB:D4"]
+    }
+  }
+]

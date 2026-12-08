@@ -12,6 +12,7 @@ Escrito em 22/11/2026. Marque `[x]` conforme for fazendo. Tudo aqui precisa de v
 
 ## 1. Banco de dados (Supabase, projeto `ygbrrypyydxnuskrobeu`)
 Abra o **SQL Editor** e rode **nesta ordem** (todas aditivas e idempotentes; detalhes em `docs/MIGRACOES_PENDENTES.md`):
+- [ ] **`docs/supabase/011_compartilhar_treinos.sql` — o compartilhar treino por código NÃO funciona hoje** (07/12): o servidor responde que a função `get_shared_routine` não existe, apesar de o histórico dizer que a 011 foi rodada em 27/10. É idempotente. Sem ela não há como compartilhar nem importar (web e app), nem o link de convite.
 - [ ] `docs/supabase/013_medidas_corporais.sql` — medidas corporais na nuvem (libera #568 e as medidas na web)
 - [ ] `014` (RPE por série) — o SQL está em `MIGRACOES_PENDENTES.md`
 - [ ] **Storage:** criar o bucket **privado** `post_photos` (painel → Storage → New bucket, *Public* desligado)

@@ -33,6 +33,7 @@ fun Throwable.toUserMessage(fallback: String): String {
             "não autenticado" in text -> "Sua sessão expirou. Entre novamente."
 
         // Banco
+        "could not find the function" in text -> "Isso ainda não está ligado no servidor (falta uma atualização do banco)."
         "duplicate key" in text || "23505" in text || "already exists" in text ->
             "Já existe um item com esse nome."
         "violates foreign key" in text || "23503" in text ->
