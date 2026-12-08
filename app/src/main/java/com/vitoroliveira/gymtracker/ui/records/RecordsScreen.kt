@@ -108,7 +108,8 @@ private fun Summary(state: RecordsUiState, onOpenAchievements: (() -> Unit)? = n
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.EmojiEvents, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.tertiary)
             Spacer(Modifier.width(14.dp))
-            Column {
+            // a coluna fica com o espaço que sobra e o atalho vai embaixo do texto: ao lado, ele era espremido a uma letra por linha
+            Column(Modifier.weight(1f)) {
                 Text(
                     "${state.records.size} ${if (state.records.size == 1) "recorde" else "recordes"}",
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black,
@@ -119,10 +120,11 @@ private fun Summary(state: RecordsUiState, onOpenAchievements: (() -> Unit)? = n
                     else "Nenhum recorde novo nos últimos 30 dias",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
-            }
-            if (onOpenAchievements != null) {
-                Spacer(Modifier.weight(1f))
-                androidx.compose.material3.TextButton(onClick = onOpenAchievements) { Text("Conquistas ›", color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold) }
+                if (onOpenAchievements != null) {
+                    androidx.compose.material3.TextButton(onClick = onOpenAchievements, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                        Text("Conquistas ›", color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         }
     }

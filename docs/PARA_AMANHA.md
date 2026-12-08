@@ -3,7 +3,9 @@
 Escrito em 22/11/2026. Marque `[x]` conforme for fazendo. Tudo aqui precisa de você porque envolve conta, senha ou decisão; eu não consigo (ou não devo) fazer sozinho.
 
 ## 0. De 30/11 (primeiro)
-- [ ] Emulador gym35: entrar de novo no GymTracker (a sessão caiu) e conferir o cartão "Desafio de 30 dias" nas Conquistas
+- [x] Emulador logado e cartão "Desafio de 30 dias" conferido (07/12)
+- [ ] Instalar no celular o `APK/GymTracker-1.1-debug.apk` (instala por cima)
+- [ ] Juntar no `master`: o branch está 100+ commits à frente; o Vitor integra por pull request, então não fiz o merge. Abrir: https://github.com/JJtankevans/GymTracker/compare/master...claude/remover-leitura-notificacoes
 - [ ] (01/12) **Antes de importar o histórico inteiro pela web** (Mais → Importar, #589): importe um arquivo com **1 treino** e confira no Histórico se a data veio certa. Nunca gravei no banco real; o item 015 abaixo diz que o servidor só criaria treino "agora" e eu não consegui conferir. Se for assim, a importação falha e desfaz, sem estragar nada.
 - [ ] (01/12) Aquecimento na web agora é 40/60/80%, igual ao app (antes 50/70/85%). Se preferia o outro, avise.
 - [ ] (01/12) Testar "Enviar link" de um grupo (#578) quando a web estiver publicada.
