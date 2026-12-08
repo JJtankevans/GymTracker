@@ -4,7 +4,7 @@ Escrito em 22/11/2026. Marque `[x]` conforme for fazendo. Tudo aqui precisa de v
 
 ## 0. De 30/11 (primeiro)
 - [x] Emulador logado e cartão "Desafio de 30 dias" conferido (07/12)
-- [ ] Instalar no celular o `APK/GymTracker-1.2-debug.apk` (instala por cima)
+- [ ] Instalar no celular o `APK/GymTracker-1.3-debug.apk` (instala por cima)
 - [ ] (07/12, 1.2) Num treino de verdade, conferir: "Salvar como modelo" e depois iniciar por "Meus modelos"; botão "Ditar" na nota; "Foto com estatísticas" (arrastar a comparação); marcar esforço/cadência e olhar os cartões novos em Evolução
 - [ ] (07/12) Rodar a migração 011 (item 1): sem ela o convite por link abre o app, mas não acha o treino
 - [ ] (07/12) **Fila de séries sem internet** está pronta num branch separado (`claude/android-fila-offline`), fora do APK 1.2 porque mexe na gravação dos treinos e eu não pude testar num treino real. Para experimentar: gerar o APK desse branch, começar um treino com internet, ligar o modo avião, registrar 2 séries (aparece o aviso), desligar o modo avião e conferir no Histórico que entraram **uma vez só**. Se passar, eu junto.

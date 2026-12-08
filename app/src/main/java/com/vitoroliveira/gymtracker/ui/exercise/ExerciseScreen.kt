@@ -248,7 +248,7 @@ fun ExerciseScreenContent(
             text = {
                 Text(
                     if (group != null)
-                        "\"Tirar do grupo\" só remove o exercício de \"${group.name}\"" +
+                        "\"Tirar do grupo\" só remove o exercício de \"${com.vitoroliveira.gymtracker.ui.components.prettyGroupName(group.name)}\"" +
                             (if (otherGroups > 0) " (ele continua em mais $otherGroups ${if (otherGroups == 1) "grupo" else "grupos"})" else "") +
                             " e mantém o histórico.\n\n\"Apagar de vez\" apaga o exercício de todos os grupos junto com todas as séries registradas dele."
                     else
@@ -304,7 +304,7 @@ fun MuscleGroupFilterRow(
             FilterChip(
                 selected = selectedGroupId == group.id,
                 onClick = { onSelect(group.id) },
-                label = { Text(group.name) }
+                label = { Text(com.vitoroliveira.gymtracker.ui.components.prettyGroupName(group.name)) }
             )
         }
     }
@@ -443,7 +443,7 @@ fun ExerciseDialog(
                                     selectedGroupIds =
                                         if (id in selectedGroupIds) selectedGroupIds - id else selectedGroupIds + id
                                 },
-                                label = { Text(group.name) }
+                                label = { Text(com.vitoroliveira.gymtracker.ui.components.prettyGroupName(group.name)) }
                             )
                         }
                     }

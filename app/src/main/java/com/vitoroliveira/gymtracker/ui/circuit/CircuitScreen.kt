@@ -180,7 +180,7 @@ internal fun CircuitSetup(
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
-            Text(muscleGroupName ?: "Treino livre", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text(muscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: "Treino livre", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text(
                 "O app conta cada série, entra no descanso sozinho e aprende o seu ritmo. Você só toca pra corrigir.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
