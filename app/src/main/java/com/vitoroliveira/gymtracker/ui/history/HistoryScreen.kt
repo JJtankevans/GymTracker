@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import com.vitoroliveira.gymtracker.presentation.viewmodel.HistoryUiState
 import com.vitoroliveira.gymtracker.presentation.viewmodel.HistoryViewModel
 import com.vitoroliveira.gymtracker.presentation.viewmodel.WorkoutHistoryItem
+import com.vitoroliveira.gymtracker.presentation.workout.describeSets
+import com.vitoroliveira.gymtracker.presentation.workout.setsMatching
 import com.vitoroliveira.gymtracker.ui.theme.GymTrackerTheme
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
@@ -78,8 +80,16 @@ fun HistoryScreenContent(
         uiState.workouts.groupingBy { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it.muscleGroupName) }.eachCount()
             .entries.sortedByDescending { it.value }
     }
-    val shownWorkouts = remember(uiState.workouts, groupFilter) {
-        if (groupFilter.isEmpty()) uiState.workouts else uiState.workouts.filter { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it.muscleGroupName) in groupFilter }
+    // Busca por exercício: só os treinos que o têm, mostrando o que foi feito dele.
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    val found = remember(uiState.workouts, query) {
+        if (query.isBlank()) null else uiState.workouts.associate { it.workoutId to setsMatching(it.detail, query) }.filterValues { it.isNotEmpty() }
+    }
+    val shownWorkouts = remember(uiState.workouts, groupFilter, found) {
+        uiState.workouts.filter {
+            (groupFilter.isEmpty() || com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it.muscleGroupName) in groupFilter) &&
+                (found == null || it.workoutId in found)
+        }
     }
     // Ao sair da tela com um "Desfazer" ainda aberto, a exclusão pendente é concluída.
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { onCommitDelete() } }
@@ -125,6 +135,20 @@ fun HistoryScreenContent(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item(key = "heatmap") { TrainingHeatmap(calendar) }
+                    item(key = "search") {
+                        OutlinedTextField(
+                            value = query, onValueChange = { query = it.take(60) },
+                            label = { Text("Procurar exercício") },
+                            placeholder = { Text("supino, agachamento…") },
+                            singleLine = true, modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    if (found != null) item(key = "found") {
+                        Text(
+                            "${shownWorkouts.size} " + (if (shownWorkouts.size == 1) "treino" else "treinos") + " com “${query.trim()}”",
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     if (groupCounts.size > 1) item(key = "filters") {
                         com.vitoroliveira.gymtracker.ui.components.SeleniteChips(
                             labels = groupCounts.map { (name, count) -> "$name ($count)" },
@@ -139,6 +163,7 @@ fun HistoryScreenContent(
                     items(shownWorkouts, key = { it.workoutId }) { workout ->
                         WorkoutHistoryCard(
                             item = workout,
+                            matched = found?.get(workout.workoutId)?.let { describeSets(it) },
                             onClick = { onWorkoutClick(workout.workoutId, com.vitoroliveira.gymtracker.ui.components.prettyGroupName(workout.muscleGroupName)) },
                             onDelete = { onDeleteWorkout(workout.workoutId) }
                         )
@@ -150,7 +175,7 @@ fun HistoryScreenContent(
 }
 
 @Composable
-private fun WorkoutHistoryCard(item: WorkoutHistoryItem, onClick: () -> Unit, onDelete: () -> Unit) {
+private fun WorkoutHistoryCard(item: WorkoutHistoryItem, matched: String?, onClick: () -> Unit, onDelete: () -> Unit) {
     ThemedCard(onClick = onClick, onLongClick = onDelete, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -170,6 +195,7 @@ private fun WorkoutHistoryCard(item: WorkoutHistoryItem, onClick: () -> Unit, on
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (matched != null) Text(matched, style = MaterialTheme.typography.bodySmall)
             }
             Text(
                 item.durationMinutes?.takeIf { it in 1..MAX_PLAUSIBLE_MINUTES }?.let { formatDuration(it) } ?: "—",

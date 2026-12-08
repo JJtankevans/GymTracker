@@ -1015,10 +1015,10 @@ fun ExerciseWorkoutCard(
 }
 
 @Composable
-private fun EditSetDialog(
+internal fun EditSetDialog(
     set: WorkoutSet,
     onSave: (reps: Int, weightKg: Double) -> Unit,
-    onDelete: () -> Unit,
+    onDelete: (() -> Unit)?,
     onDismiss: () -> Unit
 ) {
     var reps by remember { mutableStateOf(set.reps.toString()) }
@@ -1055,7 +1055,7 @@ private fun EditSetDialog(
         },
         dismissButton = {
             Row {
-                TextButton(
+                if (onDelete != null) TextButton(
                     onClick = onDelete,
                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                 ) { Text("Apagar") }

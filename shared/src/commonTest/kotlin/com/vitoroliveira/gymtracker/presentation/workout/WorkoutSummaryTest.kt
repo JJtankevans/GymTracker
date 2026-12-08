@@ -111,4 +111,15 @@ class WorkoutSummaryTest {
         assertEquals("Sem conexão com a internet. Verifique sua rede e tente de novo.", vm.uiState.value.errorMessage)
         assertTrue(!vm.uiState.value.isSavingNotes)
     }
+
+    @Test fun corrigirSerieDeTreinoAntigoAtualizaListaEResumo() {
+        val repo = FakeWorkoutRepository().apply { history += workout; sets += set(1, 12, 40.0).copy(id = "s1") }
+        val vm = WorkoutDetailViewModel("w1", repo, FakeExerciseRepository())
+        vm.updateSet("s1", 10, 42.5)
+        assertEquals(10, repo.sets.single().reps)
+        assertEquals(425.0, vm.uiState.value.summary?.volumeKg)
+
+        vm.updateSet("s1", 0, 42.5)
+        assertEquals(10, repo.sets.single().reps)
+    }
 }

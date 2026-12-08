@@ -54,7 +54,7 @@ fun appModule(supabaseClient: SupabaseClient) = module {
     viewModel { ProfileViewModel(get(), get(), get(), get()) }
     viewModel { WorkoutViewModel(get(), get()) }
     viewModel { HomeViewModel(get(), get(), get(), get()) }
-    viewModel { HistoryViewModel(get(), get()) }
+    viewModel { HistoryViewModel(get(), get(), get()) }
     viewModel { com.vitoroliveira.gymtracker.presentation.records.RecordsViewModel(get(), get()) }
     viewModel { com.vitoroliveira.gymtracker.presentation.social.SocialViewModel(get()) }
     viewModel { com.vitoroliveira.gymtracker.presentation.achievements.AchievementsViewModel(get(), get(), get()) }

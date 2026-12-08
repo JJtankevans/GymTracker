@@ -3,6 +3,7 @@ package com.vitoroliveira.gymtracker.ui.workout
 import com.vitoroliveira.gymtracker.ui.theme.ThemedCard
 import com.vitoroliveira.gymtracker.ui.theme.ThemedScaffold
 import com.vitoroliveira.gymtracker.ui.theme.ThemedTopAppBar
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -52,6 +53,7 @@ fun WorkoutDetailScreen(
             context.startActivity(android.content.Intent.createChooser(send, "Compartilhar treino"))
         },
         onSaveNotes = viewModel::saveNotes,
+        onEditSet = viewModel::updateSet,
         onBack = onBack,
         onDismissError = viewModel::clearError
     )
@@ -64,11 +66,21 @@ fun WorkoutDetailScreenContent(
     groupName: String = "",
     onShare: () -> Unit = {},
     onSaveNotes: (String) -> Unit = {},
+    onEditSet: (setId: String, reps: Int, weightKg: Double) -> Unit = { _, _, _ -> },
     onBack: () -> Unit = {},
     onDismissError: () -> Unit = {}
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var editingNotes by remember { mutableStateOf(false) }
+    var editingSet by remember { mutableStateOf<WorkoutSet?>(null) }
+    editingSet?.let { set ->
+        EditSetDialog(
+            set = set,
+            onSave = { reps, kg -> set.id?.let { onEditSet(it, reps, kg) }; editingSet = null },
+            onDelete = null,
+            onDismiss = { editingSet = null }
+        )
+    }
 
     LaunchedEffect(uiState.errorMessage, uiState.successMessage) {
         (uiState.errorMessage ?: uiState.successMessage)?.let {
@@ -116,7 +128,7 @@ fun WorkoutDetailScreenContent(
                     }
                     if (uiState.exerciseGroups.isEmpty()) item(key = "empty") { EmptyDetailState(Modifier.fillMaxWidth()) }
                     items(uiState.exerciseGroups, key = { it.exerciseId }) { group ->
-                        ExerciseSetGroupCard(group)
+                        ExerciseSetGroupCard(group, onEditSet = { editingSet = it })
                     }
                 }
             }
@@ -125,7 +137,7 @@ fun WorkoutDetailScreenContent(
 }
 
 @Composable
-private fun ExerciseSetGroupCard(group: ExerciseSetGroup) {
+private fun ExerciseSetGroupCard(group: ExerciseSetGroup, onEditSet: (WorkoutSet) -> Unit) {
     ThemedCard(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(16.dp)) {
             Text(
@@ -142,15 +154,17 @@ private fun ExerciseSetGroupCard(group: ExerciseSetGroup) {
             }
             HorizontalDivider(Modifier.padding(vertical = 4.dp))
 
-            group.sets.forEach { set -> SetRow(set) }
+            group.sets.forEach { set -> SetRow(set, onClick = { onEditSet(set) }) }
         }
     }
 }
 
 @Composable
-private fun SetRow(set: WorkoutSet) {
+private fun SetRow(set: WorkoutSet, onClick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        modifier = Modifier.fillMaxWidth()
+            .clickable(onClickLabel = "Corrigir série", onClick = onClick)
+            .heightIn(min = 40.dp).padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text("${set.setNumber}", Modifier.weight(1f))

@@ -6,7 +6,9 @@ import com.vitoroliveira.gymtracker.presentation.toUserMessage
 import kotlin.coroutines.cancellation.CancellationException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.vitoroliveira.gymtracker.domain.repository.ExerciseRepository
 import com.vitoroliveira.gymtracker.domain.repository.MuscleGroupRepository
+import com.vitoroliveira.gymtracker.presentation.workout.HistorySet
 import com.vitoroliveira.gymtracker.domain.resolveGroupName
 import com.vitoroliveira.gymtracker.domain.repository.WorkoutRepository
 import kotlinx.coroutines.NonCancellable
@@ -26,7 +28,9 @@ data class WorkoutHistoryItem(
     val durationMinutes: Long?,
     /** Séries e volume do treino (null = ainda não carregou ou não disponível). */
     val sets: Int? = null,
-    val volumeKg: Double? = null
+    val volumeKg: Double? = null,
+    /** Séries com nome do exercício, para a busca. */
+    val detail: List<HistorySet> = emptyList()
 )
 
 /** Treino que saiu da lista mas ainda não foi apagado de verdade: dá tempo de desfazer. */
@@ -45,7 +49,9 @@ internal fun realDuration(w: WorkoutHistoryItem, setTimes: List<String>): Long? 
 
 class HistoryViewModel(
     private val workoutRepository: WorkoutRepository,
-    private val muscleGroupRepository: MuscleGroupRepository
+    private val muscleGroupRepository: MuscleGroupRepository,
+    /** Só para os nomes na busca por exercício; sem ele a lista funciona igual. */
+    private val exerciseRepository: ExerciseRepository? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HistoryUiState())
@@ -89,12 +95,20 @@ class HistoryViewModel(
                     if (e is CancellationException) throw e
                     emptyMap()
                 }
+                // nomes dos exercícios são outro extra (só a busca usa)
+                val names = try {
+                    exerciseRepository?.getAll().orEmpty().associate { it.id to it.name }
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    emptyMap()
+                }
                 val enriched = items.map { w ->
                     val s = stats[w.workoutId]
                     if (s == null) w else w.copy(
                         sets = s.size,
                         volumeKg = s.sumOf { it.reps * it.weightKg },
-                        durationMinutes = realDuration(w, s.mapNotNull { it.completedAt })
+                        durationMinutes = realDuration(w, s.mapNotNull { it.completedAt }),
+                        detail = s.mapNotNull { set -> names[set.exerciseId]?.let { HistorySet(it, set.reps, set.weightKg, set.completedAt) } }
                     )
                 }
 

@@ -85,6 +85,30 @@ class WorkoutDetailViewModel(
         }
     }
 
+    /** Corrige repetições e carga de uma série de um treino já feito. */
+    fun updateSet(setId: String, reps: Int, weightKg: Double) {
+        if (reps < 1 || weightKg < 0) {
+            _uiState.value = _uiState.value.copy(errorMessage = "Confira as repetições e o peso")
+            return
+        }
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(errorMessage = null)
+            try {
+                workoutRepository.updateSet(setId, reps, weightKg)
+                // muda só a série corrigida: o resto da tela continua como está
+                val groups = _uiState.value.exerciseGroups.map { g ->
+                    g.copy(sets = g.sets.map { if (it.id == setId) it.copy(reps = reps, weightKg = weightKg) else it })
+                }
+                _uiState.value = _uiState.value.copy(
+                    exerciseGroups = groups, summary = summarize(_uiState.value.workout, groups), successMessage = "Série corrigida"
+                )
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                _uiState.value = _uiState.value.copy(errorMessage = e.toUserMessage("Erro ao corrigir a série"))
+            }
+        }
+    }
+
     /** Salva a anotação do treino; texto vazio apaga. */
     fun saveNotes(text: String) {
         val clean = text.trim().takeIf { it.isNotEmpty() }
