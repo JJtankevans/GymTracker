@@ -60,7 +60,8 @@ supabase-realtime       = { module = "io.github.jan-tennert.supabase:realtime-kt
 supabase-storage        = { module = "io.github.jan-tennert.supabase:storage-kt" }
 
 # --- Ktor engines ---
-ktor-client-android     = { module = "io.ktor:ktor-client-android",  version.ref = "ktor" }
+# OkHttp no Android: o motor "android" fechava a conexão na linha principal ao cancelar e derrubava o app
+ktor-client-okhttp      = { module = "io.ktor:ktor-client-okhttp",   version.ref = "ktor" }
 ktor-client-darwin      = { module = "io.ktor:ktor-client-darwin",   version.ref = "ktor" }
 ktor-client-core        = { module = "io.ktor:ktor-client-core",     version.ref = "ktor" }
 
