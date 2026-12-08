@@ -167,6 +167,18 @@ export function exerciseSessions(items: HistItem[], name: string, limit = 6): Ex
   return out
 }
 
+/** Séries de cada treino cujo exercício contém [query] (sem acento nem maiúscula); só entram treinos com alguma. */
+export function setsMatching(items: HistItem[], query: string): Map<string, { reps: number; kg: number }[]> {
+  const q = fold(query.trim())
+  const out = new Map<string, { reps: number; kg: number }[]>()
+  if (!q) return out
+  for (const w of items) {
+    const mine = w.sets.filter((s) => fold(s.exercise?.name ?? '').includes(q)).sort((a, b) => a.completed_at.localeCompare(b.completed_at))
+    if (mine.length) out.set(w.id, mine.map((s) => ({ reps: s.reps, kg: Number(s.weight_kg) })))
+  }
+  return out
+}
+
 /** "10×40 · 10×40 · 8×42,5", juntando séries iguais seguidas: "2× 10×40 · 8×42,5". */
 export function describeSets(sets: { reps: number; kg: number }[]): string {
   const groups: { reps: number; kg: number; n: number }[] = []

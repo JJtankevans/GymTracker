@@ -1,4 +1,4 @@
-import { describeSets, exerciseSessions } from './insights'
+import { describeSets, exerciseSessions, setsMatching } from './insights'
 import { describe, expect, it } from 'vitest'
 import { bandRecords, compareWorkouts, estimateKcal, heatmap, historyCsv, imbalances, plateaus, searchHistory } from './insights'
 import type { HistItem } from './data'
@@ -138,6 +138,11 @@ describe('últimas vezes de um exercício (#849)', () => {
     expect(s.map((x) => x.workoutId)).toEqual(['b', 'a'])
     expect(s[0]).toMatchObject({ bestKg: 42.5, volume: 1140 })
     expect(exerciseSessions(items, 'supino reto', 1)).toHaveLength(1)
+  })
+  it('procura por parte do nome, sem acento', () => {
+    expect([...setsMatching(items, 'rosc').keys()]).toEqual(['b', 'c'])
+    expect(setsMatching(items, 'SUPINO').get('b')).toHaveLength(3)
+    expect(setsMatching(items, '  ').size).toBe(0)
   })
   it('junta séries iguais seguidas', () => {
     expect(describeSets(exerciseSessions(items, 'Supino Reto')[0].sets)).toBe('2 séries de 10 × 40 kg · 8 × 42,5 kg')

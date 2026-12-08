@@ -42,6 +42,7 @@ try {
   await page.getByRole('button', { name: 'Finalizar' }).first().click(); await screen('confirmar fim')
   await page.getByRole('button', { name: 'Finalizar' }).last().click(); await screen('resumo do treino')
   for (const t of ['Histórico', 'Grupos', 'Mais']) { await tab(t); await screen(t) }
+  await tab('Histórico'); await page.getByLabel('Procurar exercício').fill('triceps'); await page.getByText(/treinos? com/).waitFor(); await screen('Histórico: procurando exercício')
   for (const sub of ['Evolução', 'Recordes', 'Conquistas', 'Ferramentas', 'Feed', 'Análises', 'Importar']) {
     await tab('Início'); await tab('Mais')
     const item = page.locator('button.card', { hasText: sub }).first()

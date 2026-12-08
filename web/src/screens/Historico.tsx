@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { GooeyConfirm } from '../fx/GooeyConfirm'
 import { deleteWorkout, loadHistory, loadWorkoutNote, NOTES_MAX, saveWorkoutNote, updateSet, type HistItem } from '../data'
 import { SetLine } from './SetLine'
+import { describeSets, setsMatching } from '../insights'
 import { dayKey, formatKg, prettyGroupName, realDurationMinutes, weekStart } from '../rules'
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('pt-BR')
@@ -58,6 +59,7 @@ export function Historico() {
   const [items, setItems] = useState<HistItem[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [picked, setPicked] = useState<string[]>([])
+  const [query, setQuery] = useState('')
   const toggle = (g: string) => setPicked((p) => (p.includes(g) ? p.filter((x) => x !== g) : [...p, g]))
   const [open, setOpen] = useState<HistItem | null>(null)
   const [confirmDel, setConfirmDel] = useState(false)
@@ -130,21 +132,25 @@ export function Historico() {
     )
   }
 
-  const shown = picked.length === 0 ? items : items.filter((w) => picked.includes(nameOf(w)))
+  const found = query.trim() ? setsMatching(items, query) : null
+  const shown = items.filter((w) => (picked.length === 0 || picked.includes(nameOf(w))) && (!found || found.has(w.id)))
   return (
     <>
       <div className="title">Histórico</div>
       <Heatmap items={items} />
+      <label className="field"><span className="label">Procurar exercício</span><input type="search" value={query} placeholder="supino, agachamento…" onChange={(e) => setQuery(e.target.value)} /></label>
       <div className="chips" aria-label="Filtrar por grupo (pode escolher vários)">
         <button className={'chip' + (picked.length === 0 ? ' on' : '')} aria-pressed={picked.length === 0} onClick={() => setPicked([])}>Todos ({items.length})</button>
         {groups.map(([g, n]) => <button key={g} className={'chip' + (picked.includes(g) ? ' on' : '')} aria-pressed={picked.includes(g)} onClick={() => toggle(g)}>{g} ({n})</button>)}
       </div>
-      {shown.length === 0 && <div className="card muted">Nenhum treino por aqui ainda.</div>}
+      {found && <div className="muted num" role="status">{shown.length} {shown.length === 1 ? 'treino' : 'treinos'} com “{query.trim()}”</div>}
+      {shown.length === 0 && <div className="card muted">{found || picked.length ? 'Nenhum treino com esse filtro.' : 'Nenhum treino por aqui ainda.'}</div>}
       {shown.map((w) => (
         <button key={w.id} className="card row" style={{ textAlign: 'left', width: '100%' }} onClick={() => setOpen(w)}>
           <span className="grow" style={{ minWidth: 0 }}>
             <b style={{ display: 'block' }}>{nameOf(w)}</b>
             <span className="muted num">{fmtDate(w.started_at)} · {w.sets.length} séries · {fmtVol(volumeOf(w))}</span>
+            {found && <span className="num" style={{ display: 'block' }}>{describeSets(found.get(w.id)!)}</span>}
           </span>
           <b className="num">{durationOf(w) ? `${durationOf(w)}min` : '—'}</b>
         </button>
