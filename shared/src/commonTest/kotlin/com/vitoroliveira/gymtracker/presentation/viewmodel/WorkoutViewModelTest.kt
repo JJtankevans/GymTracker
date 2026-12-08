@@ -1,5 +1,7 @@
 package com.vitoroliveira.gymtracker.presentation.viewmodel
 
+import com.vitoroliveira.gymtracker.data.model.WorkoutSet
+import com.vitoroliveira.gymtracker.data.model.Workout
 import com.vitoroliveira.gymtracker.data.model.Exercise
 import com.vitoroliveira.gymtracker.data.model.ExerciseBaseline
 import kotlinx.coroutines.Dispatchers
@@ -178,6 +180,19 @@ class WorkoutViewModelTest {
         assertFalse(workouts.finished, "treino vazio não pode ser fechado como concluído")
         assertEquals(null, s.activeWorkout)
         assertEquals(null, s.summary)
+    }
+
+    @Test fun resumoComparaComAUltimaVezDoGrupo() {
+        exercises.exercises = listOf(supino.copy(groupIds = listOf("g1")))
+        workouts.history += Workout(id = "antes", muscleGroupId = "g1", startedAt = "2020-01-02T10:00:00Z")
+        workouts.setsByWorkout["antes"] = listOf(WorkoutSet(workoutId = "antes", exerciseId = "e1", setNumber = 1, reps = 10, weightKg = 40.0))
+        val vm = vm()
+        vm.startWorkout("g1")
+        vm.addSet("e1", 10, 50.0)
+        vm.finishWorkout()
+        val versus = assertNotNull(assertNotNull(vm.uiState.value.summary).versus)
+        assertEquals(25, versus.percent)
+        assertEquals(1, versus.up.size)
     }
 
     @Test fun finalizarGeraResumo() {

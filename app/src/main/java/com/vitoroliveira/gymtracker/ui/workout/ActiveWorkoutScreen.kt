@@ -1,5 +1,7 @@
 package com.vitoroliveira.gymtracker.ui.workout
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -1091,12 +1093,13 @@ fun WorkoutSummaryDialog(summary: WorkoutSummary, onDone: () -> Unit, onShare: (
         onDismissRequest = { },
         title = { Text("Treino concluído!") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SummaryRow("Duração", "${summary.durationMinutes} min")
                 SummaryRow("Exercícios", summary.exercisesWorked.toString())
                 SummaryRow("Séries", summary.totalSets.toString())
                 SummaryRow("Repetições", summary.totalReps.toString())
                 SummaryRow("Volume total", formatVolume(summary.totalVolumeKg))
+                VersusLastBlock(summary)
                 // #355: o treino vira uma imagem vertical nas cores do tema, pronta para Stories/WhatsApp
                 OutlinedButton(
                     onClick = {
@@ -1125,6 +1128,40 @@ fun WorkoutSummaryDialog(summary: WorkoutSummary, onDone: () -> Unit, onShare: (
         confirmButton = { Button(onClick = onDone) { Text("Concluir") } },
         dismissButton = onShare?.let { share -> { TextButton(onClick = share) { Text("Compartilhar") } } }
     )
+}
+
+/** "Comparado com 01/12": volume, o que subiu e o que caiu (mesmo texto da web). */
+@Composable
+private fun VersusLastBlock(summary: WorkoutSummary) {
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    if (summary.firstOfGroup) Text("Primeiro treino deste grupo: da próxima vez eu comparo com este.", color = muted, style = MaterialTheme.typography.bodySmall)
+    val v = summary.versus ?: return
+    HorizontalDivider()
+    Text("Comparado com ${v.date}", style = MaterialTheme.typography.labelMedium, color = muted)
+    val percent = v.percent
+    Text(
+        when {
+            percent == null -> formatVolume(v.volume)
+            percent == 0 -> "Mesmo volume"
+            else -> (if (percent > 0) "+" else "") + "$percent% de volume"
+        },
+        fontWeight = FontWeight.Bold
+    )
+    Text("${formatVolume(v.before)} → ${formatVolume(v.volume)}", color = muted, style = MaterialTheme.typography.bodySmall)
+    if (v.up.isNotEmpty()) {
+        Text("▲ Subiu", color = muted, style = MaterialTheme.typography.labelMedium)
+        v.up.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+    }
+    if (v.down.isNotEmpty()) {
+        Text("▼ Caiu", color = muted, style = MaterialTheme.typography.labelMedium)
+        v.down.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+    }
+    val rest = listOfNotNull(
+        v.same.takeIf { it > 0 }?.let { "$it " + if (it > 1) "iguais" else "igual" },
+        v.fresh.takeIf { it > 0 }?.let { "$it " + if (it > 1) "novos" else "novo" },
+        v.skipped.takeIf { it > 0 }?.let { "$it " + (if (it > 1) "que ficaram" else "que ficou") + " de fora" }
+    )
+    if (rest.isNotEmpty()) Text(rest.joinToString(" · "), color = muted, style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable

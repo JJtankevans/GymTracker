@@ -1,4 +1,4 @@
-import { describeSets, exerciseSessions, nextProgression, type ExerciseSession } from '../insights'
+import { describeSets, exerciseSessions, nextProgression, type ExerciseSession, versusLast, type VersusLast } from '../insights'
 import { SetLine } from './SetLine'
 import { Safe } from './Safe'
 import { warmupFor } from '../tools'
@@ -37,6 +37,7 @@ function useNow(ms = 1000) {
 }
 
 interface Summary { group: string | null; minutes: number; exercises: number; sets: number; reps: number; volume: number }
+interface Versus extends VersusLast { date: string }
 
 import { PendingSets } from './PendingSets'
 
@@ -51,6 +52,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   const [last, setLast] = useState<Record<string, LastPerf>>({})
   const [sets, setSets] = useState<SetRow[]>([])
   const [summary, setSummary] = useState<Summary | null>(null)
+  const [versus, setVersus] = useState<Versus | 'first' | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const [restEnd, setRestEnd] = useState<number>(() => Number(localStorage.getItem('gt-rest-end') ?? 0))
@@ -177,6 +179,25 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
     try { await shareCard(spec, 'gymtracker_treino.png') } catch (e) { if ((e as Error).name !== 'AbortError') setError((e as Error).message) }
   }
 
+  /** Compara com a última vez do mesmo grupo. É um extra: sem internet (ou em treino livre) o resumo fica como está. */
+  async function compare(done: Workout, real: SetRow[]) {
+    setVersus(null)
+    if (!done.muscle_group_id) return
+    try {
+      const history = await loadHistory()
+      const before = history.find((w) => w.id !== done.id && w.muscle_group_id === done.muscle_group_id && w.started_at < done.started_at && w.sets.length > 0)
+      if (!before) { setVersus('first'); return }
+      const names = new Map(exercises.map((e) => [e.id, e.name]))
+      setVersus({
+        date: new Date(before.started_at).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+        ...versusLast(
+          before.sets.map((s) => ({ exercise: s.exercise?.name ?? 'Exercício', reps: s.reps, kg: Number(s.weight_kg) })),
+          real.map((s) => ({ exercise: names.get(s.exercise_id) ?? 'Exercício', reps: s.reps, kg: Number(s.weight_kg) })),
+        ),
+      })
+    } catch { /* sem histórico: sem comparação */ }
+  }
+
   async function finish() {
     if (!workout) return
     try {
@@ -192,6 +213,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
       })
       setConfirmEnd(false)
       setState('summary')
+      void compare(workout, real)
     } catch (e) { setError((e as Error).message) }
   }
 
@@ -247,6 +269,23 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
           <div key={k} className="row" style={{ padding: '6px 0' }}><span className="grow muted">{k}</span><b className="num">{v}</b></div>
         ))}
       </div>
+      {versus === 'first' && <div className="card muted">Primeiro treino deste grupo: da próxima vez eu comparo com este.</div>}
+      {versus && versus !== 'first' && (
+        <div className="card" aria-live="polite">
+          <div className="label">Comparado com {versus.date}</div>
+          <p className="num" style={{ margin: '4px 0 8px' }}>
+            <b>{versus.percent === null ? `${formatKg(versus.volume)} kg` : versus.percent === 0 ? 'Mesmo volume' : `${versus.percent > 0 ? '+' : ''}${versus.percent}% de volume`}</b>
+            <span className="muted"> · {formatKg(versus.before)} → {formatKg(versus.volume)} kg</span>
+          </p>
+          {versus.up.length > 0 && <><div className="muted">▲ Subiu</div>{versus.up.map((l) => <div key={l} className="num">{l}</div>)}</>}
+          {versus.down.length > 0 && <><div className="muted" style={{ marginTop: 6 }}>▼ Caiu</div>{versus.down.map((l) => <div key={l} className="num">{l}</div>)}</>}
+          {(versus.same > 0 || versus.fresh > 0 || versus.skipped > 0) && (
+            <p className="muted" style={{ margin: '6px 0 0' }}>
+              {[versus.same && `${versus.same} ${versus.same > 1 ? 'iguais' : 'igual'}`, versus.fresh && `${versus.fresh} novo${versus.fresh > 1 ? 's' : ''}`, versus.skipped && `${versus.skipped} ${versus.skipped > 1 ? 'que ficaram' : 'que ficou'} de fora`].filter(Boolean).join(' · ')}
+            </p>
+          )}
+        </div>
+      )}
       <button className="btn block" onClick={shareSummary}>Compartilhar imagem</button>
       {summarySpec() && <PhotoShare spec={{ ...summarySpec()!, stats: summarySpec()!.stats.filter((_, i) => i !== 2) }} />}
       <button className="btn primary block" onClick={() => { setWorkout(null); onDone() }}>Concluir</button>

@@ -337,3 +337,42 @@ export function intensityByWeek(items: HistItem[], rpe: Record<string, number>, 
 
 /** Fadiga acumulada: as duas últimas semanas com RPE médio ≥ 8,5. */
 export const fatigued = (w: IntensityWeek[]): boolean => w.length >= 2 && w.slice(-2).every((x) => x.avgRpe !== null && x.avgRpe >= 8.5)
+
+// ───────── #853 comparado com a última vez ─────────
+export interface DoneSet { exercise: string; reps: number; kg: number }
+export interface VersusLast {
+  volume: number; before: number
+  /** variação do volume em % (null se da outra vez não houve carga) */
+  percent: number | null
+  up: string[]; down: string[]
+  same: number; fresh: number; skipped: number
+}
+
+/** Melhor série de cada exercício: pela força estimada (Epley); sem carga, pelas repetições. */
+function bestByExercise(sets: DoneSet[]) {
+  const score = (s: DoneSet) => (s.kg > 0 ? (s.reps <= 1 ? s.kg : s.kg * (1 + s.reps / 30)) : s.reps)
+  const best = new Map<string, { s: DoneSet; score: number }>()
+  for (const s of sets) {
+    const cur = best.get(s.exercise)
+    if (!cur || score(s) > cur.score) best.set(s.exercise, { s, score: score(s) })
+  }
+  return best
+}
+
+export function versusLast(before: DoneSet[], now: DoneSet[]): VersusLast {
+  const total = (l: DoneSet[]) => l.reduce((a, s) => a + s.reps * s.kg, 0)
+  const text = (s: DoneSet) => (s.kg > 0 ? `${String(s.kg).replace('.', ',')} kg × ${s.reps}` : `${s.reps} reps`)
+  const a = bestByExercise(before), b = bestByExercise(now)
+  const out: VersusLast = { volume: total(now), before: total(before), percent: null, up: [], down: [], same: 0, fresh: 0, skipped: 0 }
+  if (out.before > 0) out.percent = Math.round(((out.volume - out.before) / out.before) * 100)
+  for (const [name, cur] of b) {
+    const old = a.get(name)
+    if (!old) { out.fresh++; continue }
+    const line = `${name}: ${text(old.s)} → ${text(cur.s)}`
+    if (cur.score > old.score * 1.005) out.up.push(line)
+    else if (cur.score < old.score * 0.995) out.down.push(line)
+    else out.same++
+  }
+  out.skipped = [...a.keys()].filter((n) => !b.has(n)).length
+  return out
+}

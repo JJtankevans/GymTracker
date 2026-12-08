@@ -75,7 +75,9 @@ class FakeWorkoutRepository : WorkoutRepository {
         return workoutSet.copy(id = "s${nextId++}").also { sets += it }
     }
 
-    override suspend fun getSetsForWorkout(workoutId: String) = sets.toList()
+    /** séries de treinos antigos, quando o teste precisa separar */
+    val setsByWorkout = mutableMapOf<String, List<WorkoutSet>>()
+    override suspend fun getSetsForWorkout(workoutId: String) = setsByWorkout[workoutId] ?: sets.toList()
     var progression: Map<String, List<ExerciseProgression>> = emptyMap()
     var progressionCalls = 0
     override suspend fun getProgressionForExercise(exerciseId: String): List<ExerciseProgression> {

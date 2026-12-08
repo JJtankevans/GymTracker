@@ -1,4 +1,4 @@
-import { describeSets, exerciseSessions, setsMatching } from './insights'
+import { describeSets, exerciseSessions, setsMatching, versusLast } from './insights'
 import { describe, expect, it } from 'vitest'
 import { bandRecords, compareWorkouts, estimateKcal, heatmap, historyCsv, imbalances, plateaus, searchHistory } from './insights'
 import type { HistItem } from './data'
@@ -146,5 +146,21 @@ describe('últimas vezes de um exercício (#849)', () => {
   })
   it('junta séries iguais seguidas', () => {
     expect(describeSets(exerciseSessions(items, 'Supino Reto')[0].sets)).toBe('2 séries de 10 × 40 kg · 8 × 42,5 kg')
+  })
+})
+
+describe('comparado com a última vez', () => {
+  const s = (exercise: string, reps: number, kg: number) => ({ exercise, reps, kg })
+  it('diz o que subiu, caiu, ficou igual e mudou', () => {
+    const r = versusLast(
+      [s('Supino', 10, 40), s('Crucifixo', 12, 14), s('Flexão', 15, 0), s('Tríceps', 10, 20)],
+      [s('Supino', 10, 42.5), s('Crucifixo', 10, 14), s('Flexão', 15, 0), s('Remada', 8, 30)],
+    )
+    expect(r.up).toEqual(['Supino: 40 kg × 10 → 42,5 kg × 10'])
+    expect(r.down).toEqual(['Crucifixo: 14 kg × 12 → 14 kg × 10'])
+    expect([r.same, r.fresh, r.skipped, r.before, r.volume, r.percent]).toEqual([1, 1, 1, 768, 805, 5])
+  })
+  it('sem carga antes não inventa porcentagem', () => {
+    expect(versusLast([s('Flexão', 10, 0)], [s('Flexão', 12, 0)]).percent).toBeNull()
   })
 })

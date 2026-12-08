@@ -32,7 +32,7 @@ try {
   const tab = (name) => page.locator('.tab', { hasText: name }).click()
   await screen('Início')
   await tab('Treino'); await screen('Treino: escolha do grupo')
-  await page.locator('button.card').first().click(); await screen('Treino aberto')
+  await page.locator('button.card', { hasText: /Peito/ }).first().click(); await screen('Treino aberto')
   await page.getByRole('button', { name: /Registrar série 1/ }).first().click(); await screen('série registrada')
   await page.locator('.set-edit').first().click(); await page.locator('form').getByLabel('Reps').first().fill('7'); await screen('corrigindo a série')
   await page.locator('form').filter({ hasText: 'Peso (kg)' }).getByRole('button', { name: 'Salvar' }).click(); await page.locator('.set-edit', { hasText: '7 reps' }).waitFor(); await screen('série corrigida')
@@ -40,7 +40,8 @@ try {
   if (await past.count()) { await past.click(); await screen('últimas vezes aberto') } else console.log('       (demonstração sem histórico do exercício: "Últimas vezes" não apareceu)')
   if (process.env.SHOT && await past.count()) await page.locator('.card').filter({ has: past }).last().screenshot({ path: `${process.env.SHOT}-${scheme}.png` })
   await page.getByRole('button', { name: 'Finalizar' }).first().click(); await screen('confirmar fim')
-  await page.getByRole('button', { name: 'Finalizar' }).last().click(); await screen('resumo do treino')
+  await page.getByRole('button', { name: 'Finalizar' }).last().click(); await page.getByText(/Comparado com/).waitFor(); await screen('resumo do treino')
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-resumo-${scheme}.png`, fullPage: true })
   for (const t of ['Histórico', 'Grupos', 'Mais']) { await tab(t); await screen(t) }
   await tab('Histórico'); await page.getByLabel('Procurar exercício').fill('triceps'); await page.getByText(/treinos? com/).waitFor(); await screen('Histórico: procurando exercício')
   for (const sub of ['Evolução', 'Recordes', 'Conquistas', 'Ferramentas', 'Feed', 'Análises', 'Importar']) {

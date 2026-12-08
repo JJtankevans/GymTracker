@@ -1,5 +1,9 @@
 package com.vitoroliveira.gymtracker.presentation.viewmodel
 
+import com.vitoroliveira.gymtracker.presentation.workout.VersusLast
+import com.vitoroliveira.gymtracker.presentation.workout.versusLast
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vitoroliveira.gymtracker.data.model.Exercise
@@ -48,7 +52,10 @@ data class WorkoutSummary(
     val totalVolumeKg: Double,
     val exercisesWorked: Int,
     /** Nomes dos exercícios em que bateu recorde de carga. */
-    val newRecords: List<String>
+    val newRecords: List<String>,
+    /** Comparação com a última vez do mesmo grupo; chega depois do resumo (null em treino livre ou sem internet). */
+    val versus: VersusLast? = null,
+    val firstOfGroup: Boolean = false
 )
 
 data class WorkoutUiState(
@@ -396,6 +403,7 @@ class WorkoutViewModel(
                     isWorkoutFinished = true,
                     summary = buildSummary(finalState)
                 )
+                finalState.activeWorkout?.let { compareWithLast(it, finalState) }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 _uiState.value = _uiState.value.copy(
@@ -404,6 +412,34 @@ class WorkoutViewModel(
                 )
             }
         }
+    }
+
+    /** Compara com a última vez do mesmo grupo. É um extra: se falhar, o resumo fica como está. */
+    private fun compareWithLast(done: Workout, state: WorkoutUiState) {
+        val group = done.muscleGroupId ?: return
+        viewModelScope.launch {
+            try {
+                val older = workoutRepository.getHistory()
+                    .filter { w -> w.id != done.id && w.muscleGroupId == group && w.startedAt.let { it != null && (done.startedAt == null || it < done.startedAt!!) } }
+                    .sortedByDescending { it.startedAt }
+                var versus: VersusLast? = null
+                for (w in older.take(3)) {
+                    val sets = workoutRepository.getSetsForWorkout(w.id ?: continue)
+                    if (sets.isEmpty()) continue
+                    versus = versusLast(shortDate(w.startedAt!!), sets, state.completedSets, state.exercises.mapNotNull { e -> e.id?.let { it to e.name } }.toMap())
+                    break
+                }
+                val summary = _uiState.value.summary ?: return@launch
+                _uiState.value = _uiState.value.copy(summary = summary.copy(versus = versus, firstOfGroup = older.isEmpty()))
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+            }
+        }
+    }
+
+    private fun shortDate(iso: String): String {
+        val d = runCatching { kotlin.time.Instant.parse(iso).toLocalDateTime(TimeZone.currentSystemDefault()).date }.getOrNull() ?: return ""
+        return "${d.dayOfMonth.toString().padStart(2, '0')}/${d.monthNumber.toString().padStart(2, '0')}"
     }
 
     /** Apaga o treino aberto (ex.: circuito encerrado sem nenhuma série). Chama [onDone] quando terminar. */

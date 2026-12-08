@@ -96,6 +96,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | "Últimas vezes" do exercício dentro do cartão do treino (#849) | ✅ | O Android tem a tela de detalhe do exercício |
 | Botão "Usar" na sugestão de carga (#850) | ✅ | O Android já tinha o chip de sugestão |
 | Procurar exercício no Histórico, com as séries de cada treino (#852) | ✅ | Campo "Procurar exercício" no Histórico (`HistorySearch.kt`), 08/12. Compila e testa; não visto em aparelho |
+| Resumo do treino compara com a última vez do mesmo grupo (#853) | ✅ | `VersusLast.kt` (08/12), mesmas regras da web. Não visto em aparelho |
 
 ## Teste automático de paridade (#532)
 `web/src/parity.test.ts` passa as mesmas entradas pelas regras da web e do `:shared` (aquecimento, anilhas, tabela de 1RM, Epley, reconhecimento dos 4 básicos, níveis de força, variações, equipamento, sequência, duração real, treino esquecido, próximo grupo, desequilíbrio, platô, descarga, recordes por faixa, calorias e supersérie). Respostas em `docs/paridade/casos.json`; o Kotlin é gerado (`ParidadeWebTest.kt`). Mudou uma regra: `GERAR_PARIDADE=1 npx vitest run src/parity.test.ts` e depois `tools/run-shared-tests.ps1`.
