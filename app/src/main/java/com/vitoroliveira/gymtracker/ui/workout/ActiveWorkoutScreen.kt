@@ -201,7 +201,8 @@ fun ActiveWorkoutScreen(
                 context.startActivity(android.content.Intent.createChooser(send, "Compartilhar treino"))
             },
             onBack = onBack,
-            onAddExercises = onAddExercises
+            onAddExercises = onAddExercises,
+            topSlot = { PendingSetsNotice() }
         )
         // explosão de confete ao bater recorde de carga
         RecordCelebration(uiState.recordBursts)

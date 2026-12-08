@@ -44,10 +44,13 @@ class MainActivity : ComponentActivity() {
             GymTrackerTheme(spec = AppThemes.byId(themeId), intensity = intensity) {
                 androidx.compose.runtime.CompositionLocalProvider(
                     com.vitoroliveira.gymtracker.ui.components.LocalBodyData provides bodyData
-                ) { GymTrackerNavHost(
-                    launchAction = launchAction, onActionConsumed = { launchAction = null },
-                    inviteCode = inviteCode, onInviteConsumed = { inviteCode = null }
-                ) }
+                ) {
+                    com.vitoroliveira.gymtracker.ui.workout.PendingSetsSync()
+                    GymTrackerNavHost(
+                        launchAction = launchAction, onActionConsumed = { launchAction = null },
+                        inviteCode = inviteCode, onInviteConsumed = { inviteCode = null }
+                    )
+                }
             }
         }
     }

@@ -34,7 +34,12 @@ fun appModule(supabaseClient: SupabaseClient) = module {
     single<AuthRepository> { AuthRepositoryImpl(get()) }
     single<MuscleGroupRepository> { MuscleGroupRepositoryImpl(get()) }
     single<ExerciseRepository> { ExerciseRepositoryImpl(get()) }
-    single<WorkoutRepository> { WorkoutRepositoryImpl(get()) }
+    // com um lugar para guardar a fila (a plataforma fornece), séries registradas sem rede são enviadas depois
+    single<WorkoutRepository> {
+        val remote = WorkoutRepositoryImpl(get())
+        val queue = getOrNull<com.vitoroliveira.gymtracker.data.repository.SetQueueStore>()
+        if (queue == null) remote else com.vitoroliveira.gymtracker.data.repository.OfflineSetRepository(remote, queue)
+    }
     single<ProfileRepository> { ProfileRepositoryImpl(get()) }
     single<com.vitoroliveira.gymtracker.presentation.body.BodyCloud> { com.vitoroliveira.gymtracker.data.repository.BodyCloudImpl(get()) }
     single<com.vitoroliveira.gymtracker.domain.repository.SocialRepository> {

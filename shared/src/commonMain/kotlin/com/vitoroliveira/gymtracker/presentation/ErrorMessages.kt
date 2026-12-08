@@ -32,6 +32,9 @@ fun Throwable.toUserMessage(fallback: String): String {
         "jwt expired" in text || "refresh_token" in text || "not authenticated" in text ||
             "não autenticado" in text -> "Sua sessão expirou. Entre novamente."
 
+        // Fila sem rede: a mensagem já vem pronta
+        "esperando a internet" in text -> message.orEmpty()
+
         // Banco
         "could not find the function" in text -> "Isso ainda não está ligado no servidor (falta uma atualização do banco)."
         "duplicate key" in text || "23505" in text || "already exists" in text ->

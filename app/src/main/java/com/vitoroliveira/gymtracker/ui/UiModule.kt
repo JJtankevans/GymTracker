@@ -15,6 +15,7 @@ import org.koin.dsl.module
 
 /** Dependências que só existem no app Android (precisam de Context). */
 val uiModule = module {
+    single<com.vitoroliveira.gymtracker.data.repository.SetQueueStore> { com.vitoroliveira.gymtracker.ui.workout.PrefsSetQueueStore(androidContext()) }
     single { ThemePreferences(androidContext()) }
     single { com.vitoroliveira.gymtracker.ui.exercise.CatalogPrefs(androidContext()) }
     single<TimingStore> { PrefsTimingStore(androidContext()) }
