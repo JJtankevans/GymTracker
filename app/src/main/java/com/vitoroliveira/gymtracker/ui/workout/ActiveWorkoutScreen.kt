@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.workout
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -797,7 +798,7 @@ fun ExerciseWorkoutCard(
                     Text(
                         "Novo recorde de carga!",
                         style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.tertiaryText,
                         fontWeight = FontWeight.Bold
                     )
                 }

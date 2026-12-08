@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.social
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -351,7 +352,7 @@ private fun GroupCard(g: SocialGroup, mine: Boolean, isOwner: Boolean, onAction:
                 )
             }
             when {
-                mine && isOwner -> Text("Dono", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary)
+                mine && isOwner -> Text("Dono", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiaryText)
                 mine -> OutlinedButton(onAction) { Text("Sair") }
                 else -> Button(onAction) { Text("Entrar") }
             }
@@ -389,7 +390,7 @@ private fun ChallengeCard(item: ChallengeItem, onClick: () -> Unit, onJoin: () -
                         item.groupName?.let { append(" · $it") }
                     },
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (item.status == ChallengeStatus.ACTIVE) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (item.status == ChallengeStatus.ACTIVE) MaterialTheme.colorScheme.tertiaryText else MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             if (item.joined) Text("Participando", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)

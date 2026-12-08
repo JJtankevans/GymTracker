@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.records
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -161,7 +162,7 @@ private fun RecordCard(r: RecordRow, state: RecordsUiState) {
                 r.improvementKg?.takeIf { it > 0 }?.let {
                     Text(
                         "+${formatKg(it)} kg sobre o recorde anterior",
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiaryText
                     )
                 }
             }
@@ -171,7 +172,7 @@ private fun RecordCard(r: RecordRow, state: RecordsUiState) {
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black,
                     color = MaterialTheme.colorScheme.primary
                 )
-                if (recent) Text("NOVO", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary, fontWeight = FontWeight.Bold)
+                if (recent) Text("NOVO", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiaryText, fontWeight = FontWeight.Bold)
             }
         }
     }
