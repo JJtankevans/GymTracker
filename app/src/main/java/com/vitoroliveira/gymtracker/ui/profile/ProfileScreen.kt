@@ -56,6 +56,8 @@ fun ProfileScreen(
     val context = LocalContext.current
     val exportVm: com.vitoroliveira.gymtracker.presentation.workout.ExportViewModel = koinViewModel()
     val export by exportVm.state.collectAsState()
+    var showImport by remember { mutableStateOf(false) }
+    if (showImport) ImportCsvDialog { showImport = false }
     // CSV pronto: salva e abre o compartilhar; erro vira mensagem na tela
     // Restaurar catálogo: escolhe o arquivo JSON no seletor do sistema (sem pedir permissão de armazenamento)
     val restorePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -109,7 +111,8 @@ fun ProfileScreen(
         isExporting = export.isExporting,
         onExport = exportVm::export,
         onBackup = exportVm::backup,
-        onRestore = { restorePicker.launch(arrayOf("application/json", "*/*")) }
+        onRestore = { restorePicker.launch(arrayOf("application/json", "*/*")) },
+        onImport = { showImport = true }
     )
 }
 
@@ -155,7 +158,8 @@ fun ProfileScreenContent(
     isExporting: Boolean = false,
     onExport: () -> Unit = {},
     onBackup: () -> Unit = {},
-    onRestore: () -> Unit = {}
+    onRestore: () -> Unit = {},
+    onImport: () -> Unit = {}
 ) {
     var weeklyGoal by remember(uiState.profile) {
         mutableStateOf(uiState.profile?.weeklyGoal ?: 3)
@@ -354,6 +358,8 @@ fun ProfileScreenContent(
                             onExport,
                             enabled = !isExporting
                         )
+                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                        ProfileRow(Icons.Default.Backup, "Importar de outro app", "Planilha CSV do Hevy ou do Strong", onImport)
                     }
                 }
 
