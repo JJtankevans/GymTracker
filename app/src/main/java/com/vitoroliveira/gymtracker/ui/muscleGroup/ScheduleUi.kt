@@ -54,6 +54,10 @@ fun ScheduleDialog(
                     "O grupo do dia aparece primeiro ao iniciar o treino. Dias sem grupo são descanso.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                TrainingReminderRow(hasDays = plan.isNotEmpty())
+                // mudou a agenda: o próximo aviso muda junto
+                val reminderContext = androidx.compose.ui.platform.LocalContext.current
+                androidx.compose.runtime.LaunchedEffect(plan) { TrainingReminder.schedule(reminderContext) }
                 WEEKDAY_LABELS.forEachIndexed { i, label ->
                     val day = i + 1
                     Column(Modifier.fillMaxWidth()) {
@@ -62,7 +66,7 @@ fun ScheduleDialog(
                             FilterChip(selected = plan[day] == null, onClick = { onSet(day, null) }, label = { Text("Descanso") })
                             groups.forEach { g ->
                                 val id = g.id ?: return@forEach
-                                FilterChip(selected = plan[day] == id, onClick = { onSet(day, id) }, label = { Text(g.name) })
+                                FilterChip(selected = plan[day] == id, onClick = { onSet(day, id) }, label = { Text(com.vitoroliveira.gymtracker.ui.components.prettyGroupName(g.name)) })
                             }
                         }
                     }
