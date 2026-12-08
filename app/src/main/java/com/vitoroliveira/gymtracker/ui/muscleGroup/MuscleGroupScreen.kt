@@ -1,5 +1,9 @@
 package com.vitoroliveira.gymtracker.ui.muscleGroup
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.filled.Star
 import com.vitoroliveira.gymtracker.ui.theme.ThemedCard
 import com.vitoroliveira.gymtracker.ui.theme.ThemedScaffold
@@ -37,6 +41,13 @@ import kotlinx.datetime.toLocalDateTime
 import org.koin.compose.viewmodel.koinViewModel
 
 // Cores disponíveis para o usuário escolher
+// nomes para o leitor de tela
+private val COLOR_NAMES = mapOf(
+    "#F44336" to "vermelho", "#E91E63" to "rosa", "#9C27B0" to "roxo", "#3F51B5" to "índigo",
+    "#2196F3" to "azul", "#00BCD4" to "ciano", "#4CAF50" to "verde", "#FF9800" to "laranja",
+    "#FF5722" to "laranja escuro", "#607D8B" to "cinza azulado", "#795548" to "marrom", "#6200EE" to "violeta"
+)
+
 val availableColors = listOf(
     "#F44336", "#E91E63", "#9C27B0", "#3F51B5",
     "#2196F3", "#00BCD4", "#4CAF50", "#FF9800",
@@ -514,7 +525,8 @@ fun ColorPickerItem(
             .padding(if (isSelected) 3.dp else 0.dp)
             .clip(CircleShape)
             .background(color)
-            .clickable { onClick() }
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = "Cor " + (COLOR_NAMES[hex.uppercase()] ?: hex) }
     )
 }
 
