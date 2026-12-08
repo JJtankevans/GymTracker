@@ -84,7 +84,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
 | Fila de séries sem rede (#596): guarda no aparelho, id gerado no cliente, envia ao voltar a rede — `web/src/offline.ts` | 🔎 | Android: pronto no branch `claude/android-fila-offline` (07/12, 9 testes); falta testar num treino real antes de juntar |
-| Importar CSV do Hevy/Strong (#589) — `web/src/importCsv.ts` e `importApply.ts` (Mais → Importar) | ✅ | 1.6: Perfil → Importar de outro app (mesmas regras; testes no :shared). 🔎 não aberto em aparelho |
+| Importar CSV do Hevy/Strong (#589) — `web/src/importCsv.ts` e `importApply.ts` (Mais → Importar) | ✅ | 1.6: Perfil → Importar histórico (CSV; 1.7 também o backup JSON, #538). 🔎 não aberto em aparelho |
 | Enviar treino por link `/?grupo=CÓDIGO` (#578) — `web/src/share.ts` | ✅ | Android (07/12): App Link `/convite?grupo=CÓDIGO` (verificado no emulador, `assetlinks.json` publicado com a assinatura do APK debug). **Depende da migração 011**, que não está no banco |
 | Escolha de tema em lista com enxame de pixels (OriginKit, 07/12) — `web/src/screens/ThemeSelect.tsx` | ➖ | Enfeite de web (canvas); o Android tem a própria tela de temas com amostras |
 

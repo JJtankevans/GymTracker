@@ -10,7 +10,14 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 data class CsvSet(val exercise: String, val reps: Int, val kg: Double, val warmup: Boolean)
-data class CsvWorkout(val startedAtMs: Long, val finishedAtMs: Long, val title: String, val sets: List<CsvSet>)
+data class CsvWorkout(
+    val startedAtMs: Long,
+    val finishedAtMs: Long,
+    val title: String,
+    val sets: List<CsvSet>,
+    /** Grupo do treino (só o backup do próprio app traz). */
+    val groupName: String? = null
+)
 data class CsvFile(
     val source: String,
     /** null = o arquivo não diz a unidade da carga: a pessoa escolhe. */

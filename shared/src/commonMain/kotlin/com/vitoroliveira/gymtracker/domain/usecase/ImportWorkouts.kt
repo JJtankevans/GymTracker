@@ -40,7 +40,9 @@ class ImportWorkouts(private val repo: ImportRepository) {
         match: Map<String, String>,
         newId: () -> String,
         remember: (List<String>) -> Unit,
-        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+        /** nome do grupo normalizado → id, para o treino voltar no grupo certo. */
+        groups: Map<String, String> = emptyMap()
     ): ImportResult {
         val me = repo.userId() ?: throw IllegalStateException("Sessão expirada. Entre de novo.")
         val have = repo.startsBetween(iso(file.workouts.first().startedAtMs - 60_000), iso(file.workouts.last().startedAtMs + 60_000))
@@ -81,7 +83,7 @@ class ImportWorkouts(private val repo: ImportRepository) {
             remember(done + batchIds)
             try {
                 // já nasce finalizado: o feed só publica quando um treino é finalizado por atualização, então nada vai para lá
-                repo.insertWorkouts(batch.map { (w, id) -> ImportWorkoutRow(id, me, iso(w.startedAtMs), iso(w.finishedAtMs), w.title.ifBlank { null }) })
+                repo.insertWorkouts(batch.map { (w, id) -> ImportWorkoutRow(id, me, iso(w.startedAtMs), iso(w.finishedAtMs), w.title.ifBlank { null }, w.groupName?.let { groups[normName(it)] }) })
                 repo.insertSets(rows)
             } catch (e: Exception) {
                 // vale também se a tela fechar no meio: apaga o lote antes de sair

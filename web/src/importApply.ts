@@ -76,6 +76,10 @@ export async function importWorkouts(file: CsvFile, match: Record<string, string
   if (created.size) await must(supabase.from('exercises').insert([...created.values()]))
   out.exercises = created.size
 
+  // grupo do treino (backup do próprio app): volta no grupo de mesmo nome, se existir
+  const groups = new Map<string, string>()
+  if (list.some((w) => w.group)) for (const g of await must<Existing[]>(supabase.from('muscle_groups').select('id,name').limit(PAGE))) groups.set(normName(g.name), g.id)
+
   const done: string[] = []
   for (let i = 0; i < list.length; i += BATCH) {
     const batch = list.slice(i, i + BATCH).map((w) => ({ w, id: crypto.randomUUID() }))
@@ -93,7 +97,7 @@ export async function importWorkouts(file: CsvFile, match: Record<string, string
     remember([...done, ...batchIds]) // antes de gravar: o que ficar pela metade ainda pode ser desfeito
     try {
       // já nasce finalizado: o feed só publica quando um treino é finalizado por atualização, então nada vai para lá
-      await must(supabase.from('workouts').insert(batch.map(({ w, id }) => ({ id, profile_id, started_at: w.startedAt, finished_at: w.finishedAt, notes: w.title || null }))))
+      await must(supabase.from('workouts').insert(batch.map(({ w, id }) => ({ id, profile_id, started_at: w.startedAt, finished_at: w.finishedAt, notes: w.title || null, muscle_group_id: (w.group && groups.get(normName(w.group))) || null }))))
       await must(supabase.from('workout_sets').insert(rows.map((r) => r.row)))
     } catch (e) {
       const cleanup = await supabase.from('workouts').delete().in('id', batchIds).select('id')

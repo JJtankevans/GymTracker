@@ -20,7 +20,8 @@ data class ImportWorkoutRow(
     @SerialName("profile_id") val profileId: String,
     @SerialName("started_at") val startedAt: String,
     @SerialName("finished_at") val finishedAt: String,
-    val notes: String?
+    val notes: String?,
+    @SerialName("muscle_group_id") val muscleGroupId: String?
 )
 
 @Serializable

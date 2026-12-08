@@ -46,6 +46,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.vitoroliveira.gymtracker.domain.repository.ExerciseRepository
+import com.vitoroliveira.gymtracker.domain.repository.MuscleGroupRepository
+import com.vitoroliveira.gymtracker.presentation.importcsv.historyFromBackup
+import com.vitoroliveira.gymtracker.presentation.importcsv.normName
 import com.vitoroliveira.gymtracker.domain.usecase.ImportWorkouts
 import com.vitoroliveira.gymtracker.presentation.importcsv.CsvFile
 import com.vitoroliveira.gymtracker.presentation.importcsv.autoMatch
@@ -101,10 +104,12 @@ fun ImportCsvDialog(onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     val importWorkouts: ImportWorkouts = koinInject()
     val exercises: ExerciseRepository = koinInject()
+    val muscleGroups: MuscleGroupRepository = koinInject()
 
     var file by remember { mutableStateOf<CsvFile?>(null) }
     var fileName by remember { mutableStateOf("") }
     var mine by remember { mutableStateOf(listOf<Pair<String, String>>()) }
+    var groups by remember { mutableStateOf(mapOf<String, String>()) }
     var match by remember { mutableStateOf(mapOf<String, String>()) }
     var pounds by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -126,10 +131,12 @@ fun ImportCsvDialog(onDismiss: () -> Unit) {
             try {
                 val (name, parsed) = withContext(Dispatchers.IO) {
                     val (n, text) = context.readCsv(uri)
-                    n to parseWorkoutCsv(text)
+                    // JSON = backup do próprio app; o resto é planilha de outro app
+                    n to if (text.trimStart().startsWith("{")) historyFromBackup(text) else parseWorkoutCsv(text)
                 }
                 mine = exercises.getAll().mapNotNull { e -> e.id?.let { it to e.name } }.sortedBy { it.second.lowercase() }
                 match = autoMatch(parsed, mine)
+                groups = if (parsed.workouts.any { it.groupName != null }) muscleGroups.getAll().mapNotNull { g -> g.id?.let { normName(g.name) to it } }.toMap() else emptyMap()
                 fileName = name
                 file = parsed
             } catch (e: Exception) { fail(e) }
@@ -146,7 +153,8 @@ fun ImportCsvDialog(onDismiss: () -> Unit) {
                     match,
                     newId = { UUID.randomUUID().toString() },
                     remember = { ImportStore.remember(context, it) },
-                    onProgress = { done, total -> message = "Gravando $done de $total treinos…" }
+                    onProgress = { done, total -> message = "Gravando $done de $total treinos…" },
+                    groups = groups
                 )
                 r.warmupSetIds.forEach { FlagStore.put(context, it, SetFlag.WARMUP) }
                 message = listOfNotNull(
@@ -183,15 +191,15 @@ fun ImportCsvDialog(onDismiss: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Importar de outro app", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    Text("Importar histórico", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                     IconButton(onClick = onDismiss, enabled = !busy) { Icon(Icons.Default.Close, "Fechar") }
                 }
-                Text("Planilha CSV exportada pelo Hevy ou pelo Strong. Nada do que já existe é alterado.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("CSV do Hevy ou do Strong, ou o backup JSON do GymTracker. Nada do que já existe é alterado.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 OutlinedButton(
-                    onClick = { picker.launch(arrayOf("text/csv", "text/comma-separated-values", "text/*", "application/vnd.ms-excel", "application/octet-stream")) },
+                    onClick = { picker.launch(arrayOf("application/json", "text/csv", "text/comma-separated-values", "text/*", "application/vnd.ms-excel", "application/octet-stream")) },
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Escolher arquivo CSV") }
+                ) { Text("Escolher arquivo") }
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
                 if (message.isNotEmpty()) Text(message)
@@ -203,7 +211,7 @@ fun ImportCsvDialog(onDismiss: () -> Unit) {
                     val sets = current.workouts.sumOf { it.sets.size }
                     ThemedCard(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Text("$fileName · planilha do ${current.source}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(fileName + if (current.source == "GymTracker") " · backup do GymTracker" else " · planilha do ${current.source}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text("${plural(current.workouts.size, "treino", "treinos")} · ${plural(sets, "série", "séries")}", style = MaterialTheme.typography.titleMedium)
                             val left = if (current.skipped > 0) " · ${plural(current.skipped, "linha ficou", "linhas ficaram")} de fora (cardio, descanso ou sem repetições)" else ""
                             Text("De ${day(current.workouts.first().startedAtMs)} a ${day(current.workouts.last().startedAtMs)}$left", color = MaterialTheme.colorScheme.onSurfaceVariant)

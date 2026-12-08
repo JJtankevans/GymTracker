@@ -359,7 +359,7 @@ fun ProfileScreenContent(
                             enabled = !isExporting
                         )
                         HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                        ProfileRow(Icons.Default.Backup, "Importar de outro app", "Planilha CSV do Hevy ou do Strong", onImport)
+                        ProfileRow(Icons.Default.Backup, "Importar histórico", "CSV do Hevy/Strong ou o backup do GymTracker", onImport)
                     }
                 }
 

@@ -116,6 +116,14 @@ class ImportCsvTest {
         assertEquals("meu", repo.sets.single().exerciseId)
     }
 
+    @Test fun treinoVoltaNoGrupoDeMesmoNome() = runTest {
+        val repo = FakeImport()
+        var n = 0
+        val file = parseWorkoutCsv(strong, utc).let { f -> f.copy(workouts = f.workouts.map { it.copy(groupName = "PEITO ") }) }
+        ImportWorkouts(repo)(file, emptyMap(), { "id${++n}" }, {}, groups = mapOf("peito" to "g1"))
+        assertEquals("g1", repo.workouts.single().muscleGroupId)
+    }
+
     @Test fun loteQueFalhaEApagadoInteiro() = runTest {
         val linhas = (1..25).joinToString("\n") { "A,\"$it Jan 2025, 10:00\",Squat,100,5" }
         val repo = FakeImport(failSetsOnCall = 2)
