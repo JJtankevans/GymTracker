@@ -151,6 +151,15 @@ fun NextWorkoutCard(state: HomeUiState, a: HomeActions) {
                 Spacer(Modifier.height(2.dp))
                 Text(name ?: "Escolher treino", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black, color = cs.onPrimary)
                 if (name != null) Text((if (state.suggestedFromSchedule) "Da sua agenda semanal" else "Sugerido pela sua rotação") + " · toque para começar", style = MaterialTheme.typography.bodySmall, color = cs.onPrimary.copy(alpha = 0.75f))
+                // treino do dia: o que vem pela frente e com quanto (#854)
+                if (name != null && state.planGroupId == id && state.plan.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    state.plan.take(4).forEach { l ->
+                        val kg = l.weightKg?.let { " · ${com.vitoroliveira.gymtracker.ui.utils.formatKg(it)} kg" }.orEmpty()
+                        Text("${l.name}  ${l.sets}×${l.reps}$kg", style = MaterialTheme.typography.bodySmall, color = cs.onPrimary, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    }
+                    if (state.plan.size > 4) Text("+ ${state.plan.size - 4}", style = MaterialTheme.typography.bodySmall, color = cs.onPrimary.copy(alpha = 0.75f))
+                }
             }
             Icon(Icons.Default.PlayArrow, contentDescription = "Iniciar", tint = cs.onPrimary, modifier = Modifier.size(40.dp))
         }

@@ -13,6 +13,8 @@ import com.vitoroliveira.gymtracker.domain.repository.MuscleGroupRepository
 import com.vitoroliveira.gymtracker.domain.resolveGroupName
 import com.vitoroliveira.gymtracker.presentation.workout.settleIfStale
 import com.vitoroliveira.gymtracker.presentation.workout.suggestNextGroup
+import com.vitoroliveira.gymtracker.presentation.workout.PlanLine
+import com.vitoroliveira.gymtracker.presentation.workout.dailyPlan
 import com.vitoroliveira.gymtracker.domain.repository.ProfileRepository
 import com.vitoroliveira.gymtracker.domain.repository.WorkoutRepository
 import kotlinx.coroutines.async
@@ -57,6 +59,9 @@ data class HomeUiState(
     val suggestedGroupName: String? = null,
     /** true quando o grupo sugerido vem da agenda semanal de hoje (e não da rotação). */
     val suggestedFromSchedule: Boolean = false,
+    /** Treino do dia: prévia do grupo [planGroupId] com as cargas sugeridas (#854). */
+    val plan: List<PlanLine> = emptyList(),
+    val planGroupId: String? = null,
     /** id → nome de todos os grupos (a tela cruza com a agenda de hoje). */
     val groupNames: Map<String, String> = emptyMap(),
     /** Treino iniciado e ainda não finalizado (para o aviso "Retomar" da Home). */
@@ -81,7 +86,8 @@ class HomeViewModel(
     private val workoutRepository: WorkoutRepository,
     private val profileRepository: ProfileRepository,
     private val muscleGroupRepository: MuscleGroupRepository,
-    private val socialRepository: com.vitoroliveira.gymtracker.domain.repository.SocialRepository? = null
+    private val socialRepository: com.vitoroliveira.gymtracker.domain.repository.SocialRepository? = null,
+    private val exerciseRepository: com.vitoroliveira.gymtracker.domain.repository.ExerciseRepository? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -131,9 +137,11 @@ class HomeViewModel(
                 val monday = today.minus(today.dayOfWeek.ordinal, kotlinx.datetime.DateTimeUnit.DAY)
                 val lastMonday = monday.minus(7, kotlinx.datetime.DateTimeUnit.DAY)
                 var weekSets = 0
+                var recent = emptyList<com.vitoroliveira.gymtracker.data.model.RecentSet>()
                 val volumes = try {
                     val since = (Clock.System.now() - 84.days).toString()
                     val raw = workoutRepository.getSetsSince(since)
+                    recent = raw
                     val pts = raw.mapNotNull { s -> parseLocalDate(s.workouts?.startedAt)?.let { it to s.reps * s.weightKg } }
                     weekSets = pts.count { it.first >= monday }
                     val v = com.vitoroliveira.gymtracker.presentation.body.weeklyVolumes(pts, today)
@@ -141,6 +149,14 @@ class HomeViewModel(
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     null
+                }
+                val nextId = suggestNextGroup(muscleGroups, history)
+                // a prévia é um extra: sem ela o cartão continua levando ao treino
+                val plan = try {
+                    nextId?.let { id -> exerciseRepository?.getByMuscleGroup(id)?.let { dailyPlan(it, recent) } }.orEmpty()
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    emptyList()
                 }
                 val lastDate = lastWorkout?.let { parseLocalDate(it.startedAt) }
                 val lastWorkoutGroupName = lastWorkout?.resolveGroupName(muscleGroups.associateBy { it.id })
@@ -152,9 +168,11 @@ class HomeViewModel(
                     streakDays = streakDays,
                     weeklyHistory = weeklyHistory,
                     totalWorkouts = history.size,
-                    suggestedGroupId = suggestNextGroup(muscleGroups, history),
+                    suggestedGroupId = nextId,
+                    plan = plan,
+                    planGroupId = nextId,
                     groupNames = muscleGroups.mapNotNull { g -> g.id?.let { it to g.name } }.toMap(),
-                    suggestedGroupName = suggestNextGroup(muscleGroups, history)?.let { id -> muscleGroups.firstOrNull { it.id == id }?.name },
+                    suggestedGroupName = nextId?.let { id -> muscleGroups.firstOrNull { it.id == id }?.name },
                     pendingFollowRequests = pendingFollows,
                     weekVolumeKg = volumes?.last(),
                     prevWeekVolumeKg = volumes?.getOrNull(volumes.size - 2) ?: 0.0,
