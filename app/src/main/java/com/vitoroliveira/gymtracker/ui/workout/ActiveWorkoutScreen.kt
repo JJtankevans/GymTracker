@@ -175,6 +175,14 @@ fun ActiveWorkoutScreen(
         }
     }
     DisposableEffect(Unit) { onDispose { restNotifier.cancel() } }
+    // botões da notificação do descanso: somar 30 s ou pular
+    LaunchedEffect(viewModel) {
+        RestActions.events.collect { action ->
+            val t = viewModel.uiState.value.timerState
+            if (t.totalSeconds <= 0) return@collect
+            if (action == RestActions.SKIP) viewModel.cancelTimer() else viewModel.startTimer(t.remainingSeconds + action)
+        }
+    }
 
     androidx.compose.foundation.layout.Box {
         ActiveWorkoutScreenContent(

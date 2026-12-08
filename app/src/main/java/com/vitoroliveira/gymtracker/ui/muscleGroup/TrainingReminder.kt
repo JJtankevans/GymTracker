@@ -87,6 +87,8 @@ object TrainingReminder {
 
     fun show(context: Context) {
         if (!enabled(context) || trainedToday(context)) return
+        // a agenda pode ter mudado (ou sido apagada ao sair da conta) depois de o alarme ser marcado
+        if (today().dayOfWeek.ordinal + 1 !in PrefsScheduleStore(context).load().keys) return
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(NotificationChannel(CHANNEL, "Lembrete de treino", NotificationManager.IMPORTANCE_DEFAULT))
@@ -140,7 +142,7 @@ fun TrainingReminderRow(hasDays: Boolean) {
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Lembrar nos dias com treino", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            StretchSwitch(checked = on, onCheckedChange = { toggle(it) })
+            StretchSwitch(checked = on, onCheckedChange = { toggle(it) }, label = "Lembrar nos dias com treino")
         }
         if (on) TextButton(onClick = {
             TimePickerDialog(context, { _, h, m -> hour = h; minute = m; TrainingReminder.set(context, true, h, m) }, hour, minute, true).show()

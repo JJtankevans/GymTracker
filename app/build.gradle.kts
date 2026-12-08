@@ -15,8 +15,8 @@ android {
         applicationId         = "com.vitoroliveira.gymtracker"
         minSdk                = 26
         targetSdk             = 36
-        versionCode           = 4
-        versionName           = "1.3"
+        versionCode           = 6
+        versionName           = "1.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         val localProperties = Properties().apply {
@@ -92,7 +92,7 @@ dependencies {
     implementation(libs.koin.compose)
     implementation(libs.koin.compose.viewmodel)
 
-    implementation(libs.ktor.client.android)
+    implementation(libs.ktor.client.okhttp)
     implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.androidx.core.ktx)

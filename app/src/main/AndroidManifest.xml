@@ -30,6 +30,9 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <receiver
+            android:name=".ui.workout.RestActionReceiver"
+            android:exported="false" />
         <!-- Lembrete de treino: dispara no horário e é reagendado ao ligar o aparelho ou atualizar o app. -->
         <receiver
             android:name=".ui.muscleGroup.TrainingReminderReceiver"

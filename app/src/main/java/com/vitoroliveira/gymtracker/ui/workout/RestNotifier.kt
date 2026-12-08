@@ -70,6 +70,8 @@ class RestNotifier(context: Context) {
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setTimeoutAfter(remainingSeconds * 1000L + 1500L)
             .setContentIntent(openApp())
+            .addAction(0, "+${RestActions.ADD_SECONDS} s", RestActions.pending(app, RestActions.ADD_SECONDS))
+            .addAction(0, "Pular", RestActions.pending(app, RestActions.SKIP))
             .build()
         post(ID, n)
     }

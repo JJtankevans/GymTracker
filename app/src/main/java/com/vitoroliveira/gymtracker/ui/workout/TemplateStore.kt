@@ -14,8 +14,10 @@ object TemplateStore {
     private const val PREFS = "gymtracker_templates"
     private const val ALL = "all"
 
-    /** Modelo escolhido na tela de iniciar, esperando o treino ser criado. */
+    /** Modelo escolhido na tela de iniciar, esperando o treino ser criado. Vale por 1 minuto: se o início falhar, não pega outro treino. */
     var pendingId: String? = null
+        set(value) { field = value; pendingAt = System.currentTimeMillis() }
+    private var pendingAt = 0L
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -71,6 +73,7 @@ object TemplateStore {
     fun forWorkout(context: Context, workoutId: String?, groupId: String?): WorkoutTemplate? {
         if (workoutId == null) return null
         val all = load(context)
+        if (pendingId != null && System.currentTimeMillis() - pendingAt > 60_000) pendingId = null
         val chosen = pendingId?.let { id -> all.firstOrNull { it.id == id && it.groupId == groupId } }
         if (chosen != null) {
             pendingId = null

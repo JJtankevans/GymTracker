@@ -42,6 +42,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.max
@@ -199,7 +201,7 @@ private class Lens {
 
 /** Interruptor do app: toque alterna; segurar e arrastar leva o botão, que assenta no lado mais próximo. */
 @Composable
-fun StretchSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun StretchSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: String? = null) {
     val cs = MaterialTheme.colorScheme
     val context = LocalContext.current
     val reduced = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
@@ -273,6 +275,8 @@ fun StretchSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier
     Box(
         modifier
             .size(width = 52.dp, height = 48.dp)
+            // o texto ao lado não pertence ao interruptor: sem isto o leitor de tela anuncia só "interruptor"
+            .semantics { if (label != null) contentDescription = label }
             .alpha(if (enabled) 1f else 0.4f)
             .toggleable(value = checked, enabled = enabled, role = Role.Switch, interactionSource = interaction, indication = null, onValueChange = { change(it) })
             .pointerInput(enabled) {

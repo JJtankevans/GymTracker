@@ -492,7 +492,7 @@ fun BodyDataDialog(profile: BodyProfile, onSave: (BodyProfile) -> Unit, onDismis
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("Perguntar meu peso ao iniciar cada treino", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(ask, { ask = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(ask, { ask = it }, label = "Perguntar meu peso ao iniciar cada treino")
                 }
             }
         },
