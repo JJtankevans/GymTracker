@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.workout
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import android.content.Context
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +45,6 @@ fun PendingSetsNotice() {
     if (count == 0) return
     Text(
         "$count ${if (count == 1) "série guardada" else "séries guardadas"} no aparelho, ainda não enviadas. O app tenta de novo sozinho.",
-        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.fillMaxWidth()
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiaryText, modifier = Modifier.fillMaxWidth()
     )
 }
