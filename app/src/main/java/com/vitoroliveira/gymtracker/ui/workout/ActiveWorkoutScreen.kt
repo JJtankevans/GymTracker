@@ -147,6 +147,7 @@ fun ActiveWorkoutScreen(
     val ongoingNotifier = remember { WorkoutOngoingNotifier(context) }
     LaunchedEffect(uiState.activeWorkout?.id, uiState.summary != null) {
         val w = uiState.activeWorkout
+        if (uiState.summary != null) com.vitoroliveira.gymtracker.ui.muscleGroup.TrainingReminder.markTrainedToday(context)
         if (w != null && uiState.summary == null) ongoingNotifier.show(w.startedAt, muscleGroupName) else if (uiState.summary != null || uiState.isDiscarded) ongoingNotifier.cancel()
     }
     var askedNotificationPermission by rememberSaveable { mutableStateOf(false) }

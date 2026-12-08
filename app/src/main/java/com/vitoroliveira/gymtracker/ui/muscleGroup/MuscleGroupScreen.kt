@@ -309,7 +309,7 @@ fun MuscleGroupScreenContent(
             onDismissRequest = { groupToDelete = null },
             title = { Text("Remover grupo") },
             text = {
-                Text("Deseja remover o grupo \"${group.name}\"? Os exercícios associados não serão deletados.")
+                Text("Deseja remover o grupo \"${com.vitoroliveira.gymtracker.ui.components.prettyGroupName(group.name)}\"? Os exercícios associados não serão deletados.")
             },
             confirmButton = {
                 TextButton(

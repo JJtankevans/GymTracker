@@ -217,7 +217,7 @@ private fun BentoHome(state: HomeUiState, a: HomeActions, modifier: Modifier) {
                 ThemedCard(Modifier.weight(1f).fillMaxWidth()) {
                     Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.Center) {
                         Text(state.lastWorkoutDate ?: "—", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Text(state.lastWorkoutMuscleGroupName ?: "Sem treinos", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                        Text(state.lastWorkoutMuscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: "Sem treinos", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
                     }
                 }
             }
@@ -289,7 +289,7 @@ private fun PosterHome(state: HomeUiState, a: HomeActions, modifier: Modifier) {
             }
             Column(Modifier.weight(1f)) {
                 Text(state.lastWorkoutDate ?: "—", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black)
-                Text((state.lastWorkoutMuscleGroupName ?: "SEM TREINOS").uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 2.sp, maxLines = 1)
+                Text((state.lastWorkoutMuscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: "SEM TREINOS").uppercase(), style = MaterialTheme.typography.labelSmall, letterSpacing = 2.sp, maxLines = 1)
             }
         }
         if (state.weeklyHistory.any { it.count > 0 }) {
@@ -335,7 +335,7 @@ private fun TerminalHome(state: HomeUiState, a: HomeActions, modifier: Modifier)
         Text("$ status --semana", style = line())
         Text("meta ....... [${bar(state.progress())}] ${state.weeklyCount}/${state.weeklyGoal}", style = line(cs.onBackground))
         Text("sequência .. ${state.streakDays}d", style = line(cs.onBackground))
-        Text("último ..... ${state.lastWorkoutDate ?: "—"} ${state.lastWorkoutMuscleGroupName ?: ""}", style = line(cs.onBackground))
+        Text("último ..... ${state.lastWorkoutDate ?: "—"} ${state.lastWorkoutMuscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: ""}", style = line(cs.onBackground))
         Text("total ...... ${state.totalWorkouts} treinos", style = line(cs.onBackground))
         Text("> ${state.remainingText()}", style = line(cs.tertiary))
         Spacer(Modifier.height(12.dp))
@@ -456,7 +456,7 @@ private fun EditorialHome(state: HomeUiState, a: HomeActions, modifier: Modifier
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text("ÚLTIMO TREINO", style = MaterialTheme.typography.labelSmall, letterSpacing = 2.sp, color = cs.onSurfaceVariant)
                 Text(state.lastWorkoutDate ?: "—", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                Text(state.lastWorkoutMuscleGroupName ?: "", style = MaterialTheme.typography.bodySmall)
+                Text(state.lastWorkoutMuscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: "", style = MaterialTheme.typography.bodySmall)
             }
         }
         HorizontalDivider(color = cs.onBackground)

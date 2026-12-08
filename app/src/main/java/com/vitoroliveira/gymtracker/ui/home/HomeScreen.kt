@@ -332,7 +332,7 @@ fun LastWorkoutCard(date: String?, muscleGroupName: String?, modifier: Modifier 
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = muscleGroupName ?: "Treino livre",
+                    text = muscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: "Treino livre",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
