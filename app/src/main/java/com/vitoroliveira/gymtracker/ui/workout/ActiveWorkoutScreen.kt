@@ -242,6 +242,33 @@ fun ActiveWorkoutScreenContent(
     val exerciseIds = uiState.exercises.mapNotNull { it.id }
     val rounds = remember(exerciseIds, links) { com.vitoroliveira.gymtracker.presentation.workout.supersetGroups(exerciseIds, links) }
     var roundNextId by remember { mutableStateOf<String?>(null) }
+    // Modelo de treino (#602): preenche cargas, reps e cadência; as superséries dele entram se o treino ainda não tem nenhuma.
+    val template = remember(workoutKey) { TemplateStore.forWorkout(appCtx, workoutKey, uiState.activeWorkout?.muscleGroupId) }
+    LaunchedEffect(template?.id) {
+        if (template != null && links.isEmpty() && template.links.isNotEmpty()) {
+            links = template.links
+            SupersetStore.save(appCtx, workoutKey, links)
+        }
+    }
+    val templateGroup = uiState.activeWorkout?.muscleGroupId
+    val header: @Composable () -> Unit = {
+        topSlot()
+        if (templateGroup != null && uiState.exercises.isNotEmpty()) {
+            SaveTemplateButton(muscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) } ?: "Treino") { name ->
+                val entries = uiState.exercises.mapNotNull { e ->
+                    val id = e.id ?: return@mapNotNull null
+                    val last = uiState.completedSets.filter { it.exerciseId == id }.maxByOrNull { it.setNumber }
+                    val base = uiState.baselines[id]
+                    id to TemplateEntry(
+                        kg = last?.weightKg ?: base?.lastWeightKg,
+                        reps = last?.reps ?: base?.lastReps,
+                        tempo = TempoStore.getDefault(appCtx, id).takeIf { it.isNotBlank() }
+                    )
+                }.toMap()
+                TemplateStore.save(appCtx, name, templateGroup, links, entries)
+            }
+        }
+    }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     var roundSetCount by remember { mutableIntStateOf(uiState.completedSets.size) }
     LaunchedEffect(uiState.completedSets.size) {
@@ -282,7 +309,7 @@ fun ActiveWorkoutScreenContent(
             ThemedTopAppBar(
                 title = {
                     Column {
-                        Text("Treino Ativo")
+                        Text("Treino Ativo", maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         val subtitle = listOfNotNull(
                             muscleGroupName?.let { com.vitoroliveira.gymtracker.ui.components.prettyGroupName(it) },
                             if (uiState.activeWorkout != null) formatElapsed(elapsedSeconds) else null
@@ -290,6 +317,7 @@ fun ActiveWorkoutScreenContent(
                         if (subtitle.isNotEmpty()) {
                             Text(
                                 text = subtitle,
+                                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -334,7 +362,8 @@ fun ActiveWorkoutScreenContent(
                     onToggleExerciseFinished = onToggleExerciseFinished,
                     onEditSet = { editingSet = it },
                     modifier = Modifier.padding(padding),
-                    topSlot = topSlot
+                    topSlot = header,
+                    prefill = template?.entries.orEmpty()
                 )
             } else LazyColumn(
                 state = listState,
@@ -348,7 +377,7 @@ fun ActiveWorkoutScreenContent(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                item { topSlot() }
+                item { header() }
 
                 if (uiState.exercises.isEmpty() && uiState.activeWorkout != null) {
                     item {
@@ -382,7 +411,8 @@ fun ActiveWorkoutScreenContent(
                             }
                         },
                         skipRest = exercise.id?.let { com.vitoroliveira.gymtracker.presentation.workout.nextInRound(rounds, it) } != null,
-                        isUpNext = exercise.id != null && exercise.id == roundNextId
+                        isUpNext = exercise.id != null && exercise.id == roundNextId,
+                        prefill = exercise.id?.let { template?.entries?.get(it) }
                     )
                 }
 
@@ -641,15 +671,17 @@ fun ExerciseWorkoutCard(
     /** No meio de uma supersérie: registrar a série não inicia o descanso (só no último da rodada). */
     skipRest: Boolean = false,
     /** É o próximo exercício da rodada ("Agora"). */
-    isUpNext: Boolean = false
+    isUpNext: Boolean = false,
+    /** Valores vindos de um modelo de treino: têm prioridade sobre a última vez. */
+    prefill: TemplateEntry? = null
 ) {
     val tempoCtx = androidx.compose.ui.platform.LocalContext.current
-    var tempo by remember { mutableStateOf(TempoStore.getDefault(tempoCtx, exercise.id)) }
+    var tempo by remember(prefill) { mutableStateOf(prefill?.tempo ?: TempoStore.getDefault(tempoCtx, exercise.id)) }
     var setFlag by remember { mutableStateOf<com.vitoroliveira.gymtracker.presentation.workout.SetFlag?>(null) }
-    var reps by remember { mutableStateOf(exercise.defaultReps.toString()) }
-    var weight by remember { mutableStateOf("") }
+    var reps by remember(prefill) { mutableStateOf((prefill?.reps ?: exercise.defaultReps).toString()) }
+    var weight by remember(prefill) { mutableStateOf(prefill?.kg?.let { formatKg(it) } ?: "") }
     var weightError by remember { mutableStateOf(false) }
-    var repsTouched by remember { mutableStateOf(false) }
+    var repsTouched by remember(prefill) { mutableStateOf(prefill?.reps != null) }
     var showTimerOptions by remember { mutableStateOf(false) }
     // Descanso lembrado por exercício: ao registrar a série ele começa sozinho (pesquisa de UX: não exigir toque extra).
     var rememberedRest by remember(exercise.id) { mutableIntStateOf(RestStore.get(tempoCtx, exercise.id)) }

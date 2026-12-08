@@ -53,7 +53,8 @@ fun FocusWorkoutBody(
     onToggleExerciseFinished: (String) -> Unit,
     onEditSet: (WorkoutSet) -> Unit,
     modifier: Modifier = Modifier,
-    topSlot: @Composable () -> Unit = {}
+    topSlot: @Composable () -> Unit = {},
+    prefill: Map<String, TemplateEntry> = emptyMap()
 ) {
     val exercises = uiState.exercises
     if (exercises.isEmpty()) {
@@ -98,7 +99,7 @@ fun FocusWorkoutBody(
             val sets = uiState.completedSets.filter { it.exerciseId == e.id }.sortedBy { it.setNumber }
             val base = e.id?.let { uiState.baselines[it] }
             val suggestion = rememberLoadSuggestion(e.name, base?.lastWeightKg, base?.lastReps, e.defaultReps)
-            val (reps, kg) = inputs[id] ?: Pair(base?.lastReps ?: e.defaultReps, base?.lastWeightKg ?: suggestion?.weightKg ?: 0.0)
+            val (reps, kg) = inputs[id] ?: Pair(prefill[id]?.reps ?: base?.lastReps ?: e.defaultReps, prefill[id]?.kg ?: base?.lastWeightKg ?: suggestion?.weightKg ?: 0.0)
             val newRecord = e.id in uiState.newRecordExerciseIds
             var rest by remember(e.id) { mutableIntStateOf(RestStore.get(context, e.id).takeIf { it > 0 } ?: 90) }
 

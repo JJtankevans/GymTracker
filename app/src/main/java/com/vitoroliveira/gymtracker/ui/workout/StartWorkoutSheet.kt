@@ -140,6 +140,12 @@ fun StartWorkoutSheetContent(
                 Text("Treino livre (sem grupo)")
             }
 
+            TemplateList(uiState.muscleGroups) { t, group ->
+                // o modo circuito não usa modelo
+                TemplateStore.pendingId = if (circuit) null else t.id
+                start(group.id, com.vitoroliveira.gymtracker.ui.components.prettyGroupName(group.name))
+            }
+
             if (uiState.muscleGroups.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(16.dp))
 

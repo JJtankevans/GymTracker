@@ -21,7 +21,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Série cronometrada ao vivo (fases da cadência com bip) — #599 | ✅ (22/11) | `TrainingExtras.kt` (`liveSchedule`/`phaseAt`) + `LiveSetTimer.kt` (ToneGenerator); conferido no emulador |
 | 1RM estimado na série e aviso de recorde estimado — #605 | ✅ parcial (22/11) | Mostra o 1RM estimado; o aviso compara com a **última vez** ("acima da última vez"), não com o melhor 1RM histórico (o app não tem esse número por exercício no treino) |
 | Marcas de série: aquecimento (não conta em volume/recordes), drop-set, rest-pause, falha — #603/#604 | ⚠️ parcial (22/11) | `FlagStore`; marca, mostra na lista e **tira o aquecimento só do resumo do treino**. NÃO tira de Histórico/Evolução/"Hoje"/recordes: esses números vêm do servidor sem o id da série (a marca no banco está escrita na migração 018, ainda não aplicada) |
-| Modelos de treino salvos (cargas, reps, cadência, supersérie) — #602 | ❌ | Web: `Template` no aparelho; lista na tela de escolha |
+| Modelos de treino salvos (cargas, reps, cadência, supersérie) — #602 | ✅ | Android (07/12): `TemplateStore.kt`/`TemplateUi.kt`; "Salvar como modelo" no treino e "Meus modelos" ao iniciar. Visto com dados falsos (salvar → escolher → campos preenchidos); não visto num treino real |
 | Notas de voz (ditado) nas notas do exercício — #607 | ✅ | Android (07/12): botão "Ditar" na nota, pela tela de ditado do sistema (`ExerciseNote.kt`). Compilado; **não testado no aparelho** (exige abrir um treino e falar) |
 | Fase do treino (Automático/Volume/Força/Definição) ajusta a meta de repetições da sugestão — #609 | ✅ (22/11) | Escolha no cartão de cardio da Home; padrão **Automático** (usa as reps do exercício) nas duas plataformas |
 
@@ -70,7 +70,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 ## Componentes OriginKit (23/11)
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
-| Gooey Delete Confirm em "Apagar treino" (Histórico) — porte fiel, `web/src/fx/gooey.ts` | ❌ | Compose: lixeira que vira Confirmar/Cancelar (mesma união suave de dois stadiums; usar RuntimeShader/AGSL ou Canvas com `Path.op`). Hoje o Android usa diálogo comum |
+| Gooey Delete Confirm em "Apagar treino" (Histórico) — porte fiel, `web/src/fx/gooey.ts` | ➖ | No Android apagar treino já é direto com "Desfazer" (não há diálogo); pôr confirmação antes pioraria |
 | Stretch Pill Toggle no "Aviso do descanso" (Mais) — `web/src/fx/stretch.ts` | ✅ | Android (07/12): `StretchSwitch.kt` nos interruptores do app (lente em AGSL no Android 13+). Visto no emulador: segurar, tocar e arrastar |
 | Compare Slider na prévia da "Foto com estatísticas" (sua foto × com números) — `web/src/fx/CompareSlider.tsx` | ✅ | Android (07/12): `CompareSlider.kt` na prévia de `PhotoShare.kt`. Visto com imagens geradas; **não** visto depois de um treino real |
 
@@ -78,7 +78,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
 | Gold Confetti Burst no recorde novo (Treino) — `web/src/fx/GoldConfetti.tsx` + `Celebration.tsx` | ✅ já tinha | O app já comemora recorde com confete e frase (`RecordCelebration.kt`). Se quiser o mesmo visual dourado, portar as constantes do cache |
-| Título do treino em linha própria e aviso de recorde preso ao topo na rolagem | ❌ | Conferir se o Android tem o mesmo aperto no cabeçalho |
+| Título do treino em linha própria e aviso de recorde preso ao topo na rolagem | ➖ | No Android o cabeçalho é outro (título curto + grupo e tempo) e o recorde já avisa com confete, vibração e selo no exercício. 07/12: título e grupo agora cortam com reticências em vez de quebrar |
 
 ## Sem internet (30/11)
 | Funcionalidade (web) | Android | Notas |
