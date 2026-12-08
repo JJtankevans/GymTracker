@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GooeyConfirm } from '../fx/GooeyConfirm'
-import { deleteWorkout, loadHistory, loadWorkoutNote, NOTES_MAX, saveWorkoutNote, type HistItem } from '../data'
+import { deleteWorkout, loadHistory, loadWorkoutNote, NOTES_MAX, saveWorkoutNote, updateSet, type HistItem } from '../data'
+import { SetLine } from './SetLine'
 import { dayKey, formatKg, prettyGroupName, realDurationMinutes, weekStart } from '../rules'
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('pt-BR')
@@ -75,6 +76,13 @@ export function Historico() {
     return [...m.entries()]
   }, [items])
 
+  async function correct(workoutId: string, setId: string, reps: number, kg: number) {
+    await updateSet(setId, reps, kg)
+    const fix = (w: HistItem): HistItem => (w.id === workoutId ? { ...w, sets: w.sets.map((s) => (s.id === setId ? { ...s, reps, weight_kg: kg } : s)) } : w)
+    setItems((p) => (p ?? []).map(fix))
+    setOpen((o) => (o ? fix(o) : o))
+  }
+
   function remove(w: HistItem) {
     // Apaga de verdade depois de 6 s, a menos que a pessoa toque em Desfazer.
     if (pendingDelete.current) void deleteWorkout(pendingDelete.current.id)
@@ -110,7 +118,7 @@ export function Historico() {
         {[...byEx.entries()].map(([nm, ss]) => (
           <div key={nm} className="card">
             <b>{nm}</b>
-            {ss.map((s, i) => <div key={s.id} className="row" style={{ padding: '4px 0' }}><span className="muted grow">Série {i + 1}</span><span className="num">{s.reps} reps × {formatKg(Number(s.weight_kg))} kg</span></div>)}
+            {ss.map((s, i) => <SetLine key={s.id} number={i + 1} reps={s.reps} kg={Number(s.weight_kg)} onSave={(r, w) => correct(open.id, s.id, r, w)} />)}
           </div>
         ))}
         {byEx.size === 0 && <div className="card muted">Este treino não tem séries.</div>}

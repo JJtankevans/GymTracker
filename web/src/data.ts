@@ -86,7 +86,20 @@ const sendSet = async (row: SetRow): Promise<string | null> => {
   return error ? error.message : null
 }
 const undoSet = async (id: string) => { await supabase.from('workout_sets').delete().eq('id', id).select('id') }
-export const flushSets = (): Promise<void> => (MOCK || !setQueue.all().length ? Promise.resolve() : setQueue.flush(sendSet, undoSet))
+const rewriteSet = async (row: SetRow): Promise<string | null> => {
+  const { error } = await supabase.from('workout_sets').update({ reps: row.reps, weight_kg: row.weight_kg }).eq('id', row.id).select('id')
+  return error ? error.message : null
+}
+export const flushSets = (): Promise<void> => (MOCK || !setQueue.all().length ? Promise.resolve() : setQueue.flush(sendSet, undoSet, rewriteSet))
+
+/** Corrige reps e carga de uma série já registrada (a que ainda está na fila é corrigida na fila). */
+export async function updateSet(id: string, reps: number, weightKg: number): Promise<void> {
+  if (MOCK) return mockStore.updateSet(id, reps, weightKg)
+  if (setQueue.edit(id, reps, weightKg)) { void flushSets(); return }
+  const { data, error } = await supabase.from('workout_sets').update({ reps, weight_kg: weightKg }).eq('id', id).select('id')
+  if (error) throw new Error(isNetworkError(error.message) ? 'Sem internet: esta série já está no servidor, corrija quando a rede voltar.' : error.message)
+  if (!data?.length) throw new Error('A série não foi encontrada no servidor.')
+}
 
 export async function workoutSets(workoutId: string): Promise<SetRow[]> {
   if (MOCK) return mockStore.sets(workoutId)

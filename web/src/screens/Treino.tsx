@@ -1,4 +1,5 @@
-import { nextProgression } from '../insights'
+import { describeSets, exerciseSessions, nextProgression, type ExerciseSession } from '../insights'
+import { SetLine } from './SetLine'
 import { Safe } from './Safe'
 import { warmupFor } from '../tools'
 import { groupLabel, loadLinks, nextInRound, saveLinks, supersetGroups, toggleLink, type Links } from '../superset'
@@ -8,8 +9,8 @@ import { countsForStats, FLAG_LABEL, isEstimatedRecord, liveOneRm, loadFlags, lo
 import { defaultTempo, formatTut, parseTempo, saveDefaultTempo, saveTempoOfSet, tempoOfSet, tutSeconds } from '../tempo'
 import { useCallback, useEffect, useMemo, useRef, useState, Suspense, lazy } from 'react'
 import {
-  activeWorkout, addSet, deleteSet, deleteWorkout, finishWorkout, groupExercises, lastPerformance, loadHistory, loadHome, startWorkout, workoutSets,
-  type Exercise, type Group, type LastPerf, type SetRow, type Workout,
+  activeWorkout, addSet, deleteSet, deleteWorkout, finishWorkout, groupExercises, lastPerformance, loadHistory, loadHome, startWorkout, updateSet, workoutSets,
+  type Exercise, type Group, type HistItem, type LastPerf, type SetRow, type Workout,
 } from '../data'
 import { formatKg, prettyGroupName, staleEndsAt, suggestNextGroup } from '../rules'
 import { shareCard, type CardSpec } from '../shareCard'
@@ -71,6 +72,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   const [prBanner, setPrBanner] = useState<string | null>(null)
   const [party, setParty] = useState(0) // muda a cada recorde: uma nova onda de confete
   const prTimer = useRef(0)
+  const [history, setHistory] = useState<HistItem[]>([]) // para o "últimas vezes" de cada exercício
   const now = useNow()
   useEffect(() => { setLinks(workout ? loadLinks(workout.id) : {}) }, [workout?.id])
   const rounds = useMemo(() => supersetGroups(exercises.map((e) => e.id), links), [exercises, links])
@@ -89,6 +91,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
     setLast(await lastPerformance(ex.map((e) => e.id)))
     // recordes anteriores: se falhar, só não avisamos de recorde
     loadHistory().then((h) => {
+      setHistory(h.filter((x) => x.id !== w.id))
       const rows = recordsOf(h.flatMap((x) => x.sets.map((st) => ({ exercise: st.exercise?.name ?? '', reps: st.reps, kg: Number(st.weight_kg), at: st.completed_at }))))
       bests.current = Object.fromEntries(rows.map((r) => [r.exercise, r.bestKg]))
       bestRm.current = Object.fromEntries(rows.map((r) => [r.exercise, r.bestOneRm]))
@@ -161,6 +164,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   }
 
   async function removeSet(id: string) { await deleteSet(id); setSets((p) => p.filter((s) => s.id !== id)) }
+  async function editSet(id: string, reps: number, kg: number) { await updateSet(id, reps, kg); setSets((p) => p.map((s) => (s.id === id ? { ...s, reps, weight_kg: kg } : s))) }
 
   const summarySpec = (): CardSpec | null => !summary ? null : {
     title: summary.group ?? 'Treino livre', subtitle: new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }),
@@ -304,7 +308,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
         </div>
       )}
       {(focus && exercises.length > 1 ? [exercises[focusAt]] : exercises).map((ex) => (
-        <ExerciseCard key={ex.id} ex={ex} last={last[ex.id]} sets={sets.filter((s) => s.exercise_id === ex.id)} onRegister={register} onRemove={removeSet}
+        <ExerciseCard key={ex.id} ex={ex} last={last[ex.id]} sets={sets.filter((s) => s.exercise_id === ex.id)} onRegister={register} onRemove={removeSet} onEdit={editSet} sessions={exerciseSessions(history, ex.name)}
           tag={groupLabel(rounds.find((g) => g.includes(ex.id))?.length ?? 1)}
           prefill={prefill[ex.id]} bestRm={bestRm.current[ex.name]}
           linkable={exercises.length > 1 && exercises[exercises.length - 1].id !== ex.id} linked={!!links[ex.id]}
@@ -336,10 +340,11 @@ const speechCtor = (): (new () => Recog) | null => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null
 }
 
-function ExerciseCard({ ex, last, sets, onRegister, onRemove, tag, linkable, linked, onToggleLink, prefill, bestRm }: {
+function ExerciseCard({ ex, last, sets, onRegister, onRemove, onEdit, sessions, tag, linkable, linked, onToggleLink, prefill, bestRm }: {
   ex: Exercise; last?: LastPerf; sets: SetRow[]
   tag: string | null; linkable: boolean; linked: boolean; onToggleLink: () => void; prefill?: TemplateEntry; bestRm?: number
   onRegister: (ex: Exercise, reps: number, kg: number, flag: SetFlag | null) => Promise<SetRow>; onRemove: (id: string) => Promise<void>
+  onEdit: (id: string, reps: number, kg: number) => Promise<void>; sessions: ExerciseSession[]
 }) {
   const [reps, setReps] = useState(String(prefill?.reps ?? last?.reps ?? ex.default_reps))
   const [kg, setKg] = useState(prefill?.kg !== undefined ? formatKg(prefill.kg) : last ? formatKg(last.weight_kg) : '')
@@ -367,12 +372,26 @@ function ExerciseCard({ ex, last, sets, onRegister, onRemove, tag, linkable, lin
     setBusy(true); setErr(null)
     try { const row = await onRegister(ex, Math.round(repsN), kgN, flag); setFlagState(null); const tp = parseTempo(tempo); if (tp) saveTempoOfSet(row.id, tp) } catch (e) { setErr((e as Error).message) } finally { setBusy(false) }
   }
-  const sugg = useMemo(() => { if (!last) return null; const p = nextProgression({ kg: last.weight_kg, reps: last.reps }, phaseTargetReps(loadPhase(), ex.default_reps)); return `Última vez: ${formatKg(last.weight_kg)} kg × ${last.reps}` + (p ? ` · ${p.text}` : '') }, [last, ex.default_reps, ex.id])
+  const progression = useMemo(() => (last ? nextProgression({ kg: last.weight_kg, reps: last.reps }, phaseTargetReps(loadPhase(), ex.default_reps)) : null), [last, ex.default_reps])
+  const sugg = last ? `Última vez: ${formatKg(last.weight_kg)} kg × ${last.reps}` + (progression ? ` · ${progression.text}` : '') : null
+  const applied = !!progression && parseNum(kg) === progression.kg && parseNum(reps) === progression.reps
 
   return (
     <div id={`ex-${ex.id}`} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10, ...(tag ? { borderLeft: '4px solid var(--accent)' } : {}) }}>
       {tag && <div className="label">{tag}</div>}
       <div><b style={{ fontSize: 18 }}>{ex.name}</b><div className="muted">{ex.default_sets} séries × {ex.default_reps} reps{sugg ? ` · ${sugg}` : ''}</div></div>
+      {progression && sets.length === 0 && <button type="button" className={'chip' + (applied ? ' on' : '')} aria-pressed={applied} style={{ alignSelf: 'flex-start' }} onClick={() => { setKg(formatKg(progression.kg)); setReps(String(progression.reps)) }}>{applied ? 'Sugestão aplicada' : `Usar ${formatKg(progression.kg)} kg × ${progression.reps}`}</button>}
+      {sessions.length > 0 && (
+        <details>
+          <summary className="muted" style={{ cursor: 'pointer' }}>Últimas vezes ({sessions.length})</summary>
+          {sessions.map((s) => (
+            <div key={s.workoutId} className="row" style={{ padding: '4px 0', alignItems: 'baseline' }}>
+              <span className="muted num" style={{ flex: 'none' }}>{new Date(s.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
+              <span className="num grow" style={{ textAlign: 'right' }}>{describeSets(s.sets)}</span>
+            </div>
+          ))}
+        </details>
+      )}
       {sets.length === 0 && (() => { const w = warmupFor(parseNum(kg)); return w.length > 0 ? <div className="muted" style={{ fontSize: 13 }}>Aquecimento: {w.map((x) => `${formatKg(x.kg)} × ${x.reps}`).join(' → ')}</div> : null })()}
       <details open={!!note}>
         <summary className="muted" style={{ cursor: 'pointer' }}>{note ? 'Nota do exercício' : 'Adicionar nota (banco, pegada…)'}</summary>
@@ -389,11 +408,9 @@ function ExerciseCard({ ex, last, sets, onRegister, onRemove, tag, linkable, lin
         <textarea aria-label={`Nota de ${ex.name}`} rows={2} maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} onBlur={(e) => saveNote(e.target.value)} style={{ width: '100%', marginTop: 6 }} />
       </details>
       {sets.map((s) => (
-        <div key={s.id} className="row">
-          <span className="muted grow">Série {s.set_number}</span>
-          <span className="num">{loadFlags()[s.id] ? `${FLAG_LABEL[loadFlags()[s.id]]} · ` : ''}{s.reps} reps × {formatKg(Number(s.weight_kg))} kg{rpeGet(s.id) ? ` · RPE ${rpeGet(s.id)}` : ''}{(() => { const t = tempoOfSet(s.id); return t ? ` · TUT ${formatTut(tutSeconds(s.reps, t))}` : '' })()}</span>
-          <button className="icon" aria-label={`Apagar série ${s.set_number}`} onClick={() => onRemove(s.id)}>×</button>
-        </div>
+        <SetLine key={s.id} number={s.set_number} reps={s.reps} kg={Number(s.weight_kg)} onSave={(r, w) => onEdit(s.id, r, w)} onRemove={() => onRemove(s.id)}
+          before={loadFlags()[s.id] ? `${FLAG_LABEL[loadFlags()[s.id]]} · ` : ''}
+          after={`${rpeGet(s.id) ? ` · RPE ${rpeGet(s.id)}` : ''}${(() => { const t = tempoOfSet(s.id); return t ? ` · TUT ${formatTut(tutSeconds(s.reps, t))}` : '' })()}`} />
       ))}
       <div className="grid2">
         <label className="field"><span className="label">Reps</span><input inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value.replace(/\D/g, '').slice(0, 3))} /></label>

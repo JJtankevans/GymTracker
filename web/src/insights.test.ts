@@ -1,3 +1,4 @@
+import { describeSets, exerciseSessions } from './insights'
 import { describe, expect, it } from 'vitest'
 import { bandRecords, compareWorkouts, estimateKcal, heatmap, historyCsv, imbalances, plateaus, searchHistory } from './insights'
 import type { HistItem } from './data'
@@ -126,5 +127,19 @@ describe('intensidade', () => {
     expect(w[1].avgRpe).toBe(9.5); expect(w[1].hard).toBe(2); expect(w[0].avgRpe).toBe(9)
     expect(fatigued(w)).toBe(true)
     expect(fatigued(intensityByWeek(items, {}, new Date(now), 2))).toBe(false)
+  })
+})
+
+describe('últimas vezes de um exercício (#849)', () => {
+  const w = (id: string, day: string, sets: [string, number, number][]) => ({ id, started_at: `2026-11-${day}T10:00:00Z`, sets: sets.map(([name, reps, kg], i) => ({ id: id + i, reps, weight_kg: kg, set_number: i + 1, completed_at: `2026-11-${day}T10:0${i}:00Z`, exercise: { name } })) }) as unknown as Parameters<typeof exerciseSessions>[0][number]
+  const items = [w('a', '01', [['Supino reto', 10, 40]]), w('b', '08', [['Supino Reto', 10, 40], ['Supino Reto', 10, 40], ['Supino Reto', 8, 42.5], ['Rosca', 12, 10]]), w('c', '09', [['Rosca', 12, 10]])]
+  it('traz da mais recente para a mais antiga, só com o exercício pedido', () => {
+    const s = exerciseSessions(items, 'supino reto')
+    expect(s.map((x) => x.workoutId)).toEqual(['b', 'a'])
+    expect(s[0]).toMatchObject({ bestKg: 42.5, volume: 1140 })
+    expect(exerciseSessions(items, 'supino reto', 1)).toHaveLength(1)
+  })
+  it('junta séries iguais seguidas', () => {
+    expect(describeSets(exerciseSessions(items, 'Supino Reto')[0].sets)).toBe('2 séries de 10 × 40 kg · 8 × 42,5 kg')
   })
 })

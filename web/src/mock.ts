@@ -37,7 +37,7 @@ let workouts: Workout[] = [1, 2, 4, 6, 9, 13, 16, 18, 21, 25, 30, 33].map((ago, 
 let sets: SetRow[] = []
 let n = 0
 
-const names = ['Supino Reto', 'Tríceps Corda', 'Crucifixo Inclinado']
+const names = ['Supino Reto', 'Tríceps Corda', 'Crucifixo Inclinado', 'Mesa Flexora']
 const histSets = (w: Workout, i: number) => names.flatMap((nm, e) => [1, 2, 3].map((k) => ({
   id: `hs${i}-${e}-${k}`, reps: 12 - k, weight_kg: 20 + e * 10 + i, set_number: k,
   completed_at: new Date(Date.parse(w.started_at) + (e * 3 + k) * 4 * 60000).toISOString(), exercise: { name: nm },
@@ -72,6 +72,7 @@ export const mockStore = {
     return s
   },
   async deleteSet(id: string) { sets = sets.filter((s) => s.id !== id) },
+  async updateSet(id: string, reps: number, weight_kg: number) { sets = sets.map((s) => (s.id === id ? { ...s, reps, weight_kg } : s)) },
   async finish(id: string) { workouts = workouts.map((w) => (w.id === id ? { ...w, finished_at: new Date().toISOString() } : w)) },
   async deleteWorkout(id: string) { workouts = workouts.filter((w) => w.id !== id); sets = sets.filter((s) => s.workout_id !== id) },
 }

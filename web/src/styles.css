@@ -190,3 +190,7 @@ button.card { color: inherit; font: inherit; cursor: pointer; }
 .theme-select { position: relative; }
 .theme-select select { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .theme-select select:focus-visible { width: 100%; height: 44px; opacity: 1; pointer-events: auto; z-index: 2; border-radius: var(--radius); border: 2px solid var(--accent); background: var(--surface); color: var(--text); padding: 0 10px; }
+
+/* série registrada: tocar corrige */
+.set-edit { background: none; border: 0; border-bottom: 1px dashed var(--line); padding: 4px 0; color: inherit; font: inherit; text-align: right; cursor: pointer; min-height: 32px; }
+.set-edit:hover { border-bottom-color: var(--accent); }

@@ -88,6 +88,14 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Enviar treino por link `/?grupo=CÓDIGO` (#578) — `web/src/share.ts` | ✅ | Android (07/12): App Link `/convite?grupo=CÓDIGO` (verificado no emulador, `assetlinks.json` publicado com a assinatura do APK debug). **Depende da migração 011**, que não está no banco |
 | Escolha de tema em lista com enxame de pixels (OriginKit, 07/12) — `web/src/screens/ThemeSelect.tsx` | ➖ | Enfeite de web (canvas); o Android tem a própria tela de temas com amostras |
 
+## Série e exercício (08/12 à tarde)
+| Funcionalidade (web) | Android | Notas |
+|---|---|---|
+| Corrigir reps/peso de uma série no treino aberto (#848) — `web/src/screens/SetLine.tsx` | ✅ | O Android já tinha (`EditSetDialog`) |
+| Corrigir série de um treino antigo, pelo Histórico (#848) | ❌ | `WorkoutDetailScreen.SetRow` só mostra; falta o toque e a gravação |
+| "Últimas vezes" do exercício dentro do cartão do treino (#849) | ✅ | O Android tem a tela de detalhe do exercício |
+| Botão "Usar" na sugestão de carga (#850) | ✅ | O Android já tinha o chip de sugestão |
+
 ## Teste automático de paridade (#532)
 `web/src/parity.test.ts` passa as mesmas entradas pelas regras da web e do `:shared` (aquecimento, anilhas, tabela de 1RM, Epley, reconhecimento dos 4 básicos, níveis de força, variações, equipamento, sequência, duração real, treino esquecido, próximo grupo, desequilíbrio, platô, descarga, recordes por faixa, calorias e supersérie). Respostas em `docs/paridade/casos.json`; o Kotlin é gerado (`ParidadeWebTest.kt`). Mudou uma regra: `GERAR_PARIDADE=1 npx vitest run src/parity.test.ts` e depois `tools/run-shared-tests.ps1`.
 

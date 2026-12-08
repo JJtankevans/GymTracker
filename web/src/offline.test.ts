@@ -63,3 +63,28 @@ describe('fila de séries sem internet', () => {
     const s = mem(); s.setItem('gt-queue-sets', '{oi'); expect(createQueue(s).all()).toEqual([])
   })
 })
+
+describe('corrigir uma série que ainda está na fila (#848)', () => {
+  it('envia os valores novos e grava por cima, porque o envio ignora id repetido', async () => {
+    const q = createQueue(mem()); q.add(row('s1'))
+    expect(q.edit('s1', 8, 55)).toMatchObject({ reps: 8, weight_kg: 55 })
+    expect(q.edit('nao-existe', 1, 1)).toBeNull()
+    const sent: SetRow[] = [], written: SetRow[] = []
+    await q.flush(async (r) => { sent.push(r); return null }, undefined, async (r) => { written.push(r); return null })
+    expect(sent[0]).toMatchObject({ reps: 8, weight_kg: 55 }); expect(sent[0]).not.toHaveProperty('edited')
+    expect(written).toHaveLength(1); expect(q.all()).toEqual([])
+  })
+
+  it('não perde a correção feita enquanto a série ou a correção anterior viajam', async () => {
+    const q = createQueue(mem()); q.add(row('s1'))
+    const written: number[] = []
+    await q.flush(async () => { q.edit('s1', 7, 50); return null }, undefined, async (r) => { written.push(r.reps); if (r.reps === 7) q.edit('s1', 6, 50); return null })
+    expect(written).toEqual([7, 6]); expect(q.all()).toEqual([])
+  })
+
+  it('se a gravação por cima falhar por rede, a série continua guardada', async () => {
+    const q = createQueue(mem()); q.add(row('s1')); q.edit('s1', 9, 50)
+    await q.flush(async () => null, undefined, async () => 'TypeError: Failed to fetch')
+    expect(q.all()).toHaveLength(1); expect(q.all()[0]).toMatchObject({ reps: 9, edited: true })
+  })
+})

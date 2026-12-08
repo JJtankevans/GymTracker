@@ -150,6 +150,34 @@ export function searchHistory(items: HistItem[], query: string, limit = 60): Sea
 
 export { loadForReps }
 
+// ───────── #849 últimas vezes de um exercício ─────────
+export interface ExerciseSession { date: string; workoutId: string; sets: { reps: number; kg: number }[]; bestKg: number; volume: number }
+
+/** As últimas [limit] sessões em que o exercício apareceu, da mais recente para a mais antiga. */
+export function exerciseSessions(items: HistItem[], name: string, limit = 6): ExerciseSession[] {
+  const key = fold(name.trim())
+  const out: ExerciseSession[] = []
+  for (const w of [...items].sort((a, b) => b.started_at.localeCompare(a.started_at))) {
+    const mine = w.sets.filter((s) => fold((s.exercise?.name ?? '').trim()) === key).sort((a, b) => a.completed_at.localeCompare(b.completed_at))
+    if (!mine.length) continue
+    const sets = mine.map((s) => ({ reps: s.reps, kg: Number(s.weight_kg) }))
+    out.push({ date: w.started_at, workoutId: w.id, sets, bestKg: Math.max(...sets.map((s) => s.kg)), volume: sets.reduce((a, s) => a + s.reps * s.kg, 0) })
+    if (out.length >= limit) break
+  }
+  return out
+}
+
+/** "10×40 · 10×40 · 8×42,5", juntando séries iguais seguidas: "2× 10×40 · 8×42,5". */
+export function describeSets(sets: { reps: number; kg: number }[]): string {
+  const groups: { reps: number; kg: number; n: number }[] = []
+  for (const s of sets) {
+    const last = groups[groups.length - 1]
+    if (last && last.reps === s.reps && last.kg === s.kg) last.n++
+    else groups.push({ ...s, n: 1 })
+  }
+  return groups.map((g) => `${g.n > 1 ? `${g.n} séries de ` : ''}${g.reps} × ${String(g.kg).replace('.', ',')} kg`).join(' · ')
+}
+
 // ───────── #559 sobrecarga progressiva ─────────
 export interface Progression { kg: number; reps: number; text: string }
 
