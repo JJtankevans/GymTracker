@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { MOCK, supabase } from '../supabase'
 import { applyTheme, savedAppearance, THEMES, type Mode } from '../themes'
 import { Evolucao } from './Evolucao'
@@ -13,6 +13,8 @@ import { setSoundEnabled, soundEnabled } from '../alerts'
 import { Switch } from '../fx/Switch'
 import { loadPhase, PHASES, savePhase, type PhaseId } from '../training'
 import { applyImport, downloadBackup, parseBackup } from '../backup'
+
+const ThemeSelect = lazy(() => import('./ThemeSelect'))
 
 type Sub = null | 'evolucao' | 'recordes' | 'conquistas' | 'ferramentas' | 'feed' | 'analises' | 'importar'
 
@@ -108,20 +110,10 @@ export function More() {
             <button key={m} className={'chip' + (look.mode === m ? ' on' : '')} aria-pressed={look.mode === m} onClick={() => choose(look.theme, m)}>{t}</button>
           ))}
         </div>
-        <div className="themes">
-          {THEMES.map((t) => {
-            const preview = t[look.mode === 'light' ? 'light' : 'dark']
-            return (
-              <button key={t.id} className={'theme' + (look.theme === t.id ? ' on' : '')} aria-pressed={look.theme === t.id} onClick={() => choose(t.id, look.mode)}>
-                <span className="swatchbox" style={{ background: preview.bg, borderColor: preview.line }}>
-                  <i style={{ background: preview.surface }} /><i style={{ background: preview.accent }} />
-                </span>
-                <b>{t.name}</b>
-                <small className="muted">{t.tagline}</small>
-              </button>
-            )
-          })}
-        </div>
+        <Suspense fallback={<div className="skel" style={{ height: 60 }} />}>
+          <ThemeSelect theme={look.theme} mode={look.mode} onChange={(id) => choose(id, look.mode)} />
+        </Suspense>
+        <div className="muted">{THEMES.find((t) => t.id === look.theme)?.tagline}</div>
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
