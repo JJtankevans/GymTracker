@@ -19,13 +19,12 @@ Abra o **SQL Editor** e rode **nesta ordem** (todas aditivas e idempotentes; det
 - [ ] (opcional) `015` — restaurar histórico de backup (#538); confira os nomes das colunas antes
 - Depois de cada uma, me avise: eu ligo o código (web e Android) às colunas novas.
 
-## 2. Publicar a web na Vercel
-- [ ] Criar projeto novo na Vercel apontando para o repositório, **Root Directory = `web`**, Framework **Vite** (o `vercel.json` já cuida de rotas e do service worker).
-- [ ] Variáveis de ambiente do projeto: `VITE_SUPABASE_URL` (endereço do projeto) e `VITE_SUPABASE_KEY` (**chave `sb_publishable_...`, nunca a service role**).
-- [ ] No Supabase → Authentication → URL Configuration: adicionar o domínio da Vercel em *Site URL* e *Redirect URLs*.
-- [ ] Abrir o site no iPhone (Safari) → entrar com a sua conta → **Compartilhar → Adicionar à Tela de Início**.
-- [ ] Conferir no iPhone: login, Início, registrar uma série, descanso com bip, compartilhar imagem, foto com estatísticas. (Eu só testei no navegador do computador com dados falsos.)
-- Se algo der erro de dados, a tela mostra a mensagem com "Tentar de novo"; me mande o texto. As consultas foram escritas pelo esquema, **nunca rodaram contra o banco real**.
+## 2. Web na Vercel (publicada em 07/12)
+No ar: https://gymtracker-web-zeta.vercel.app (projeto `gymtracker-web`; publicar de novo: `node web/scripts/publicar.cjs`). Não está ligada ao GitHub: a Vercel não tem acesso ao repositório do Vitor, então cada versão é enviada pelo script.
+- [ ] Entrar com a sua conta (eu não digito senha: só vi a tela de login e o modo demonstração no ar).
+- [ ] Antes de importar histórico (Mais → Importar), testar com 1 treino (item 0).
+- [ ] No iPhone (Safari): Compartilhar → Adicionar à Tela de Início; conferir Início, registrar série, descanso com bip, compartilhar imagem.
+- [ ] Se for usar link de e-mail ou redefinir senha: no Supabase → Authentication → URL Configuration, acrescentar o endereço acima.
 
 ## 3. Conferir o que eu fiz (Runtime → GymTracker → coluna "Revisão")
 - [ ] Passar os cards da coluna **Revisão** e mover para **Concluído** o que estiver bom (só você marca, depois de ver no aparelho).
