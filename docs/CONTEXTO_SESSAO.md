@@ -4,6 +4,10 @@
 - **Paridade web → Android:** análises (calorias, RPE, tempo sob tensão, fadiga, energia × desempenho), resumo da semana, sono e energia, favoritos, modelos de treino, ditado, Compare Slider, Stretch Pill Toggle, convite por link.
 - **Visto no emulador** (sem gravar na conta): telas novas; modelos, slider e interruptor com dados falsos numa tela de depuração que depois foi removida. **Não testado:** nada num treino real nem em celular físico; ditado não acionado.
 - **Fila offline de séries** no branch `claude/android-fila-offline` (9 testes); falta testar num treino real antes de juntar.
+- **Atualização 03h40 de 08/12:** **1.7**: restaurar o HISTÓRICO de um backup JSON (#538), web e app, pelo mesmo importador (aceita o arquivo dos dois; treino volta no grupo de mesmo nome; não precisa da migração 015, que fica obsoleta). Web publicada. Não gravado no Supabase real.
+- **Atualização 03h de 08/12:** **1.6**: importar CSV do Hevy/Strong no Perfil (paridade com a web; `presentation/importcsv`, `domain/usecase/ImportWorkouts`, `ui/profile/ImportCsvDialog`; 9 testes). Compilado; **não testado em aparelho** (C: com 1,5 GB livres, o emulador não liga).
+- **Atualização 01h40 de 08/12:** versões 1.3 a **1.5** (tags). 1.5 corrige uma **queda real**: o motor Ktor "android" fechava a conexão na linha principal ao cancelar um pedido (voltar de uma tela carregando); agora é OkHttp. Também: lembrete de treino, botões no aviso de descanso, nomes para o leitor de tela.
+- **Armadilha:** `tools/build-apk.ps1` grava em `APK/GymTracker-<versão>-debug.apk`; rodar num branch de teste **sobrescreve o oficial** (copiar com outro nome e reconstruir no branch principal).
 - **Problema em aberto:** o banco não tem `get_shared_routine` (migração 011): compartilhar/importar por código falha em web e app.
 - **Pendências do Thiago:** `docs/PARA_AMANHA.md`.
 - Armadilhas: o AVD fica em `C:\Android\avd` (definir `ANDROID_AVD_HOME` para abrir o emulador); os logs do Gradle em `build/*.log` são UTF-16.

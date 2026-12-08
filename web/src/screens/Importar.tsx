@@ -1,6 +1,7 @@
 // Importar o histórico de outro app (#589): escolher o CSV, conferir o que vai entrar, gravar, e poder desfazer.
 import { useRef, useState } from 'react'
 import { autoMatch, exerciseNames, importWorkouts, lastImport, myExercises, undoImport, type Existing } from '../importApply'
+import { historyFromBackup } from '../backupHistory'
 import { inPounds, parseWorkoutCsv, type CsvFile } from '../importCsv'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('pt-BR')
@@ -28,7 +29,9 @@ export function Importar() {
     setError(''); setMsg(''); setFile(null); setPounds(false)
     try {
       if (f.size > 15_000_000) throw new Error('Arquivo grande demais (máximo 15 MB).')
-      const parsed = parseWorkoutCsv(await f.text())
+      const raw = await f.text()
+      // JSON = backup do próprio app; o resto é planilha de outro app
+      const parsed = raw.trimStart().startsWith('{') ? historyFromBackup(raw) : parseWorkoutCsv(raw)
       const ex = await myExercises()
       setMine(ex); setMatch(autoMatch(parsed, ex)); setFile(parsed)
     } catch (e) { setError((e as Error).message) }
@@ -62,12 +65,12 @@ export function Importar() {
 
   return (
     <>
-      <div className="title">Importar de outro app</div>
+      <div className="title">Importar histórico</div>
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <span className="muted">Planilha CSV exportada pelo Hevy ou pelo Strong. Nada do que já existe é alterado.</span>
-        <button className="btn" disabled={busy} onClick={() => input.current?.click()}>Escolher arquivo CSV</button>
+        <span className="muted">CSV do Hevy ou do Strong, ou o backup JSON do GymTracker. Nada do que já existe é alterado.</span>
+        <button className="btn" disabled={busy} onClick={() => input.current?.click()}>Escolher arquivo</button>
         {chosen && <span className="muted" style={{ overflowWrap: 'anywhere' }}>{chosen}</span>}
-        <input id="csv" ref={input} type="file" accept=".csv,text/csv" hidden onChange={(e) => void pick(e.target)} />
+        <input id="csv" ref={input} type="file" accept=".csv,text/csv,.json,application/json" hidden onChange={(e) => void pick(e.target)} />
       </div>
 
       {error && <div className="card error" role="alert">{error}</div>}
@@ -76,7 +79,7 @@ export function Importar() {
       {file && (
         <>
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="label">Planilha do {file.source}</div>
+            <div className="label">{file.source === 'GymTracker' ? 'Backup do GymTracker' : `Planilha do ${file.source}`}</div>
             <b>{plural(file.workouts.length, 'treino', 'treinos')} · {plural(sets, 'série', 'séries')}</b>
             <span className="muted">De {day(file.workouts[0].startedAt)} a {day(file.workouts[file.workouts.length - 1].startedAt)}
               {file.skipped > 0 && ` · ${plural(file.skipped, 'linha ficou', 'linhas ficaram')} de fora (cardio, descanso ou sem repetições)`}</span>

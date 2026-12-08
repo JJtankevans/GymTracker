@@ -45,6 +45,8 @@ try {
     if (sub === 'Importar') {
       await page.locator('#csv').setInputFiles({ name: 't.csv', mimeType: 'text/csv', buffer: Buffer.from(['Date,Workout Name,Exercise Name,Set Order,Weight,Reps', '2024-01-05 18:00:00,A,Supino reto,1,60,8', '2024-01-05 18:00:00,A,Remada curvada,1,40,10'].join(String.fromCharCode(10))) })
       await screen('Mais → Importar: planilha lida')
+      await page.locator('#csv').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'GymTracker', version: 1, groups: [], exercises: [], workouts: [{ id: 'w', started_at: '2024-02-01T10:00:00Z', finished_at: '2024-02-01T11:00:00Z' }], sets: [{ workout_id: 'w', exercise: 'Supino reto', set_number: 1, reps: 8, weight_kg: 60 }] })) })
+      await page.getByText('Backup do GymTracker').waitFor(); await screen('Mais → Importar: backup lido')
     }
   }
   await page.goto(BASE + '&grupo=DEMO1234'); await page.getByText('Criar este grupo').waitFor(); await screen('convite por link')

@@ -2,9 +2,9 @@
 // As datas vêm sem fuso: valem como horário local do aparelho.
 
 export interface CsvSet { exercise: string; reps: number; kg: number; warmup: boolean }
-export interface CsvWorkout { startedAt: string; finishedAt: string; title: string; sets: CsvSet[] }
+export interface CsvWorkout { startedAt: string; finishedAt: string; title: string; sets: CsvSet[]; /** só o backup do próprio app traz */ group?: string }
 export interface CsvFile {
-  source: 'Hevy' | 'Strong'
+  source: 'Hevy' | 'Strong' | 'GymTracker'
   /** null = o arquivo não diz a unidade da carga: a pessoa escolhe. */
   unit: 'kg' | 'lb' | null
   workouts: CsvWorkout[]
