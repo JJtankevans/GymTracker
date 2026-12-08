@@ -1,5 +1,7 @@
 package com.vitoroliveira.gymtracker.ui.components
 
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -94,6 +96,7 @@ fun LikeReactionButton(
                 .background(if (on) cs.primary.copy(alpha = 0.16f) else Color.Transparent, shape)
                 .border(BorderStroke(1.dp, if (on) cs.primary else cs.outlineVariant), shape)
                 .clickable(interactionSource = source, indication = null, onClick = onClick)
+                .semantics { stateDescription = if (on) "Marcado" else "Não marcado" }
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
