@@ -29,9 +29,9 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Funcionalidade (web) | Android | Notas |
 |---|---|---|
 | Painel "Hoje" (carga da semana, descanso, aviso de descarga) — #561/#560 | ✅ `500e220` | |
-| Resumo da semana (sex–dom) — #585 | ❌ | Só cartão; notificação depende de push |
+| Resumo da semana (sex–dom) — #585 | ✅ | Android: `WeekSummaryCard` (07/12); sem notificação. Cartão visível só de sexta a domingo: não visto na tela (era segunda) |
 | Atalhos de grupos favoritos — #583 | ❌ | O Android tem linha "Atalhos" fixa (Grupos/Histórico), não favoritos |
-| Sono e energia do dia — #587 | ❌ | Só no aparelho |
+| Sono e energia do dia — #587 | ✅ | Android: `WellnessCard` + `WellnessStore` (07/12), só no aparelho |
 | Lembrete inteligente (meta da semana não batida e há dia livre) — #610 | ✅ (22/11) | `ReminderCard` na Home; só cartão (notificação real depende de push) |
 | Cardio da semana (registrar tempo/km, soma na Home) — #601 | ✅ (22/11) | `CardioCard` + `CardioStore`; só no aparelho |
 
@@ -46,13 +46,13 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Exportar CSV — #565 | ✅ | Já existia (`CsvExport`) |
 | Mapa de calor — #574 | ✅ | Já existia (`TrainingHeatmap`) |
 | Comparativo semana atual × anterior (treinos, séries, volume) | ✅ (30/11) | `InsightsExtras.kt` + `WeekCards.kt` na Evolução |
-| Calorias do mês (estimativa, MET 5) — #556 | ❌ | Web: `estimateKcal` (já está em `Insights.kt`, falta a tela) |
+| Calorias do mês (estimativa, MET 5) — #556 | ✅ | Android: `EsforcoCards.kt` na Evolução (07/12) |
 | Volume por exercício (8 semanas) — #580 | ✅ (30/11) | `ExerciseVolumeCard` na Evolução |
 | Séries por equipamento — #590 | ✅ (30/11) | Na caixa de Análises |
-| Intensidade (RPE médio) e fadiga — #591 | ❌ | Android tem `RpeStore`; ligar |
-| Energia × desempenho — #587 | ❌ | Depende do registro de energia |
-| TUT semanal por músculo — #600 | ❌ | Web: `weeklyTutByMuscle` (só séries com cadência) |
-| Fadiga semanal (RPE + sono + energia, nota 0–100) — #606 | ❌ | Web: `fatigueWeeks` |
+| Intensidade (RPE médio) e fadiga — #591 | ✅ | Android: `intensityByWeek`/`fatigued` no `:shared`, paridade testada (07/12). Cartão cheio não visto no aparelho (não há RPE marcado) |
+| Energia × desempenho — #587 | ✅ | Android: `energyCompare`, paridade testada (07/12). Cartão cheio não visto no aparelho |
+| TUT semanal por músculo — #600 | ✅ | Android: `weeklyTutByMuscle`, paridade testada (07/12). Cartão cheio não visto no aparelho |
+| Fadiga semanal (RPE + sono + energia, nota 0–100) — #606 | ✅ | Android: `fatigueWeeks`, paridade testada (07/12). Cartão cheio não visto no aparelho |
 | Meta de peso com projeção de data — #586 | ✅ (30/11) | `WeightGoal.kt`, no cartão de peso; meta só no aparelho |
 
 ## Conquistas

@@ -6,11 +6,14 @@ import { describe, expect, it } from 'vitest'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { longestStreak, weeksMeetingGoal } from './achievements'
 import { CATALOG } from './catalog'
-import { bandRecords, equipmentSets, estimateKcal, imbalances, needsDeload, plateaus, variationsFor } from './insights'
+import { bandRecords, equipmentSets, estimateKcal, fatigued, imbalances, intensityByWeek, needsDeload, plateaus, variationsFor } from './insights'
 import { estimateOneRepMax, loadForReps, realDurationMinutes, staleEndsAt, streakDays, suggestNextGroup } from './rules'
 import { levelFor, liftFor, type Lift, type Sex } from './strength'
 import { groupLabel, nextInRound, supersetGroups } from './superset'
 import { platesFor, repMaxTable, warmupFor } from './tools'
+import { fatigueWeeks, weeklyTutByMuscle } from './training'
+import { energyCompare, type WellnessMap } from './wellness'
+import type { Tempo } from './tempo'
 
 declare const process: { env: Record<string, string | undefined> }
 const JSON_FILE = new URL('../../docs/paridade/casos.json', import.meta.url)
@@ -61,7 +64,29 @@ function cases(): Record<string, Case[]> {
     const ids = Array.from({ length: 1 + rnd(6) }, (_, i) => `e${i}`)
     return { ids, links: ids.filter(() => rnd(2) === 0), at: ids[rnd(ids.length)] }
   })
+  // esforço, sono e fadiga: horários ao meio-dia (UTC) para o dia ser o mesmo em qualquer fuso do computador
+  const efforts = Array.from({ length: 30 }, (_, k) => {
+    const workouts = Array.from({ length: 1 + rnd(14) }, (_, w) => {
+      const at = Date.parse('2026-06-15T12:00:00Z') - rnd(45) * DAY
+      return { id: `w${w}`, at, sets: Array.from({ length: 1 + rnd(5) }, (_, i) => ({ id: `s${w}-${i}`, exercise: some[rnd(some.length)], reps: 1 + rnd(12), kg: rnd(5) * 20, rpe: rnd(3) === 0 ? 0 : (k % 3 === 0 ? 9 : 6) + rnd(k % 3 === 0 ? 2 : 5), tempo: rnd(2) === 0 ? null : [1 + rnd(3), rnd(2), 1 + rnd(2), rnd(2)] as Tempo })) }
+    })
+    const wellness: WellnessMap = {}
+    for (let i = 0; i < 20; i++) wellness[ymd(Date.parse('2026-06-15T12:00:00Z') - rnd(45) * DAY)] = { sleepH: rnd(4) === 0 ? undefined : 5 + rnd(5), energy: rnd(4) === 0 ? undefined : 1 + rnd(5) }
+    return { workouts, wellness }
+  })
+  const hist = (e: (typeof efforts)[number]) => e.workouts.map((w) => ({ id: w.id, started_at: iso(w.at), sets: w.sets.map((x) => ({ id: x.id, reps: x.reps, weight_kg: x.kg, completed_at: iso(w.at), exercise: { name: x.exercise } })) })) as never
+  const rpeMap = (e: (typeof efforts)[number]) => Object.fromEntries(e.workouts.flatMap((w) => w.sets.filter((x) => x.rpe).map((x) => [x.id, x.rpe])))
+  const ksets = (e: (typeof efforts)[number]) => list(e.workouts.flatMap((w) => w.sets.map((x) => `t(${q(w.id)}, ${q(x.id)}, ${q(x.exercise)}, ${x.reps}, ${d(x.kg)}, ${q(iso(w.at))})`)))
+  const krpe = (e: (typeof efforts)[number]) => { const m = Object.entries(rpeMap(e)); return m.length ? `mapOf(${m.map(([id, v]) => `${q(id)} to ${v}`).join(', ')})` : 'emptyMap()' }
+  const kwell = (e: (typeof efforts)[number]) => `mapOf(${Object.entries(e.wellness).map(([day, w]) => `dia(${q(day)}) to Wellness(${w.sleepH ?? null}, ${w.energy ?? null})`).join(', ')})`
+  const ktempo = (e: (typeof efforts)[number]) => { const m = e.workouts.flatMap((w) => w.sets.filter((x) => x.tempo).map((x) => `${q(x.id)} to listOf(${x.tempo!.join(', ')})`)); return m.length ? `mapOf(${m.join(', ')})` : 'emptyMap()' }
+  const effortNow = new Date('2026-06-15T15:00:00Z')
+  const opt = (x: number | null) => (x === null ? '-' : String(g(x)))
   return {
+    intensidade: efforts.map((e) => { const w = intensityByWeek(hist(e), rpeMap(e), effortNow); return { call: `intensidade(${ksets(e)}, ${krpe(e)})`, expected: w.map((x) => `${opt(x.avgRpe)}:${x.rated}:${x.hard}`).join(';') + '|' + fatigued(w) } }),
+    fadiga: efforts.map((e) => ({ call: `fadiga(${ksets(e)}, ${krpe(e)}, ${kwell(e)})`, expected: fatigueWeeks(hist(e), rpeMap(e), e.wellness, effortNow).map((x) => `${opt(x.avgRpe)}:${opt(x.avgSleep)}:${opt(x.avgEnergy)}:${x.score ?? '-'}`).join(';') })),
+    energia: efforts.map((e) => { const r = energyCompare(hist(e), e.wellness); return { call: `energia(${ksets(e)}, ${kwell(e)})`, expected: r ? `${r.highDays}:${r.lowDays}:${g(r.highVolumeKg)}:${g(r.lowVolumeKg)}` : '-' } }),
+    tensao: efforts.map((e) => { const tempos = new Map(e.workouts.flatMap((w) => w.sets.map((x) => [x.id, x.tempo]))); return { call: `tensao(${ksets(e)}, ${ktempo(e)})`, expected: weeklyTutByMuscle(hist(e), (id) => tempos.get(id) ?? null, {}, effortNow.getTime()).map((x) => `${x.muscle ?? '-'}:${x.seconds}`).join(';') } }),
     recordesPorFaixa: sets.map((l) => ({ call: `recordesPorFaixa(${points(l)})`, expected: bandRecords(l).map((r) => `${r.exercise}:${r.band}:${g(r.kg)}:${Date.parse(r.at)}`).sort().join(';') })),
     calorias: [0, 1, 17, 45, 60, 90.5, 180].flatMap((m) => [48, 70.5, 101].map((kg) => ({ call: `calorias(${d(m)}, ${d(kg)})`, expected: String(estimateKcal(m, kg)) }))),
     superserie: rounds.map((c) => { const groups = supersetGroups(c.ids, Object.fromEntries(c.links.map((id) => [id, true]))); return { call: `superserie(${list(c.ids.map(q))}, ${c.links.length ? `setOf(${c.links.map(q).join(', ')})` : 'emptySet()'}, ${q(c.at)})`, expected: `${groups.map((x) => x.join('+')).join(',')}|${nextInRound(groups, c.at) ?? '-'}|${groups.map((x) => groupLabel(x.length) ?? '-').join(',')}` } }),
@@ -95,6 +120,12 @@ import com.vitoroliveira.gymtracker.data.model.Workout
 import com.vitoroliveira.gymtracker.presentation.DashboardCalculator
 import com.vitoroliveira.gymtracker.presentation.achievements.Achievements
 import com.vitoroliveira.gymtracker.presentation.body.AnalysisSet
+import com.vitoroliveira.gymtracker.presentation.body.Wellness
+import com.vitoroliveira.gymtracker.presentation.body.energyCompare
+import com.vitoroliveira.gymtracker.presentation.body.fatigueWeeks
+import com.vitoroliveira.gymtracker.presentation.body.fatigued
+import com.vitoroliveira.gymtracker.presentation.body.intensityByWeek
+import com.vitoroliveira.gymtracker.presentation.body.weeklyTutByMuscle
 import com.vitoroliveira.gymtracker.presentation.body.Lift
 import com.vitoroliveira.gymtracker.presentation.body.Sex
 import com.vitoroliveira.gymtracker.presentation.body.StrengthStandards
@@ -122,6 +153,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
 
 class ParidadeWebTest {
     private fun g(kg: Double) = (kg * 1000).roundToLong()
@@ -149,6 +181,19 @@ class ParidadeWebTest {
     }
     private fun proximo(groups: List<String>, history: List<Pair<String, String>>) =
         suggestNextGroup(groups.map { MuscleGroup(id = it, name = it) }, history.map { (grupo, at) -> Workout(id = "w", muscleGroupId = grupo, startedAt = at) }) ?: "-"
+
+    private fun t(w: String, id: String, n: String, reps: Int, kg: Double, at: String) = AnalysisSet(n, reps, kg, Instant.parse(at), w, null, id, Instant.parse(at))
+    private fun opt(x: Double?) = if (x == null) "-" else g(x).toString()
+    private fun intensidade(l: List<AnalysisSet>, rpe: Map<String, Int>): String {
+        val w = intensityByWeek(l, rpe, dia("2026-06-15"), TimeZone.UTC)
+        return w.joinToString(";") { "\${opt(it.avgRpe)}:\${it.rated}:\${it.hard}" } + "|" + fatigued(w)
+    }
+    private fun fadiga(l: List<AnalysisSet>, rpe: Map<String, Int>, bem: Map<LocalDate, Wellness>) =
+        fatigueWeeks(l, rpe, bem, dia("2026-06-15"), TimeZone.UTC).joinToString(";") { "\${opt(it.avgRpe)}:\${opt(it.avgSleep)}:\${opt(it.avgEnergy)}:\${it.score ?: "-"}" }
+    private fun energia(l: List<AnalysisSet>, bem: Map<LocalDate, Wellness>) =
+        energyCompare(l, bem, TimeZone.UTC)?.let { "\${it.highDays}:\${it.lowDays}:\${g(it.highVolumeKg)}:\${g(it.lowVolumeKg)}" } ?: "-"
+    private fun tensao(l: List<AnalysisSet>, tempos: Map<String, List<Int>>) =
+        weeklyTutByMuscle(l, { tempos[it] }, agora).joinToString(";") { "\${it.muscle ?: "-"}:\${it.seconds}" }
 
     private fun recordesPorFaixa(l: List<AnalysisSet>) = bandRecords(l).map { "\${it.exercise}:\${it.band}:\${g(it.kg)}:\${it.at.toEpochMilliseconds()}" }.sorted().joinToString(";")
     private fun calorias(min: Double, kg: Double) = estimateKcal(min, kg).toString()

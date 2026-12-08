@@ -95,6 +95,8 @@ private fun ClassicHome(state: HomeUiState, a: HomeActions, modifier: Modifier) 
         }
         TodayCard(state)
         ReminderCard(state)
+        WeekSummaryCard(state)
+        WellnessCard()
         CardioCard(state)
         if (state.weeklyHistory.any { it.count > 0 }) WeeklyHistoryCard(state)
         Spacer(Modifier.height(8.dp))
@@ -221,6 +223,8 @@ private fun BentoHome(state: HomeUiState, a: HomeActions, modifier: Modifier) {
         }
         TodayCard(state)
         ReminderCard(state)
+        WeekSummaryCard(state)
+        WellnessCard()
         CardioCard(state)
         if (state.weeklyHistory.any { it.count > 0 }) WeeklyHistoryCard(state)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -386,6 +390,8 @@ private fun OrbitHome(state: HomeUiState, a: HomeActions, modifier: Modifier) {
         }
         TodayCard(state)
         ReminderCard(state)
+        WeekSummaryCard(state)
+        WellnessCard()
         CardioCard(state)
         if (state.weeklyHistory.any { it.count > 0 }) WeeklyHistoryCard(state)
         Spacer(Modifier.height(16.dp))

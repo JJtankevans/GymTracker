@@ -13,7 +13,7 @@ import kotlin.time.Instant
  * Análises (porte de `web/src/insights.ts`): recordes por faixa, desequilíbrio, platôs, sobrecarga progressiva e calorias.
  * Todas puras (sem relógio nem rede) para testar no :shared.
  */
-data class AnalysisSet(val exercise: String, val reps: Int, val kg: Double, val at: Instant, val workoutId: String? = null, val workoutLabel: String? = null)
+data class AnalysisSet(val exercise: String, val reps: Int, val kg: Double, val at: Instant, val workoutId: String? = null, val workoutLabel: String? = null, val setId: String? = null, val startedAt: Instant? = null)
 
 // ───────── recordes por faixa de repetições ─────────
 val RM_BANDS = listOf(1, 5, 10)
@@ -93,7 +93,7 @@ fun buildAnalysis(sets: List<com.vitoroliveira.gymtracker.data.model.ExportSet>,
     val points = sets.mapNotNull { s ->
         val name = names[s.exerciseId] ?: return@mapNotNull null
         val at = (s.completedAt ?: s.workouts?.startedAt)?.let { runCatching { Instant.parse(it) }.getOrNull() } ?: return@mapNotNull null
-        AnalysisSet(name, s.reps, s.weightKg, at, s.workouts?.id, s.workouts?.muscleGroupName)
+        AnalysisSet(name, s.reps, s.weightKg, at, s.workouts?.id, s.workouts?.muscleGroupName, s.id, s.workouts?.startedAt?.let { runCatching { Instant.parse(it) }.getOrNull() })
     }
     return Analysis(imbalances(points, now), plateaus(points, now), bandRecords(points), points)
 }

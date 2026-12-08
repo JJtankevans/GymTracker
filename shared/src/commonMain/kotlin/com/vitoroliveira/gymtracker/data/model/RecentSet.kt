@@ -23,7 +23,8 @@ data class ExportSet(
     val reps: Int,
     @SerialName("weight_kg") val weightKg: Double = 0.0,
     @SerialName("completed_at") val completedAt: String? = null,
-    val workouts: ExportWorkout? = null
+    val workouts: ExportWorkout? = null,
+    val id: String? = null
 )
 
 @Serializable

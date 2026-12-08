@@ -159,7 +159,7 @@ class WorkoutRepositoryImpl(
         var from = 0L
         while (true) {
             val chunk = supabase.postgrest["workout_sets"]
-                .select(Columns.raw("exercise_id, set_number, reps, weight_kg, completed_at, workouts!inner(id, started_at, muscle_group_id, muscle_group_name)")) {
+                .select(Columns.raw("id, exercise_id, set_number, reps, weight_kg, completed_at, workouts!inner(id, started_at, muscle_group_id, muscle_group_name)")) {
                     filter { filterNot("workouts.finished_at", FilterOperator.IS, null) }
                     order("completed_at", Order.ASCENDING)
                     range(from, from + page - 1)

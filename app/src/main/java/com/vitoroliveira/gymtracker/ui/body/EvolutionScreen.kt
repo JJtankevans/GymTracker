@@ -83,6 +83,9 @@ fun EvolutionContent(
             evo.analysis?.takeIf { it.points.isNotEmpty() }?.let { a ->
                 item(key = "week-compare") { WeekCompareCard(a.points) }
                 item(key = "exercise-volume") { ExerciseVolumeCard(a.points) }
+                item(key = "effort") {
+                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) { EsforcoCards(a.points, body.weights.maxByOrNull { it.epochDay }?.kg) }
+                }
             }
             evo.analysis?.takeIf { !it.isEmpty }?.let { a -> item(key = "analysis") { AnalysisCard(a) } }
             if (evo.weeklySets.any { it.sets > 0 }) item(key = "weekly-sets") { WeeklySetsCard(evo.weeklySets) }

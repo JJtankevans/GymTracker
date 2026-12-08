@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.time.Clock
 import kotlin.time.Instant
+import kotlinx.datetime.minus
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
@@ -68,6 +69,9 @@ data class HomeUiState(
     /** Painel "Hoje": volume (kg) da semana atual e da anterior; null se não carregou. */
     val weekVolumeKg: Double? = null,
     val prevWeekVolumeKg: Double = 0.0,
+    /** Séries desta semana e treinos da semana passada (resumo de sexta a domingo). */
+    val weekSets: Int = 0,
+    val prevWeekWorkouts: Int = 0,
     val daysSinceLastWorkout: Int? = null,
     val suggestDeload: Boolean = false,
     val errorMessage: String? = null
@@ -124,10 +128,14 @@ class HomeViewModel(
 
                 val lastWorkout = history.firstOrNull()
                 // painel "Hoje" é um extra: se a consulta das séries falhar, a Home segue sem ele
+                val monday = today.minus(today.dayOfWeek.ordinal, kotlinx.datetime.DateTimeUnit.DAY)
+                val lastMonday = monday.minus(7, kotlinx.datetime.DateTimeUnit.DAY)
+                var weekSets = 0
                 val volumes = try {
                     val since = (Clock.System.now() - 84.days).toString()
                     val raw = workoutRepository.getSetsSince(since)
                     val pts = raw.mapNotNull { s -> parseLocalDate(s.workouts?.startedAt)?.let { it to s.reps * s.weightKg } }
+                    weekSets = pts.count { it.first >= monday }
                     val v = com.vitoroliveira.gymtracker.presentation.body.weeklyVolumes(pts, today)
                     v
                 } catch (e: Exception) {
@@ -150,6 +158,8 @@ class HomeViewModel(
                     pendingFollowRequests = pendingFollows,
                     weekVolumeKg = volumes?.last(),
                     prevWeekVolumeKg = volumes?.getOrNull(volumes.size - 2) ?: 0.0,
+                    weekSets = weekSets,
+                    prevWeekWorkouts = workoutDates.count { it >= lastMonday && it < monday },
                     daysSinceLastWorkout = lastDate?.let { it.daysUntil(today) },
                     suggestDeload = volumes?.let { com.vitoroliveira.gymtracker.presentation.body.needsDeload(it) } ?: false,
                     hasActiveWorkout = active != null,
