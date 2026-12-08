@@ -20,6 +20,8 @@ private class Server(val base: FakeWorkoutRepository = FakeWorkoutRepository()) 
     var refuse = false
     /** Grava e "perde" a resposta, como quando o sinal cai no meio. */
     var loseAnswer = false
+    /** Roda enquanto a série está "a caminho": a pessoa mexendo durante o envio. */
+    var duringAdd: (suspend () -> Unit)? = null
 
     private fun network() { if (offline) throw HttpRequestException("Unable to resolve host") }
 
@@ -28,6 +30,7 @@ private class Server(val base: FakeWorkoutRepository = FakeWorkoutRepository()) 
         if (refuse) throw PostgrestRestException("new row violates row-level security policy")
         if (rows.any { it.id == workoutSet.id }) throw PostgrestRestException("duplicate key value violates unique constraint (23505)")
         rows += workoutSet
+        duringAdd?.let { duringAdd = null; it() }
         if (loseAnswer) { loseAnswer = false; throw HttpRequestException("timeout") }
         return workoutSet
     }
@@ -121,6 +124,31 @@ class OfflineSetRepositoryTest {
         server.refuse = true // a segunda é recusada no reenvio: continua visível no treino
         assertEquals(listOf(1, 2), repo.getSetsForWorkout("w1").map { it.setNumber })
         assertEquals(1, repo.pending.value)
+    }
+
+    @Test fun editarDuranteOEnvioNaoSePerde() = runTest {
+        val server = Server(); val repo = OfflineSetRepository(server, Memory())
+        server.offline = true
+        val a = repo.addSet(set(1))
+        server.offline = false
+        server.duringAdd = { repo.updateSet(a.id!!, 12, 50.0) }
+        repo.flush()
+        assertEquals(12 to 50.0, server.rows.single().let { it.reps to it.weightKg })
+        assertEquals(0, repo.pending.value)
+    }
+
+    @Test fun editarDepoisDeUmEnvioSemRespostaAtualizaOServidor() = runTest {
+        val server = Server(); val repo = OfflineSetRepository(server, Memory())
+        server.offline = true
+        val a = repo.addSet(set(1))
+        server.offline = false
+        server.loseAnswer = true
+        repo.flush() // o servidor gravou, mas a resposta não voltou
+        assertEquals(1, repo.pending.value)
+        repo.updateSet(a.id!!, 8, 42.5)
+        repo.flush()
+        assertEquals(8 to 42.5, server.rows.single().let { it.reps to it.weightKg })
+        assertEquals(0, repo.pending.value)
     }
 
     @Test fun naoFinalizaComSerieEsperandoRede() = runTest {

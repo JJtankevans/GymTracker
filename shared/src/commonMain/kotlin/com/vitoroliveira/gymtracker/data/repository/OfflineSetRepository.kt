@@ -76,16 +76,46 @@ class OfflineSetRepository(
         sending.withLock {
             for (item in access.withLock { read() }) {
                 if (access.withLock { read().none { it.id == item.id } }) continue
+                var onServer: WorkoutSet? = item
                 try {
                     remote.addSet(item)
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     if (isNetworkFailure(e)) return
                     if (!isDuplicate(e)) continue // recusada: fica na fila
+                    onServer = null // já estava lá, talvez com os valores de antes de uma edição
                 }
-                // apagada enquanto era enviada: apaga também no servidor
-                if (!dequeue(item.id!!)) runCatching { remote.deleteSet(item.id) }
+                if (!settle(item.id!!, onServer)) return
             }
+        }
+    }
+
+    /**
+     * A série [id] chegou ao servidor com os valores de [onServer] (null = não se sabe). Leva para lá o que a pessoa mudou
+     * enquanto isso (edição ou exclusão) e só então tira da fila. False se a rede caiu (fica na fila para depois).
+     */
+    private suspend fun settle(id: String, onServer: WorkoutSet?): Boolean {
+        var known = onServer
+        while (true) {
+            val current = access.withLock { read().firstOrNull { it.id == id } }
+            if (current == null) { // apagada enquanto era enviada: apaga também no servidor
+                runCatching { remote.deleteSet(id) }
+                return true
+            }
+            if (known != null && known.reps == current.reps && known.weightKg == current.weightKg) {
+                val removed = access.withLock {
+                    val list = read()
+                    if (list.firstOrNull { it.id == id } == current) { write(list.filter { it.id != id }); true } else false
+                }
+                if (removed) return true else continue // mudou neste instante: confere de novo
+            }
+            try {
+                remote.updateSet(id, current.reps, current.weightKg)
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                return !isNetworkFailure(e) // recusada: fica na fila e segue para a próxima
+            }
+            known = current
         }
     }
 
