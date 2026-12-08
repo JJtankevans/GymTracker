@@ -492,6 +492,9 @@ fun CardioCard(state: HomeUiState) {
                     value = km, onValueChange = { km = it.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(5) }, label = { Text("Km") }, singleLine = true,
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal), modifier = Modifier.weight(1f)
                 )
+            }
+            // o botão vai embaixo: ao lado, com letra grande, "Minutos" quebrava no meio da palavra
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 androidx.compose.material3.Button(
                     onClick = {
                         val m = minutes.toIntOrNull() ?: return@Button

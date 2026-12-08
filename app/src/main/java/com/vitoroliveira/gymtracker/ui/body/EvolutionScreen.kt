@@ -396,11 +396,13 @@ private fun signedKg(v: Double): String {
 }
 
 /** Fileira de números "densos": rótulo pequeno em cima, valor em algarismos tabulares (não dançam ao mudar). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DataStatRow(stats: List<Pair<String, String>>) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // FlowRow: com letra grande os números descem para outra linha em vez de serem cortados
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         stats.forEach { (label, value) ->
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.padding(end = 8.dp)) {
                 Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                 Text(
                     value, style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
