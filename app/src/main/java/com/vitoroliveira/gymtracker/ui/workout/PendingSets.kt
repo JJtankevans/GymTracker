@@ -43,7 +43,7 @@ fun PendingSetsNotice() {
     val count by repository.pending.collectAsState()
     if (count == 0) return
     Text(
-        "$count ${if (count == 1) "série guardada" else "séries guardadas"} no aparelho, esperando a internet. Vão ser enviadas sozinhas.",
+        "$count ${if (count == 1) "série guardada" else "séries guardadas"} no aparelho, ainda não enviadas. O app tenta de novo sozinho.",
         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.tertiary, modifier = Modifier.fillMaxWidth()
     )
 }
