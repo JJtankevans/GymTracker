@@ -140,7 +140,7 @@ fun TrainingReminderRow(hasDays: Boolean) {
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Lembrar nos dias com treino", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            StretchSwitch(checked = on, onCheckedChange = { toggle(it) })
+            StretchSwitch(checked = on, onCheckedChange = { toggle(it) }, label = "Lembrar nos dias com treino")
         }
         if (on) TextButton(onClick = {
             TimePickerDialog(context, { _, h, m -> hour = h; minute = m; TrainingReminder.set(context, true, h, m) }, hour, minute, true).show()

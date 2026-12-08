@@ -92,14 +92,14 @@ fun SettingsDialog(settings: SocialSettings, onSave: (SocialSettings) -> Unit, o
                         Text("Compartilhar treinos", fontWeight = FontWeight.Bold)
                         Text("Treinos finalizados viram posts no feed.", style = MaterialTheme.typography.bodySmall)
                     }
-                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(shareWorkouts, { shareWorkouts = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(shareWorkouts, { shareWorkouts = it }, label = "Compartilhar treinos")
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Compartilhar músicas", fontWeight = FontWeight.Bold)
                         Text("Outros veem a playlist dos seus treinos.", style = MaterialTheme.typography.bodySmall)
                     }
-                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(shareMusic, { shareMusic = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(shareMusic, { shareMusic = it }, label = "Compartilhar músicas")
                 }
             }
         },
@@ -135,7 +135,7 @@ fun GroupDialog(onConfirm: (GroupForm) -> Unit, onDismiss: () -> Unit) {
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
-                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(isPublic, { isPublic = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(isPublic, { isPublic = it }, label = "Grupo público")
                 }
             }
         },

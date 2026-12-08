@@ -118,7 +118,7 @@ fun StartWorkoutSheetContent(
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            com.vitoroliveira.gymtracker.ui.components.StretchSwitch(checked = circuit, onCheckedChange = { circuit = it })
+            com.vitoroliveira.gymtracker.ui.components.StretchSwitch(checked = circuit, onCheckedChange = { circuit = it }, label = "Modo circuito")
         }
         Spacer(modifier = Modifier.height(16.dp))
 
