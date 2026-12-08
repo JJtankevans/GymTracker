@@ -382,7 +382,7 @@ fun ProfileScreenContent(
                                 Text("Vibração no treino", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                 Text("Ao registrar série e bater recorde", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Switch(checked = haptics, onCheckedChange = {
+                            com.vitoroliveira.gymtracker.ui.components.StretchSwitch(checked = haptics, onCheckedChange = {
                                 haptics = it
                                 com.vitoroliveira.gymtracker.ui.components.Haptics.setEnabled(hapticContext, it)
                             })

@@ -18,6 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedButton
@@ -133,6 +134,7 @@ fun PhotoShareButton(stats: ShareStats, colors: ShareColors, modifier: Modifier 
     val ctx = LocalContext.current
     var pick by remember { mutableStateOf(false) }
     var preview by remember { mutableStateOf<Bitmap?>(null) }
+    var original by remember { mutableStateOf<Bitmap?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     // rememberSaveable: com a câmera aberta o sistema pode recriar a Activity; sem isso o endereço da foto se perderia
     var cameraUri by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Uri?>(null) }
@@ -140,7 +142,7 @@ fun PhotoShareButton(stats: ShareStats, colors: ShareColors, modifier: Modifier 
     fun handle(uri: Uri?) {
         if (uri == null) return
         val photo = decodePhoto(ctx, uri)
-        if (photo == null) error = "Não consegui abrir essa foto." else preview = renderPhotoOverlay(photo, stats, colors)
+        if (photo == null) error = "Não consegui abrir essa foto." else { original = photo; preview = renderPhotoOverlay(photo, stats, colors) }
     }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) handle(cameraUri) }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> handle(uri) }
@@ -172,7 +174,15 @@ fun PhotoShareButton(stats: ShareStats, colors: ShareColors, modifier: Modifier 
     preview?.let { bmp ->
         AlertDialog(
             onDismissRequest = { preview = null },
-            text = { Image(bmp.asImageBitmap(), contentDescription = "Prévia da foto com as estatísticas", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth()) },
+            // Compare Slider: arraste para ver a foto sem e com os números (o cartão é 4:5, cortando do mesmo jeito)
+            text = {
+                val orig = original
+                if (orig == null) Image(bmp.asImageBitmap(), contentDescription = "Prévia da foto com as estatísticas", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxWidth())
+                else CompareSlider(
+                    orig, bmp, "Sua foto", "Com estatísticas", "Comparar a foto original e a foto com estatísticas",
+                    Modifier.fillMaxWidth().aspectRatio(bmp.width.toFloat() / bmp.height)
+                )
+            },
             confirmButton = {
                 TextButton({ runCatching { ctx.shareWorkoutImage(bmp, "gymtracker_foto.png") }; preview = null }) { Text("Compartilhar") }
             },

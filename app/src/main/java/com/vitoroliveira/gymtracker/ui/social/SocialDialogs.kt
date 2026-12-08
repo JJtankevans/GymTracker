@@ -27,7 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -93,14 +92,14 @@ fun SettingsDialog(settings: SocialSettings, onSave: (SocialSettings) -> Unit, o
                         Text("Compartilhar treinos", fontWeight = FontWeight.Bold)
                         Text("Treinos finalizados viram posts no feed.", style = MaterialTheme.typography.bodySmall)
                     }
-                    Switch(shareWorkouts, { shareWorkouts = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(shareWorkouts, { shareWorkouts = it })
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Compartilhar músicas", fontWeight = FontWeight.Bold)
                         Text("Outros veem a playlist dos seus treinos.", style = MaterialTheme.typography.bodySmall)
                     }
-                    Switch(shareMusic, { shareMusic = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(shareMusic, { shareMusic = it })
                 }
             }
         },
@@ -136,7 +135,7 @@ fun GroupDialog(onConfirm: (GroupForm) -> Unit, onDismiss: () -> Unit) {
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
-                    Switch(isPublic, { isPublic = it })
+                    com.vitoroliveira.gymtracker.ui.components.StretchSwitch(isPublic, { isPublic = it })
                 }
             }
         },
