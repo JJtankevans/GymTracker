@@ -49,3 +49,5 @@ No ar: https://gymtracker-web-zeta.vercel.app (projeto `gymtracker-web`; publica
 - Não colar chaves, tokens ou `local.properties` em chat nem em arquivo versionado.
 - A chave que vai na Vercel é só a **publishable**.
 - O `RUNTIME_TOKEN` (board) é pessoal: se vazar, revogue em Personalizar → API.
+
+- [ ] (08/12) **Decisão sua:** o que fica só no aparelho (sono e energia, treinos salvos como modelo, grupos favoritos, notas de exercício, cardio, marcas e esforço das séries) **não é apagado ao sair da conta**, então outra conta no mesmo celular veria. Apagar ao sair protege, mas perde o que não está no banco. Opções: apagar ao sair; separar por conta (mais trabalho); deixar como está.
