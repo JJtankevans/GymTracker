@@ -1,4 +1,13 @@
 ﻿
+## Sessão de 07/12/2026 (autônoma, PC do Thiago, emulador gym35) — atualizado às 23h30
+- **Publicado:** web em https://gymtracker-web-zeta.vercel.app (`node web/scripts/publicar.cjs`); **Android 1.2** (`APK/GymTracker-1.2-debug.apk`, tag `v1.2`).
+- **Paridade web → Android:** análises (calorias, RPE, tempo sob tensão, fadiga, energia × desempenho), resumo da semana, sono e energia, favoritos, modelos de treino, ditado, Compare Slider, Stretch Pill Toggle, convite por link.
+- **Visto no emulador** (sem gravar na conta): telas novas; modelos, slider e interruptor com dados falsos numa tela de depuração que depois foi removida. **Não testado:** nada num treino real nem em celular físico; ditado não acionado.
+- **Fila offline de séries** no branch `claude/android-fila-offline` (9 testes); falta testar num treino real antes de juntar.
+- **Problema em aberto:** o banco não tem `get_shared_routine` (migração 011): compartilhar/importar por código falha em web e app.
+- **Pendências do Thiago:** `docs/PARA_AMANHA.md`.
+- Armadilhas: o AVD fica em `C:\Android\avd` (definir `ANDROID_AVD_HOME` para abrir o emulador); os logs do Gradle em `build/*.log` são UTF-16.
+
 ## Noite de 21/11/2026 — design, temas e funcionalidades (PC do Thiago, emulador gym35)
 Plano e fila: `docs/NOITE_21_11.md`. Processos (puxados do Vault): `docs/PROCESSOS.md`. Regras de design e mapa de todas as referências: `docs/DESIGN.md`. Auditoria: `docs/AUDITORIA_DESIGN.md`. Migrações para você aplicar: `docs/MIGRACOES_PENDENTES.md`.
 Tudo abaixo foi **compilado, testado (:shared 270+ testes, contraste dos temas) e conferido no emulador**; **nada foi testado em celular de verdade**. Branch `claude/remover-leitura-notificacoes` (commits pequenos, push feito).
