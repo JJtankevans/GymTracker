@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.muscleGroup
 
+import androidx.compose.material.icons.filled.Star
 import com.vitoroliveira.gymtracker.ui.theme.ThemedCard
 import com.vitoroliveira.gymtracker.ui.theme.ThemedScaffold
 import com.vitoroliveira.gymtracker.ui.theme.ThemedTopAppBar
@@ -365,6 +366,11 @@ fun MuscleGroupItem(
                 )
             }
 
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            var favorite by androidx.compose.runtime.remember(muscleGroup.id) {
+                androidx.compose.runtime.mutableStateOf(muscleGroup.id in com.vitoroliveira.gymtracker.ui.home.FavGroupStore.load(ctx))
+            }
+            if (favorite) Icon(Icons.Default.Star, contentDescription = "Favorito", tint = MaterialTheme.colorScheme.primary)
             var menuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
@@ -376,6 +382,13 @@ fun MuscleGroupItem(
                             text = { Text("Compartilhar com amigos") },
                             leadingIcon = { Icon(Icons.Default.Share, null) },
                             onClick = { menuOpen = false; it() }
+                        )
+                    }
+                    muscleGroup.id?.let { id ->
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(if (favorite) "Tirar dos favoritos" else "Favoritar") },
+                            leadingIcon = { Icon(Icons.Default.Star, null) },
+                            onClick = { menuOpen = false; favorite = id in com.vitoroliveira.gymtracker.ui.home.FavGroupStore.toggle(ctx, id) }
                         )
                     }
                     androidx.compose.material3.DropdownMenuItem(

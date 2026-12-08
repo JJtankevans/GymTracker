@@ -30,7 +30,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 |---|---|---|
 | Painel "Hoje" (carga da semana, descanso, aviso de descarga) — #561/#560 | ✅ `500e220` | |
 | Resumo da semana (sex–dom) — #585 | ✅ | Android: `WeekSummaryCard` (07/12); sem notificação. Cartão visível só de sexta a domingo: não visto na tela (era segunda) |
-| Atalhos de grupos favoritos — #583 | ❌ | O Android tem linha "Atalhos" fixa (Grupos/Histórico), não favoritos |
+| Atalhos de grupos favoritos — #583 | ✅ | Android (07/12): menu do grupo → Favoritar (`FavGroups.kt`), cartão "Favoritos" na tela inicial; só no aparelho |
 | Sono e energia do dia — #587 | ✅ | Android: `WellnessCard` + `WellnessStore` (07/12), só no aparelho |
 | Lembrete inteligente (meta da semana não batida e há dia livre) — #610 | ✅ (22/11) | `ReminderCard` na Home; só cartão (notificação real depende de push) |
 | Cardio da semana (registrar tempo/km, soma na Home) — #601 | ✅ (22/11) | `CardioCard` + `CardioStore`; só no aparelho |
