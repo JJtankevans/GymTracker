@@ -376,3 +376,16 @@ export function versusLast(before: DoneSet[], now: DoneSet[]): VersusLast {
   out.skipped = [...a.keys()].filter((n) => !b.has(n)).length
   return out
 }
+
+// ───────── #854 treino do dia ─────────
+export interface GroupTurn { id: string; days: number | null }
+
+/** Grupos na ordem em que "pedem" treino: nunca treinados primeiro, depois o treinado há mais tempo. */
+export function groupTurns(ids: string[], workouts: { muscle_group_id: string | null; started_at: string }[], now = Date.now()): GroupTurn[] {
+  const last = new Map<string, number>()
+  for (const w of workouts) if (w.muscle_group_id) last.set(w.muscle_group_id, Math.max(last.get(w.muscle_group_id) ?? 0, Date.parse(w.started_at)))
+  return ids
+    .map((id) => ({ id, at: last.get(id) ?? 0 }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ id, at }) => ({ id, days: at ? Math.max(0, Math.floor((now - at) / DAY)) : null }))
+}

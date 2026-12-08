@@ -40,6 +40,7 @@ interface Summary { group: string | null; minutes: number; exercises: number; se
 interface Versus extends VersusLast { date: string }
 
 import { PendingSets } from './PendingSets'
+import { DayPlan } from './DayPlan'
 
 const Celebration = lazy(() => import('../fx/Celebration'))
 
@@ -48,6 +49,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
   const [workout, setWorkout] = useState<Workout | null>(null)
   const [groups, setGroups] = useState<Group[]>([])
   const [nextId, setNextId] = useState<string | null>(null)
+  const [past, setPast] = useState<Workout[]>([])
   const [exercises, setExercises] = useState<Exercise[]>([])
   const [last, setLast] = useState<Record<string, LastPerf>>({})
   const [sets, setSets] = useState<SetRow[]>([])
@@ -121,6 +123,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
       const home = await loadHome()
       setGroups(home.groups)
       setNextId(suggestNextGroup(home.groups, home.workouts))
+      setPast(home.workouts)
       if (pending) { const g = pending; clearPending(); await start(g); return }
       setState('pick')
     } catch (e) { setError((e as Error).message) }
@@ -235,6 +238,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
       <div className="title">Treino</div>
       {note && <div className="card muted">{note}</div>}
       {error && <div className="card error">{error}</div>}
+      <DayPlan groups={groups} workouts={past} onStart={(id, entries) => { pendingTemplate.current = { id: 'dia', name: 'Treino do dia', groupId: id, links: {}, entries, savedAt: '' }; void start(id) }} />
       <div className="label">Escolha o grupo</div>
       {groups.length === 0 && <div className="card muted">Crie grupos no app para começar.</div>}
       {[...groups].sort((a, b) => (a.id === nextId ? -1 : b.id === nextId ? 1 : 0)).map((g) => (
