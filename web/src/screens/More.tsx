@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Safe } from './Safe'
 import { MOCK, supabase } from '../supabase'
 import { applyTheme, savedAppearance, THEMES, type Mode } from '../themes'
 import { Evolucao } from './Evolucao'
@@ -110,9 +111,9 @@ export function More() {
             <button key={m} className={'chip' + (look.mode === m ? ' on' : '')} aria-pressed={look.mode === m} onClick={() => choose(look.theme, m)}>{t}</button>
           ))}
         </div>
-        <Suspense fallback={<div className="skel" style={{ height: 60 }} />}>
+        <Safe fallback={<span className="muted">A lista de temas não carregou. Confira a internet e abra de novo.</span>}><Suspense fallback={<div className="skel" style={{ height: 60 }} />}>
           <ThemeSelect theme={look.theme} mode={look.mode} onChange={(id) => choose(id, look.mode)} />
-        </Suspense>
+        </Suspense></Safe>
         <div className="muted">{THEMES.find((t) => t.id === look.theme)?.tagline}</div>
       </div>
 

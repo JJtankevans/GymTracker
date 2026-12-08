@@ -1,4 +1,5 @@
 import { nextProgression } from '../insights'
+import { Safe } from './Safe'
 import { warmupFor } from '../tools'
 import { groupLabel, loadLinks, nextInRound, saveLinks, supersetGroups, toggleLink, type Links } from '../superset'
 import { LiveTimer } from './LiveTimer'
@@ -288,7 +289,7 @@ export function Treino({ pending, clearPending, onDone }: { pending: string | nu
       {prBanner && <div className="card hero pr-banner" role="status" style={{ cursor: "default" }}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9 20l1-3h4l1 3" /></svg>
         <b>{prBanner}</b></div>}
-      {party > 0 && <Suspense fallback={null}><Celebration key={party} onDone={() => setParty(0)} /></Suspense>}
+      {party > 0 && <Safe key={party}><Suspense fallback={null}><Celebration key={party} onDone={() => setParty(0)} /></Suspense></Safe>}
       <PendingSets workoutId={workout!.id} />
       {note && <div className="card muted">{note}</div>}
       {error && <div className="card error">{error}</div>}
