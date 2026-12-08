@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.workout
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -121,7 +122,7 @@ fun FocusWorkoutBody(
                 }
                 if (newRecord) Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.EmojiEvents, null, tint = cs.tertiary); Spacer(Modifier.width(6.dp))
-                    Text("Novo recorde de carga!", color = cs.tertiary, fontWeight = FontWeight.Bold)
+                    Text("Novo recorde de carga!", color = cs.tertiaryText, fontWeight = FontWeight.Bold)
                 }
 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

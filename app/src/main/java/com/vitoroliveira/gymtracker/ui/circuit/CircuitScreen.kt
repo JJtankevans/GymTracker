@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.circuit
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -90,7 +91,7 @@ fun CircuitScreen(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             ThemedTopAppBar(
-                title = { Column { Text("Circuito"); Text("experimental", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary) } },
+                title = { Column { Text("Circuito"); Text("experimental", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiaryText) } },
                 navigationIcon = { IconButton({ if (circuitVm.isRunning) confirmExit = true else onExit() }) { Icon(Icons.Default.Close, "Sair") } },
                 actions = {
                     var voice by remember { mutableStateOf(cues.voiceEnabled) }

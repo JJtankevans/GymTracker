@@ -1,5 +1,6 @@
 package com.vitoroliveira.gymtracker.ui.home
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -284,7 +285,7 @@ private fun PosterHome(state: HomeUiState, a: HomeActions, modifier: Modifier) {
         HorizontalDivider(Modifier.padding(vertical = 4.dp), thickness = 3.dp, color = cs.onBackground)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.weight(1f)) {
-                Text("${state.streakDays}", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = cs.tertiary)
+                Text("${state.streakDays}", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = cs.tertiaryText)
                 Text("DIAS SEGUIDOS", style = MaterialTheme.typography.labelSmall, letterSpacing = 2.sp)
             }
             Column(Modifier.weight(1f)) {

@@ -2,6 +2,7 @@
 
 package com.vitoroliveira.gymtracker.ui.social
 
+import com.vitoroliveira.gymtracker.ui.theme.tertiaryText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -309,7 +310,7 @@ fun ChallengeSheet(
             c.description?.takeIf { it.isNotBlank() }?.let { Text(it) }
             Text(
                 item.status.label + if (item.status == ChallengeStatus.ACTIVE) " · faltam ${item.daysLeft} ${if (item.daysLeft == 1) "dia" else "dias"}" else "",
-                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary
+                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiaryText
             )
             Text(
                 "Regras: mínimo de ${c.minMinutesPerWorkout} min por treino, até ${c.maxWorkoutsPerDay} treino(s) por dia" +
