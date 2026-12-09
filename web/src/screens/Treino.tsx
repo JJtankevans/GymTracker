@@ -1,4 +1,5 @@
 import { describeSets, exerciseSessions, nextProgression, type ExerciseSession, versusLast, type VersusLast } from '../insights'
+import { HyalineLevel } from '../fx/HyalineLevel'
 import { SetLine } from './SetLine'
 import { Safe } from './Safe'
 import { warmupFor } from '../tools'
@@ -483,7 +484,7 @@ function ExerciseCard({ ex, last, sets, onRegister, onRemove, onEdit, sessions, 
       {lastSet && (
         <div>
           <div className="label" style={{ marginBottom: 6 }}>{rpeGet(lastSet.id) ? `Esforço da série ${lastSet.set_number}: ${RPE_TEXT[rpeGet(lastSet.id)]}` : `Quanto esforço foi a série ${lastSet.set_number}? (opcional)`}</div>
-          <div className="steps five">{[6, 7, 8, 9, 10].map((v) => <button key={v} className={'chip' + (rpeGet(lastSet.id) === v ? ' on' : '')} onClick={() => { rpePut(lastSet.id, v); bump((n) => n + 1) }}>{v}</button>)}</div>
+          <HyalineLevel key={lastSet.id} label="Esforço da série" items={['6 · leve', '7 · moderada', '8 · forte', '9 · muito forte', '10 · no limite']} ends={['Leve', 'No limite']} value={Math.max(0, (rpeGet(lastSet.id) || 6) - 6)} onChange={(i) => { rpePut(lastSet.id, i + 6); bump((n) => n + 1) }} width={300} />
         </div>
       )}
     </div>
