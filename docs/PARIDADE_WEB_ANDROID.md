@@ -54,6 +54,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | TUT semanal por músculo — #600 | ✅ | Android: `weeklyTutByMuscle`, paridade testada (07/12). Cartão cheio não visto no aparelho |
 | Fadiga semanal (RPE + sono + energia, nota 0–100) — #606 | ✅ | Android: `fatigueWeeks`, paridade testada (07/12). Cartão cheio não visto no aparelho |
 | Seletor de esforço (RPE) estilo Hyaline Level — 09/12 | ✅ | Web portou o componente que o Android já tinha (`HyalineLevel.kt`); sem trabalho no Android |
+| Carta holográfica ao tocar numa conquista (Holo Flip Badge, porte parcial) — 09/12 | ✅ | Web portou o que o Android já tinha (`HoloFlipBadge.kt`); sem trabalho no Android. Não portado: grão/vinheta, céu da frente, ciclo automático |
 | Meta de peso com projeção de data — #586 | ✅ (30/11) | `WeightGoal.kt`, no cartão de peso; meta só no aparelho |
 
 ## Conquistas

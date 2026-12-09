@@ -194,3 +194,5 @@ button.card { color: inherit; font: inherit; cursor: pointer; }
 /* série registrada: tocar corrige */
 .set-edit { background: none; border: 0; border-bottom: 1px dashed var(--line); padding: 4px 0; color: inherit; font: inherit; text-align: right; cursor: pointer; min-height: 32px; }
 .set-edit:hover { border-bottom-color: var(--accent); }
+
+.holo-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(6px); padding: 24px; }

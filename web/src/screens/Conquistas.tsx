@@ -5,6 +5,7 @@ import { realDurationMinutes } from '../rules'
 import { setsOf } from './Evolucao'
 import { challengeStatus, CHALLENGE_DEFS, monthlyBadges, type ChallengeKind, type PersonalChallenge } from '../insights'
 import type { HistItem } from '../data'
+import { HoloFlipBadge } from '../fx/HoloFlipBadge'
 
 const ICON: Record<AchievementFamily, string> = {
   WORKOUTS: 'M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12',
@@ -15,18 +16,31 @@ const ICON: Record<AchievementFamily, string> = {
   SPECIAL: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
 }
 
+function HoloOverlay({ a, onClose }: { a: Achievement; onClose: () => void }) {
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
+  return (
+    <div className="holo-overlay" role="dialog" aria-modal="true" aria-label={a.title} onClick={onClose}>
+      <div onClick={(e) => e.stopPropagation()}>
+        <HoloFlipBadge icon={ICON[a.family]} title={a.title} kicker={FAMILY_LABEL[a.family]} description={a.description} rarity={FAMILY_LABEL[a.family]} stats={[{ label: 'Meta', value: 100 }]} />
+        <button className="btn block" style={{ marginTop: 16 }} onClick={onClose}>Fechar</button>
+      </div>
+    </div>
+  )
+}
+
 function Badge({ a }: { a: Achievement }) {
-  const [flipped, setFlipped] = useState(false)
+  const [open, setOpen] = useState(false)
   const on = a.progress >= a.target
   return (
     <div className={'card row ach' + (on ? ' on' : '')}>
-      <button className={'medal' + (flipped ? ' flip' : '')} disabled={!on} aria-label={on ? 'Virar selo' : 'Bloqueada'} onClick={() => setFlipped((f) => !f)}>
+      <button className="medal" disabled={!on} aria-label={on ? 'Abrir selo' : 'Bloqueada'} onClick={() => setOpen(true)}>
         <span className="face front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={on ? ICON[a.family] : 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z'} /></svg></span>
         <span className="face back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ICON[a.family]} /></svg></span>
       </button>
       <div className="grow">
         <b>{a.title}</b>
         <div className="muted">{a.description}</div>
+        {open && <HoloOverlay a={a} onClose={() => setOpen(false)} />}
         {!on && <div className="row" style={{ marginTop: 6 }}><div className="prog grow"><i style={{ width: `${Math.min(100, (a.progress / a.target) * 100)}%` }} /></div><small className="num">{Math.min(a.progress, a.target)}/{a.target}</small></div>}
       </div>
     </div>
