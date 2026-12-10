@@ -55,6 +55,7 @@ Onde ficam as regras: web em `web/src/insights.ts`, `superset.ts`, `tempo.ts`, `
 | Fadiga semanal (RPE + sono + energia, nota 0–100) — #606 | ✅ | Android: `fatigueWeeks`, paridade testada (07/12). Cartão cheio não visto no aparelho |
 | Seletor de esforço (RPE) estilo Hyaline Level — 09/12 | ✅ | Web portou o componente que o Android já tinha (`HyalineLevel.kt`); sem trabalho no Android |
 | Carta holográfica ao tocar numa conquista (Holo Flip Badge, porte parcial) — 09/12 | ✅ | Web portou o que o Android já tinha (`HoloFlipBadge.kt`); sem trabalho no Android. Não portado: grão/vinheta, céu da frente, ciclo automático |
+| Crachá pendurado na fita (Swinging Lanyard Badge) em Conquistas, com os números do atleta — 09/12 | ❌ | Web portou fiel (`web/src/fx/SwingingLanyardBadge.tsx`, canvas 2D, corda Verlet, arremesso). Android: portar para Compose Canvas (`SwingingLanyardBadge.kt`) e abrir a partir de Conquistas (botão "Ver meu crachá"); a foto do crachá é desenhada na hora (número de conquistas, total, treinos) |
 | Meta de peso com projeção de data — #586 | ✅ (30/11) | `WeightGoal.kt`, no cartão de peso; meta só no aparelho |
 
 ## Conquistas

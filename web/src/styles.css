@@ -196,3 +196,4 @@ button.card { color: inherit; font: inherit; cursor: pointer; }
 .set-edit:hover { border-bottom-color: var(--accent); }
 
 .holo-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(6px); padding: 24px; }
+.cracha-stage { position: relative; width: 100%; height: min(70vh, 560px); }

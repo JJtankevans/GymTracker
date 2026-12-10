@@ -6,6 +6,7 @@ import { setsOf } from './Evolucao'
 import { challengeStatus, CHALLENGE_DEFS, monthlyBadges, type ChallengeKind, type PersonalChallenge } from '../insights'
 import type { HistItem } from '../data'
 import { HoloFlipBadge } from '../fx/HoloFlipBadge'
+import SwingingLanyardBadge from '../fx/SwingingLanyardBadge'
 
 const ICON: Record<AchievementFamily, string> = {
   WORKOUTS: 'M6 6v12M3 9v6M18 6v12M21 9v6M6 12h12',
@@ -23,6 +24,38 @@ function HoloOverlay({ a, onClose }: { a: Achievement; onClose: () => void }) {
       <div onClick={(e) => e.stopPropagation()}>
         <HoloFlipBadge icon={ICON[a.family]} title={a.title} kicker={FAMILY_LABEL[a.family]} description={a.description} rarity={FAMILY_LABEL[a.family]} stats={[{ label: 'Meta', value: 100 }]} />
         <button className="btn block" style={{ marginTop: 16 }} onClick={onClose}>Fechar</button>
+      </div>
+    </div>
+  )
+}
+
+/** Foto do crachá: desenhada na hora com os números do atleta (nada sai do aparelho). */
+function crachaImagem(unlocked: number, total: number, treinos: number): string {
+  const c = document.createElement('canvas'); c.width = 600; c.height = 780
+  const x = c.getContext('2d')!
+  const css = getComputedStyle(document.documentElement)
+  const accent = css.getPropertyValue('--accent').trim() || '#c6f24e'
+  const g = x.createLinearGradient(0, 0, 600, 780); g.addColorStop(0, '#14161a'); g.addColorStop(1, '#0a0b0d')
+  x.fillStyle = g; x.fillRect(0, 0, 600, 780)
+  x.strokeStyle = accent; x.globalAlpha = .18; x.lineWidth = 2
+  for (let i = 0; i < 7; i++) { x.beginPath(); x.arc(520, 150, 60 + i * 46, 0, Math.PI * 2); x.stroke() }
+  x.globalAlpha = 1
+  x.fillStyle = '#ffffff'; x.font = '600 34px system-ui, sans-serif'; x.fillText('GymTracker', 44, 80)
+  x.fillStyle = accent; x.font = '700 250px system-ui, sans-serif'; x.fillText(String(unlocked), 38, 450)
+  x.fillStyle = '#c9ccd2'; x.font = '500 40px system-ui, sans-serif'; x.fillText(`de ${total} conquistas`, 44, 520)
+  x.fillStyle = '#ffffff'; x.font = '600 46px system-ui, sans-serif'; x.fillText(`${treinos} treinos`, 44, 650)
+  x.fillStyle = '#c9ccd2'; x.font = '500 30px system-ui, sans-serif'; x.fillText('registrados no histórico', 44, 696)
+  return c.toDataURL('image/png')
+}
+
+function CrachaOverlay({ img, onClose }: { img: string; onClose: () => void }) {
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k) }, [onClose])
+  return (
+    <div className="holo-overlay" role="dialog" aria-modal="true" aria-label="Meu crachá" onClick={onClose}>
+      <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(92vw, 420px)' }}>
+        <div className="cracha-stage"><SwingingLanyardBadge background="transparent" strapColor="#5A5D63" cardColor="#F2F2F2" image={{ src: img, alt: 'Crachá do atleta' }} size={340} /></div>
+        <p className="muted" style={{ fontSize: 12, textAlign: 'center', margin: '8px 0' }}>Pegue o crachá e jogue.</p>
+        <button className="btn block" onClick={onClose}>Fechar</button>
       </div>
     </div>
   )
@@ -79,6 +112,7 @@ export function Conquistas() {
   const [hist, setHist] = useState<HistItem[]>([])
   const [list, setList] = useState<Achievement[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [cracha, setCracha] = useState<string | null>(null)
   const load = () => {
     setError(null)
     Promise.all([loadHistory(), loadHome()]).then(([h, home]) => {
@@ -100,6 +134,8 @@ export function Conquistas() {
     <>
       <div className="title">Conquistas</div>
       <div className="big num" style={{ fontSize: 22 }}>{list.filter((a) => a.progress >= a.target).length} de {list.length} desbloqueadas</div>
+      <button className="btn block" onClick={() => setCracha(crachaImagem(list.filter((a) => a.progress >= a.target).length, list.length, hist.length))}>Ver meu crachá</button>
+      {cracha && <CrachaOverlay img={cracha} onClose={() => setCracha(null)} />}
       <Desafio hist={hist} />
       {families.map((f) => (
         <div key={f} style={{ display: 'contents' }}>
